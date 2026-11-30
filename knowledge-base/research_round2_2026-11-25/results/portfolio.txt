@@ -1,0 +1,30 @@
+PORTFOLIO 2022-24
+   trades  per_day  win%   avgR     t    PF   totR  maxDD_R  pos_months%
+0  2324.0      3.0  36.4  0.076  2.02  1.12  176.6    -53.8         56.0
+  days with >=1 trade: 94%  | trades/day distribution: {0: 46, 1: 98, 2: 172, 3: 185, 4: 130, 5: 85, 6: 38, 7: 18, 8: 1, 10: 2}
+  worst day -10.4R, best day 33.3R, losing-day streak max 13
+  daily-R correlation between legs:
+               S7 NYMB USTEC  S7 NYMB US30  S8 NYPB US30
+S7 NYMB USTEC           1.00          0.33          0.16
+S7 NYMB US30            0.33          1.00          0.25
+S8 NYPB US30            0.16          0.25          1.00
+
+PORTFOLIO 2025-26
+   trades  per_day  win%   avgR     t    PF  totR  maxDD_R  pos_months%
+0  1355.0     2.77  37.2  0.072  1.52  1.12  97.9    -57.7         57.0
+  days with >=1 trade: 92%  | trades/day distribution: {0: 40, 1: 85, 2: 107, 3: 95, 4: 88, 5: 43, 6: 23, 7: 7, 8: 1, 9: 1}
+  worst day -8.0R, best day 28.9R, losing-day streak max 9
+  daily-R correlation between legs:
+               S7 NYMB USTEC  S7 NYMB US30  S8 NYPB US30
+S7 NYMB USTEC           1.00          0.24          0.10
+S7 NYMB US30            0.24          1.00          0.18
+S8 NYPB US30            0.10          0.18          1.00
+
+R by year:
+leg   S7 NYMB US30  S7 NYMB USTEC  S8 NYPB US30  TOTAL
+day                                                   
+2022          44.0           39.3          26.9  110.2
+2023          17.2           16.4         -13.8   19.8
+2024          -6.7           28.4          24.9   46.6
+2025          50.4           11.5          40.6  102.5
+2026          -9.7           -2.0           7.1   -4.6

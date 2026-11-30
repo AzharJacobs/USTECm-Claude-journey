@@ -1,0 +1,23 @@
+                                                              n            avgR        
+period                                                  2022-24 2025-26 2022-24 2025-26
+sym    N step                                                                          
+USTECm 3 A original (as published)                       1341.0   755.0  -0.062  -0.144
+         B + entry candle cannot hit target              1341.0   755.0  -0.100  -0.164
+         C + correct session clock (DST)                 1247.0   728.0  -0.122  -0.163
+         D + one trade at a time (no overlaps)           1179.0   703.0  -0.134  -0.152
+         E + real recorded spread + 0.5pt slip each way  1179.0   703.0  -0.669  -0.265
+       1 A original (as published)                        902.0   501.0  -0.096  -0.167
+         B + entry candle cannot hit target               902.0   501.0  -0.149  -0.197
+         C + correct session clock (DST)                  850.0   489.0  -0.170  -0.202
+         D + one trade at a time (no overlaps)            822.0   478.0  -0.171  -0.194
+         E + real recorded spread + 0.5pt slip each way   822.0   478.0  -0.809  -0.325
+US30m  3 A original (as published)                       1423.0   817.0  -0.121  -0.002
+         B + entry candle cannot hit target              1423.0   817.0  -0.172  -0.038
+         C + correct session clock (DST)                 1365.0   792.0  -0.197  -0.112
+         D + one trade at a time (no overlaps)           1294.0   754.0  -0.201  -0.119
+         E + real recorded spread + 0.5pt slip each way  1294.0   754.0  -0.722  -0.212
+       1 A original (as published)                        959.0   572.0  -0.130  -0.050
+         B + entry candle cannot hit target               959.0   572.0  -0.198  -0.092
+         C + correct session clock (DST)                  911.0   559.0  -0.230  -0.154
+         D + one trade at a time (no overlaps)            885.0   540.0  -0.239  -0.159
+         E + real recorded spread + 0.5pt slip each way   885.0   540.0  -0.861  -0.266

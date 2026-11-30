@@ -1,0 +1,6 @@
+Current (no fail-safe)                           22-24: win 40.1% avgR +0.118 DD  -49.1 | 25-26: win 42.4% avgR +0.121 DD  -39.1
+Trailing stop                                    22-24: win 43.4% avgR +0.091 DD  -39.6 | 25-26: win 43.8% avgR +0.091 DD  -21.5
+Fixed TP at 2R                                   22-24: win 42.9% avgR +0.048 DD  -41.6 | 25-26: win 45.6% avgR +0.099 DD  -39.9
+Your way: once +2R, exit if 30 min no new high   22-24: win 41.3% avgR +0.111 DD  -45.4 | 25-26: win 43.8% avgR +0.130 DD  -33.3
+Your way: once +4R, exit if 30 min no new high   22-24: win 40.5% avgR +0.118 DD  -45.5 | 25-26: win 42.7% avgR +0.115 DD  -38.1
+Trailing stop + your +2R stall exit              22-24: win 43.5% avgR +0.086 DD  -39.0 | 25-26: win 44.0% avgR +0.095 DD  -24.7

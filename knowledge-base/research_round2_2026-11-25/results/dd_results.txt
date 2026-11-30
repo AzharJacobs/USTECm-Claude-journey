@@ -1,0 +1,14 @@
+BASE                               22-24: n/day 3.00 avgR +0.076 totR  176.6 maxDD  -53.8 ret/DD  3.28 posM 56% || 25-26: n/day 2.77 avgR +0.072 totR   97.9 maxDD  -57.7 ret/DD  1.70 posM 57%
+D1 daily loss limit 2R             22-24: n/day 2.45 avgR +0.073 totR  138.7 maxDD  -78.4 ret/DD  1.77 posM 58% || 25-26: n/day 2.30 avgR +0.019 totR   21.5 maxDD  -81.0 ret/DD  0.26 posM 43%
+D1 daily loss limit 3R             22-24: n/day 2.81 avgR +0.078 totR  169.1 maxDD  -65.9 ret/DD  2.56 posM 56% || 25-26: n/day 2.61 avgR +0.075 totR   95.7 maxDD  -58.7 ret/DD  1.63 posM 52%
+D1 daily loss limit 4R             22-24: n/day 2.92 avgR +0.087 totR  197.0 maxDD  -49.4 ret/DD  3.99 posM 61% || 25-26: n/day 2.72 avgR +0.068 totR   91.0 maxDD  -60.4 ret/DD  1.51 posM 57%
+D2 max 3 trades/day                22-24: n/day 2.35 avgR +0.056 totR  101.2 maxDD  -69.3 ret/DD  1.46 posM 58% || 25-26: n/day 2.19 avgR +0.045 totR   48.2 maxDD  -51.8 ret/DD  0.93 posM 48%
+D2 max 4 trades/day                22-24: n/day 2.70 avgR +0.077 totR  161.7 maxDD  -60.3 ret/DD  2.68 posM 58% || 25-26: n/day 2.52 avgR +0.043 totR   53.1 maxDD  -57.4 ret/DD  0.93 posM 48%
+D2 max 5 trades/day                22-24: n/day 2.89 avgR +0.087 totR  194.4 maxDD  -54.1 ret/DD  3.59 posM 58% || 25-26: n/day 2.68 avgR +0.080 totR  104.8 maxDD  -58.1 ret/DD  1.80 posM 61%
+D3 max 1 open at once              22-24: n/day 2.11 avgR +0.050 totR   81.9 maxDD  -51.6 ret/DD  1.59 posM 56% || 25-26: n/day 1.97 avgR +0.076 totR   72.9 maxDD  -28.8 ret/DD  2.53 posM 61%
+D3 max 2 open at once              22-24: n/day 2.89 avgR +0.073 totR  164.2 maxDD  -53.4 ret/DD  3.08 posM 61% || 25-26: n/day 2.69 avgR +0.052 totR   68.2 maxDD  -56.8 ret/DD  1.20 posM 61%
+D4 over-stretch filter k=3         22-24: n/day 1.66 avgR +0.041 totR   52.7 maxDD  -44.2 ret/DD  1.19 posM 56% || 25-26: n/day 1.54 avgR +0.049 totR   37.2 maxDD  -39.8 ret/DD  0.93 posM 52%
+D4 over-stretch filter k=4         22-24: n/day 2.32 avgR +0.076 totR  137.2 maxDD  -41.3 ret/DD  3.32 posM 69% || 25-26: n/day 2.14 avgR -0.019 totR  -19.9 maxDD  -70.9 ret/DD -0.28 posM 39%
+D4 over-stretch filter k=5         22-24: n/day 2.69 avgR +0.077 totR  161.5 maxDD  -53.5 ret/DD  3.02 posM 61% || 25-26: n/day 2.47 avgR +0.021 totR   25.0 maxDD  -82.6 ret/DD  0.30 posM 48%
+D5 breakeven at +1R                22-24: n/day 3.08 avgR +0.098 totR  232.9 maxDD  -42.1 ret/DD  5.54 posM 61% || 25-26: n/day 2.85 avgR +0.032 totR   44.4 maxDD  -67.2 ret/DD  0.66 posM 43%
+D6 equity-curve filter (20)        22-24: n/day 1.65 avgR +0.087 totR  111.7 maxDD  -34.0 ret/DD  3.29 posM 53% || 25-26: n/day 1.48 avgR +0.018 totR   13.4 maxDD  -66.8 ret/DD  0.20 posM 39%

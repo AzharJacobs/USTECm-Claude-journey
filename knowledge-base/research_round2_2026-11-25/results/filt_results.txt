@@ -1,0 +1,30 @@
+BASE                               22-24: n/day 3.00 avgR +0.076 totR  176.6 maxDD  -53.8 ret/DD  3.28 posM 56% || 25-26: n/day 2.77 avgR +0.072 totR   97.9 maxDD  -57.7 ret/DD  1.70 posM 57%
+D1 daily loss limit 2R             22-24: n/day 2.45 avgR +0.073 totR  138.7 maxDD  -78.4 ret/DD  1.77 posM 58% || 25-26: n/day 2.30 avgR +0.019 totR   21.5 maxDD  -81.0 ret/DD  0.26 posM 43%
+D1 daily loss limit 3R             22-24: n/day 2.81 avgR +0.078 totR  169.1 maxDD  -65.9 ret/DD  2.56 posM 56% || 25-26: n/day 2.61 avgR +0.075 totR   95.7 maxDD  -58.7 ret/DD  1.63 posM 52%
+D1 daily loss limit 4R             22-24: n/day 2.92 avgR +0.087 totR  197.0 maxDD  -49.4 ret/DD  3.99 posM 61% || 25-26: n/day 2.72 avgR +0.068 totR   91.0 maxDD  -60.4 ret/DD  1.51 posM 57%
+D2 max 3 trades/day                22-24: n/day 2.35 avgR +0.056 totR  101.2 maxDD  -69.3 ret/DD  1.46 posM 58% || 25-26: n/day 2.19 avgR +0.045 totR   48.2 maxDD  -51.8 ret/DD  0.93 posM 48%
+D2 max 4 trades/day                22-24: n/day 2.70 avgR +0.077 totR  161.7 maxDD  -60.3 ret/DD  2.68 posM 58% || 25-26: n/day 2.52 avgR +0.043 totR   53.1 maxDD  -57.4 ret/DD  0.93 posM 48%
+D2 max 5 trades/day                22-24: n/day 2.89 avgR +0.087 totR  194.4 maxDD  -54.1 ret/DD  3.59 posM 58% || 25-26: n/day 2.68 avgR +0.080 totR  104.8 maxDD  -58.1 ret/DD  1.80 posM 61%
+D3 max 1 open at once              22-24: n/day 2.11 avgR +0.050 totR   81.9 maxDD  -51.6 ret/DD  1.59 posM 56% || 25-26: n/day 1.97 avgR +0.076 totR   72.9 maxDD  -28.8 ret/DD  2.53 posM 61%
+D3 max 2 open at once              22-24: n/day 2.89 avgR +0.073 totR  164.2 maxDD  -53.4 ret/DD  3.08 posM 61% || 25-26: n/day 2.69 avgR +0.052 totR   68.2 maxDD  -56.8 ret/DD  1.20 posM 61%
+D4 over-stretch filter k=3         22-24: n/day 1.66 avgR +0.041 totR   52.7 maxDD  -44.2 ret/DD  1.19 posM 56% || 25-26: n/day 1.54 avgR +0.049 totR   37.2 maxDD  -39.8 ret/DD  0.93 posM 52%
+D4 over-stretch filter k=4         22-24: n/day 2.32 avgR +0.076 totR  137.2 maxDD  -41.3 ret/DD  3.32 posM 69% || 25-26: n/day 2.14 avgR -0.019 totR  -19.9 maxDD  -70.9 ret/DD -0.28 posM 39%
+D4 over-stretch filter k=5         22-24: n/day 2.69 avgR +0.077 totR  161.5 maxDD  -53.5 ret/DD  3.02 posM 61% || 25-26: n/day 2.47 avgR +0.021 totR   25.0 maxDD  -82.6 ret/DD  0.30 posM 48%
+D5 breakeven at +1R                22-24: n/day 3.08 avgR +0.098 totR  232.9 maxDD  -42.1 ret/DD  5.54 posM 61% || 25-26: n/day 2.85 avgR +0.032 totR   44.4 maxDD  -67.2 ret/DD  0.66 posM 43%
+D6 equity-curve filter (20)        22-24: n/day 1.65 avgR +0.087 totR  111.7 maxDD  -34.0 ret/DD  3.29 posM 53% || 25-26: n/day 1.48 avgR +0.018 totR   13.4 maxDD  -66.8 ret/DD  0.20 posM 39%
+F1 F2 F3 F4 = 0 0 0 0              22-24: n/day 3.00 avgR +0.076 totR  176.6 maxDD  -53.8 ret/DD  3.28 posM 56% || 25-26: n/day 2.77 avgR +0.072 totR   97.9 maxDD  -57.7 ret/DD  1.70 posM 57%
+F1 F2 F3 F4 = 0 0 0 1              22-24: n/day 2.46 avgR +0.066 totR  126.3 maxDD  -45.0 ret/DD  2.81 posM 53% || 25-26: n/day 2.30 avgR +0.100 totR  113.0 maxDD  -36.7 ret/DD  3.08 posM 70%
+F1 F2 F3 F4 = 0 0 1 0              22-24: n/day 2.28 avgR +0.091 totR  160.7 maxDD  -36.4 ret/DD  4.42 posM 61% || 25-26: n/day 2.04 avgR +0.063 totR   62.6 maxDD  -53.2 ret/DD  1.18 posM 61%
+F1 F2 F3 F4 = 0 0 1 1              22-24: n/day 1.94 avgR +0.083 totR  125.0 maxDD  -34.1 ret/DD  3.67 posM 58% || 25-26: n/day 1.79 avgR +0.080 totR   70.1 maxDD  -42.9 ret/DD  1.63 posM 65%
+F1 F2 F3 F4 = 0 1 0 0              22-24: n/day 2.37 avgR +0.056 totR  103.5 maxDD  -44.0 ret/DD  2.35 posM 61% || 25-26: n/day 2.16 avgR +0.068 totR   71.7 maxDD  -46.1 ret/DD  1.55 posM 57%
+F1 F2 F3 F4 = 0 1 0 1              22-24: n/day 2.07 avgR +0.043 totR   68.6 maxDD  -37.5 ret/DD  1.83 posM 56% || 25-26: n/day 1.90 avgR +0.092 totR   86.1 maxDD  -34.8 ret/DD  2.47 posM 57%
+F1 F2 F3 F4 = 0 1 1 0              22-24: n/day 1.96 avgR +0.041 totR   62.1 maxDD  -28.6 ret/DD  2.17 posM 67% || 25-26: n/day 1.76 avgR +0.034 totR   29.7 maxDD  -47.8 ret/DD  0.62 posM 52%
+F1 F2 F3 F4 = 0 1 1 1              22-24: n/day 1.74 avgR +0.036 totR   48.6 maxDD  -33.3 ret/DD  1.46 posM 53% || 25-26: n/day 1.61 avgR +0.060 totR   47.3 maxDD  -39.5 ret/DD  1.20 posM 57%
+F1 F2 F3 F4 = 1 0 0 0              22-24: n/day 1.51 avgR +0.148 totR  174.0 maxDD  -37.7 ret/DD  4.62 posM 69% || 25-26: n/day 1.34 avgR +0.133 totR   87.2 maxDD  -30.8 ret/DD  2.83 posM 61%
+F1 F2 F3 F4 = 1 0 0 1              22-24: n/day 1.30 avgR +0.158 totR  159.8 maxDD  -30.3 ret/DD  5.28 posM 66% || 25-26: n/day 1.19 avgR +0.185 totR  107.6 maxDD  -20.0 ret/DD  5.38 posM 65%
+F1 F2 F3 F4 = 1 0 1 0              22-24: n/day 1.16 avgR +0.156 totR  140.1 maxDD  -27.8 ret/DD  5.04 posM 69% || 25-26: n/day 0.97 avgR +0.111 totR   52.8 maxDD  -25.6 ret/DD  2.06 posM 61%
+F1 F2 F3 F4 = 1 0 1 1              22-24: n/day 1.02 avgR +0.158 totR  125.0 maxDD  -22.7 ret/DD  5.50 posM 71% || 25-26: n/day 0.90 avgR +0.122 totR   53.8 maxDD  -23.5 ret/DD  2.29 posM 61%
+F1 F2 F3 F4 = 1 1 0 0              22-24: n/day 1.22 avgR +0.162 totR  152.8 maxDD  -22.2 ret/DD  6.88 posM 71% || 25-26: n/day 1.10 avgR +0.142 totR   76.2 maxDD  -27.2 ret/DD  2.80 posM 57%
+F1 F2 F3 F4 = 1 1 0 1              22-24: n/day 1.10 avgR +0.142 totR  121.3 maxDD  -22.6 ret/DD  5.37 posM 69% || 25-26: n/day 1.00 avgR +0.175 totR   85.4 maxDD  -22.5 ret/DD  3.80 posM 61%
+F1 F2 F3 F4 = 1 1 1 0              22-24: n/day 1.02 avgR +0.142 totR  112.2 maxDD  -23.1 ret/DD  4.86 posM 69% || 25-26: n/day 0.88 avgR +0.059 totR   25.3 maxDD  -26.2 ret/DD  0.96 posM 48%
+F1 F2 F3 F4 = 1 1 1 1              22-24: n/day 0.93 avgR +0.132 totR   94.8 maxDD  -23.5 ret/DD  4.04 posM 69% || 25-26: n/day 0.83 avgR +0.075 totR   30.5 maxDD  -25.9 ret/DD  1.17 posM 52%

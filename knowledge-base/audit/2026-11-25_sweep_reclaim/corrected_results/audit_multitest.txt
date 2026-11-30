@@ -1,0 +1,7 @@
+Buckets inspected: 20
+Positive in 4/4: 0  in 3/4: 3
+depth_b  (2.0, 99.0]    3
+stop_b   (4, 99]        3
+speed_b  away           3
+dtype: int64
+If there were no edge at all (coin flip per sample), expected buckets with >=3/4 positive: 6.2

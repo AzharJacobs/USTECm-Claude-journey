@@ -1,0 +1,12 @@
+close  all        USTECm  22-24: 1.89/day win 35.0% avgR -0.001 t -0.0 DD  -94.5 | 25-26: 1.88/day win 35.1% avgR -0.068 t -1.5 DD  -73.4
+close  with trend USTECm  22-24: 1.15/day win 35.6% avgR -0.000 t -0.0 DD  -34.4 | 25-26: 1.19/day win 35.5% avgR -0.030 t -0.5 DD  -29.9
+close  against    USTECm  22-24: 1.06/day win 33.7% avgR -0.033 t -0.6 DD  -59.5 | 25-26: 1.04/day win 34.8% avgR -0.066 t -1.0 DD  -41.4
+close  all        US30m   22-24: 1.99/day win 36.2% avgR -0.006 t -0.2 DD  -47.0 | 25-26: 2.11/day win 35.6% avgR -0.024 t -0.5 DD  -49.3
+close  with trend US30m   22-24: 1.21/day win 36.3% avgR +0.023 t +0.5 DD  -34.4 | 25-26: 1.25/day win 36.4% avgR +0.004 t +0.1 DD  -22.4
+close  against    US30m   22-24: 1.16/day win 36.5% avgR -0.038 t -0.8 DD  -49.0 | 25-26: 1.24/day win 35.5% avgR -0.027 t -0.5 DD  -39.2
+engulf all        USTECm  22-24: 1.30/day win 39.7% avgR +0.064 t +1.4 DD  -36.8 | 25-26: 1.27/day win 36.9% avgR -0.048 t -0.9 DD  -56.3
+engulf with trend USTECm  22-24: 0.81/day win 38.3% avgR +0.016 t +0.3 DD  -30.6 | 25-26: 0.81/day win 37.9% avgR -0.012 t -0.2 DD  -29.5
+engulf against    USTECm  22-24: 0.75/day win 37.2% avgR -0.001 t -0.0 DD  -29.3 | 25-26: 0.71/day win 37.0% avgR -0.046 t -0.7 DD  -32.8
+engulf all        US30m   22-24: 1.34/day win 37.3% avgR +0.029 t +0.7 DD  -32.6 | 25-26: 1.46/day win 37.8% avgR -0.054 t -1.1 DD  -38.5
+engulf with trend US30m   22-24: 0.81/day win 38.1% avgR +0.066 t +1.2 DD  -22.4 | 25-26: 0.87/day win 39.7% avgR +0.023 t +0.3 DD  -16.4
+engulf against    US30m   22-24: 0.79/day win 38.4% avgR +0.012 t +0.2 DD  -31.9 | 25-26: 0.86/day win 37.1% avgR -0.067 t -1.1 DD  -39.3

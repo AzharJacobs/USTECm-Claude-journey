@@ -1,0 +1,44 @@
+                                n    win%   avgR
+var                 oos                         
+break_atr_1.0R      False  2021.0  47.650 -0.105
+                    True   1157.0  49.784 -0.037
+break_atr_2.0R      False  2021.0  33.251 -0.089
+                    True   1157.0  32.757 -0.078
+break_atr_3.0R      False  2021.0  25.928 -0.088
+                    True   1157.0  27.226 -0.031
+break_next75        False  2021.0  37.655 -0.032
+                    True   1157.0  34.745 -0.043
+break_retest_next75 False  1321.0  37.774 -0.037
+                    True    753.0  34.794 -0.062
+fade_atr_1.0R       False  2021.0  51.509 -0.027
+                    True   1157.0  49.525 -0.043
+fade_atr_2.0R       False  2021.0  35.873 -0.010
+                    True   1157.0  32.757 -0.074
+fade_atr_3.0R       False  2021.0  28.253 -0.007
+                    True   1157.0  26.188 -0.061
+fade_confirm        False  1401.0  34.333 -0.059
+                    True    791.0  35.145 -0.009
+fade_next75         False  2021.0  38.595  0.000
+                    True   1157.0  34.572 -0.040
+                                n    win%   avgR
+var                 oos                         
+break_atr_1.0R      False  2077.0  48.050 -0.089
+                    True   1192.0  49.664 -0.042
+break_atr_2.0R      False  2077.0  33.077 -0.085
+                    True   1192.0  34.899 -0.020
+break_atr_3.0R      False  2077.0  26.818 -0.048
+                    True   1192.0  28.523  0.018
+break_next75        False  2077.0  33.702 -0.055
+                    True   1192.0  34.648 -0.005
+break_retest_next75 False  1361.0  32.917 -0.079
+                    True    758.0  35.488  0.021
+fade_atr_1.0R       False  2077.0  51.083 -0.026
+                    True   1192.0  49.581 -0.041
+fade_atr_2.0R       False  2077.0  35.195 -0.018
+                    True   1192.0  34.815 -0.012
+fade_atr_3.0R       False  2077.0  27.732 -0.009
+                    True   1192.0  27.433 -0.007
+fade_confirm        False  1419.0  32.276 -0.099
+                    True    799.0  35.920  0.017
+fade_next75         False  2077.0  36.013  0.013
+                    True   1192.0  34.144 -0.011

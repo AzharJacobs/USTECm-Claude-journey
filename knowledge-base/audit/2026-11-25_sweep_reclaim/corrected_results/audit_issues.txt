@@ -1,0 +1,16 @@
+######## USTECm
+ clock: level value differs on 12.7% of matched day-levels (summer 18.7%, winter 3.5%)
+        events orig=2096  ny-clock=1975 ; short previous days used: orig 172, ny 4
+ entry candle: 134 of 2096 trades (6.4%) hit 2R target ON the entry candle; = 18.4% of all winners
+ overlap: 129 of 2096 trades (6.2%) opened while another sweep trade was still open; 79 events share the exact same sweep candle as another level
+ PDH/PDL "from above/below" (price already past level at 09:00 SAST): 212 events
+ cost: assumed 1.2; recorded spread at entry median IS 4.62, OOS 1.81 (price units)
+ risk size: median stop 14.5 pts; 33.3% of trades have stop < 10 pts
+######## US30m
+ clock: level value differs on 11.3% of matched day-levels (summer 17.1%, winter 2.8%)
+        events orig=2241  ny-clock=2158 ; short previous days used: orig 172, ny 4
+ entry candle: 163 of 2240 trades (7.3%) hit 2R target ON the entry candle; = 20.8% of all winners
+ overlap: 148 of 2240 trades (6.6%) opened while another sweep trade was still open; 84 events share the exact same sweep candle as another level
+ PDH/PDL "from above/below" (price already past level at 09:00 SAST): 181 events
+ cost: assumed 1.5; recorded spread at entry median IS 7.00, OOS 2.08 (price units)
+ risk size: median stop 20.8 pts; 21.2% of trades have stop < 10 pts

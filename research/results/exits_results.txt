@@ -1,0 +1,7 @@
+Current (no fail-safe)                         22-24: win 40.1% avgR +0.118 DD  -49.1 | 25-26: win 42.4% avgR +0.121 DD  -39.1
+Stop to entry at +1R                           22-24: win 33.0% avgR +0.117 DD  -44.0 | 25-26: win 35.1% avgR +0.098 DD  -41.4
+Stop to entry at +2R                           22-24: win 38.6% avgR +0.120 DD  -46.1 | 25-26: win 40.8% avgR +0.107 DD  -40.1
+Close half at +1R, stop to entry               22-24: win 52.3% avgR +0.061 DD  -36.3 | 25-26: win 52.1% avgR +0.055 DD  -39.4
+Close half at +2R, stop to entry               22-24: win 42.9% avgR +0.080 DD  -42.1 | 25-26: win 45.0% avgR +0.090 DD  -36.0
+Trail stop 1.5R behind best price (after +1R)  22-24: win 43.4% avgR +0.091 DD  -39.6 | 25-26: win 43.8% avgR +0.091 DD  -21.5
+Exit after 30 min if not +0.5R yet             22-24: win 38.3% avgR +0.098 DD  -46.8 | 25-26: win 40.0% avgR +0.103 DD  -41.8

@@ -1,0 +1,12 @@
+USTECm corrected, account cost
+  ALL            22-24: n=1179 avgR=-0.249 | 25-26: n=703 avgR=-0.219
+  sweep<=0.3ATR  22-24: n=429 avgR=-0.423 | 25-26: n=260 avgR=-0.333
+  sweep>0.3ATR   22-24: n=750 avgR=-0.149 | 25-26: n=443 avgR=-0.152
+  stop<1ATR      22-24: n=444 avgR=-0.411 | 25-26: n=269 avgR=-0.420
+  stop>=1ATR     22-24: n=735 avgR=-0.150 | 25-26: n=434 avgR=-0.094
+US30m corrected, account cost
+  ALL            22-24: n=1294 avgR=-0.266 | 25-26: n=754 avgR=-0.166
+  sweep<=0.3ATR  22-24: n=449 avgR=-0.378 | 25-26: n=294 avgR=-0.299
+  sweep>0.3ATR   22-24: n=845 avgR=-0.207 | 25-26: n=460 avgR=-0.081
+  stop<1ATR      22-24: n=457 avgR=-0.554 | 25-26: n=299 avgR=-0.295
+  stop>=1ATR     22-24: n=837 avgR=-0.109 | 25-26: n=455 avgR=-0.081

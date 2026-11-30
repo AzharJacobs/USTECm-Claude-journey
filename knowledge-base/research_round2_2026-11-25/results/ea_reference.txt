@@ -1,0 +1,14 @@
+2022-24: trades 1699 win 43.5% avgR +0.086 DD -39.0
+2025-26: trades 1013 win 44.0% avgR +0.095 DD -24.7
+trades >= 1.7R: ~5.5/month
+trades >= 3R: ~1.6/month
+trades >= 4.5R: ~0.6/month
+losers 56%  trades/month 47  R/month 4.2
+
+EA reference 2025-01-02..2026-11-20, per leg:
+           trades   win   avgR  totR
+strat                               
+S7 US30m      224  37.1  0.084  18.8
+S7 USTECm     199  46.2  0.213  42.4
+S8 US30m      290  44.1  0.093  27.1
+S8 USTECm     300  47.7  0.027   8.2

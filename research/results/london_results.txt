@@ -1,0 +1,11 @@
+Current (no fail-safe)                           22-24: win 40.1% avgR +0.118 DD  -49.1 | 25-26: win 42.4% avgR +0.121 DD  -39.1
+Trailing stop                                    22-24: win 43.4% avgR +0.091 DD  -39.6 | 25-26: win 43.8% avgR +0.091 DD  -21.5
+Fixed TP at 2R                                   22-24: win 42.9% avgR +0.048 DD  -41.6 | 25-26: win 45.6% avgR +0.099 DD  -39.9
+Your way: once +2R, exit if 30 min no new high   22-24: win 41.3% avgR +0.111 DD  -45.4 | 25-26: win 43.8% avgR +0.130 DD  -33.3
+Your way: once +4R, exit if 30 min no new high   22-24: win 40.5% avgR +0.118 DD  -45.5 | 25-26: win 42.7% avgR +0.115 DD  -38.1
+T=1.5 USTECm  22-24: n/day 0.94 win 27.0% avgR -0.078 t -1.0 DD  -99.8 | 25-26: n/day 0.88 win 30.5% avgR -0.024 t -0.2 DD  -57.5
+T=1.5 US30m   22-24: n/day 0.93 win 26.8% avgR +0.015 t +0.2 DD -101.7 | 25-26: n/day 1.03 win 24.5% avgR -0.031 t -0.3 DD  -94.0
+T=2 USTECm  22-24: n/day 0.81 win 27.6% avgR -0.046 t -0.5 DD  -83.1 | 25-26: n/day 0.76 win 30.2% avgR -0.040 t -0.4 DD  -45.0
+T=2 US30m   22-24: n/day 0.80 win 28.4% avgR +0.048 t +0.5 DD  -75.1 | 25-26: n/day 0.88 win 25.2% avgR -0.039 t -0.3 DD  -66.1
+T=3 USTECm  22-24: n/day 0.58 win 30.7% avgR +0.029 t +0.3 DD  -36.7 | 25-26: n/day 0.52 win 32.4% avgR -0.008 t -0.1 DD  -29.0
+T=3 US30m   22-24: n/day 0.60 win 28.4% avgR +0.016 t +0.1 DD  -63.3 | 25-26: n/day 0.65 win 26.8% avgR +0.006 t +0.0 DD  -37.4

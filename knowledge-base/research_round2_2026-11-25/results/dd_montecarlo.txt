@@ -1,0 +1,3 @@
+22-24: actual maxDD -53.8R | shuffled order: median -52.4R, worst 5% -82.3R | any 1-year: median -36.3R, worst 5% -68.3R
+25-26: actual maxDD -57.7R | shuffled order: median -42.9R, worst 5% -68.1R | any 1-year: median -34.9R, worst 5% -66.4R
+median stop size (pts): {'S7 NYMB US30': 59.0, 'S7 NYMB USTEC': 38.0, 'S8 NYPB US30': 76.0}

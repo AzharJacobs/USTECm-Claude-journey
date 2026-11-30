@@ -1,0 +1,121 @@
+sym,stop,target,cost,period,n,avgR
+USTECm,sweep+0.1ATR,1R,account 1.12/1.3 + 0.5 slip,2022-24,1196,-0.319
+USTECm,sweep+0.1ATR,1R,account 1.12/1.3 + 0.5 slip,2025-26,707,-0.317
+USTECm,sweep+0.1ATR,1R,recorded spread + 0.5 slip,2022-24,1196,-0.738
+USTECm,sweep+0.1ATR,1R,recorded spread + 0.5 slip,2025-26,707,-0.364
+USTECm,sweep+0.1ATR,2R,account 1.12/1.3 + 0.5 slip,2022-24,1179,-0.249
+USTECm,sweep+0.1ATR,2R,account 1.12/1.3 + 0.5 slip,2025-26,703,-0.219
+USTECm,sweep+0.1ATR,2R,recorded spread + 0.5 slip,2022-24,1179,-0.669
+USTECm,sweep+0.1ATR,2R,recorded spread + 0.5 slip,2025-26,703,-0.265
+USTECm,sweep+0.1ATR,3R,account 1.12/1.3 + 0.5 slip,2022-24,1169,-0.208
+USTECm,sweep+0.1ATR,3R,account 1.12/1.3 + 0.5 slip,2025-26,698,-0.181
+USTECm,sweep+0.1ATR,3R,recorded spread + 0.5 slip,2022-24,1169,-0.629
+USTECm,sweep+0.1ATR,3R,recorded spread + 0.5 slip,2025-26,698,-0.227
+USTECm,sweep+0.25ATR,1R,account 1.12/1.3 + 0.5 slip,2022-24,1196,-0.255
+USTECm,sweep+0.25ATR,1R,account 1.12/1.3 + 0.5 slip,2025-26,707,-0.219
+USTECm,sweep+0.25ATR,1R,recorded spread + 0.5 slip,2022-24,1196,-0.589
+USTECm,sweep+0.25ATR,1R,recorded spread + 0.5 slip,2025-26,707,-0.257
+USTECm,sweep+0.25ATR,2R,account 1.12/1.3 + 0.5 slip,2022-24,1177,-0.186
+USTECm,sweep+0.25ATR,2R,account 1.12/1.3 + 0.5 slip,2025-26,703,-0.147
+USTECm,sweep+0.25ATR,2R,recorded spread + 0.5 slip,2022-24,1177,-0.522
+USTECm,sweep+0.25ATR,2R,recorded spread + 0.5 slip,2025-26,703,-0.185
+USTECm,sweep+0.25ATR,3R,account 1.12/1.3 + 0.5 slip,2022-24,1167,-0.201
+USTECm,sweep+0.25ATR,3R,account 1.12/1.3 + 0.5 slip,2025-26,694,-0.125
+USTECm,sweep+0.25ATR,3R,recorded spread + 0.5 slip,2022-24,1167,-0.537
+USTECm,sweep+0.25ATR,3R,recorded spread + 0.5 slip,2025-26,694,-0.163
+USTECm,sweep+0.5ATR,1R,account 1.12/1.3 + 0.5 slip,2022-24,1193,-0.214
+USTECm,sweep+0.5ATR,1R,account 1.12/1.3 + 0.5 slip,2025-26,700,-0.172
+USTECm,sweep+0.5ATR,1R,recorded spread + 0.5 slip,2022-24,1193,-0.476
+USTECm,sweep+0.5ATR,1R,recorded spread + 0.5 slip,2025-26,700,-0.202
+USTECm,sweep+0.5ATR,2R,account 1.12/1.3 + 0.5 slip,2022-24,1171,-0.159
+USTECm,sweep+0.5ATR,2R,account 1.12/1.3 + 0.5 slip,2025-26,697,-0.11
+USTECm,sweep+0.5ATR,2R,recorded spread + 0.5 slip,2022-24,1171,-0.422
+USTECm,sweep+0.5ATR,2R,recorded spread + 0.5 slip,2025-26,697,-0.14
+USTECm,sweep+0.5ATR,3R,account 1.12/1.3 + 0.5 slip,2022-24,1158,-0.217
+USTECm,sweep+0.5ATR,3R,account 1.12/1.3 + 0.5 slip,2025-26,684,-0.087
+USTECm,sweep+0.5ATR,3R,recorded spread + 0.5 slip,2022-24,1158,-0.481
+USTECm,sweep+0.5ATR,3R,recorded spread + 0.5 slip,2025-26,684,-0.117
+USTECm,"sweep+0.1ATR, min 1.0ATR",1R,account 1.12/1.3 + 0.5 slip,2022-24,1192,-0.2
+USTECm,"sweep+0.1ATR, min 1.0ATR",1R,account 1.12/1.3 + 0.5 slip,2025-26,706,-0.197
+USTECm,"sweep+0.1ATR, min 1.0ATR",1R,recorded spread + 0.5 slip,2022-24,1192,-0.493
+USTECm,"sweep+0.1ATR, min 1.0ATR",1R,recorded spread + 0.5 slip,2025-26,706,-0.231
+USTECm,"sweep+0.1ATR, min 1.0ATR",2R,account 1.12/1.3 + 0.5 slip,2022-24,1175,-0.168
+USTECm,"sweep+0.1ATR, min 1.0ATR",2R,account 1.12/1.3 + 0.5 slip,2025-26,702,-0.127
+USTECm,"sweep+0.1ATR, min 1.0ATR",2R,recorded spread + 0.5 slip,2022-24,1175,-0.461
+USTECm,"sweep+0.1ATR, min 1.0ATR",2R,recorded spread + 0.5 slip,2025-26,702,-0.16
+USTECm,"sweep+0.1ATR, min 1.0ATR",3R,account 1.12/1.3 + 0.5 slip,2022-24,1164,-0.199
+USTECm,"sweep+0.1ATR, min 1.0ATR",3R,account 1.12/1.3 + 0.5 slip,2025-26,697,-0.122
+USTECm,"sweep+0.1ATR, min 1.0ATR",3R,recorded spread + 0.5 slip,2022-24,1164,-0.492
+USTECm,"sweep+0.1ATR, min 1.0ATR",3R,recorded spread + 0.5 slip,2025-26,697,-0.156
+USTECm,"sweep+0.1ATR, min 2.0ATR",1R,account 1.12/1.3 + 0.5 slip,2022-24,1185,-0.111
+USTECm,"sweep+0.1ATR, min 2.0ATR",1R,account 1.12/1.3 + 0.5 slip,2025-26,701,-0.149
+USTECm,"sweep+0.1ATR, min 2.0ATR",1R,recorded spread + 0.5 slip,2022-24,1185,-0.302
+USTECm,"sweep+0.1ATR, min 2.0ATR",1R,recorded spread + 0.5 slip,2025-26,701,-0.17
+USTECm,"sweep+0.1ATR, min 2.0ATR",2R,account 1.12/1.3 + 0.5 slip,2022-24,1164,-0.115
+USTECm,"sweep+0.1ATR, min 2.0ATR",2R,account 1.12/1.3 + 0.5 slip,2025-26,692,-0.099
+USTECm,"sweep+0.1ATR, min 2.0ATR",2R,recorded spread + 0.5 slip,2022-24,1164,-0.306
+USTECm,"sweep+0.1ATR, min 2.0ATR",2R,recorded spread + 0.5 slip,2025-26,692,-0.12
+USTECm,"sweep+0.1ATR, min 2.0ATR",3R,account 1.12/1.3 + 0.5 slip,2022-24,1149,-0.141
+USTECm,"sweep+0.1ATR, min 2.0ATR",3R,account 1.12/1.3 + 0.5 slip,2025-26,684,-0.115
+USTECm,"sweep+0.1ATR, min 2.0ATR",3R,recorded spread + 0.5 slip,2022-24,1149,-0.332
+USTECm,"sweep+0.1ATR, min 2.0ATR",3R,recorded spread + 0.5 slip,2025-26,684,-0.136
+US30m,sweep+0.1ATR,1R,account 1.12/1.3 + 0.5 slip,2022-24,1308,-0.333
+US30m,sweep+0.1ATR,1R,account 1.12/1.3 + 0.5 slip,2025-26,760,-0.258
+US30m,sweep+0.1ATR,1R,recorded spread + 0.5 slip,2022-24,1308,-0.789
+US30m,sweep+0.1ATR,1R,recorded spread + 0.5 slip,2025-26,760,-0.304
+US30m,sweep+0.1ATR,2R,account 1.12/1.3 + 0.5 slip,2022-24,1294,-0.266
+US30m,sweep+0.1ATR,2R,account 1.12/1.3 + 0.5 slip,2025-26,754,-0.166
+US30m,sweep+0.1ATR,2R,recorded spread + 0.5 slip,2022-24,1294,-0.722
+US30m,sweep+0.1ATR,2R,recorded spread + 0.5 slip,2025-26,754,-0.212
+US30m,sweep+0.1ATR,3R,account 1.12/1.3 + 0.5 slip,2022-24,1279,-0.232
+US30m,sweep+0.1ATR,3R,account 1.12/1.3 + 0.5 slip,2025-26,746,-0.152
+US30m,sweep+0.1ATR,3R,recorded spread + 0.5 slip,2022-24,1279,-0.688
+US30m,sweep+0.1ATR,3R,recorded spread + 0.5 slip,2025-26,746,-0.198
+US30m,sweep+0.25ATR,1R,account 1.12/1.3 + 0.5 slip,2022-24,1309,-0.26
+US30m,sweep+0.25ATR,1R,account 1.12/1.3 + 0.5 slip,2025-26,760,-0.207
+US30m,sweep+0.25ATR,1R,recorded spread + 0.5 slip,2022-24,1309,-0.631
+US30m,sweep+0.25ATR,1R,recorded spread + 0.5 slip,2025-26,760,-0.243
+US30m,sweep+0.25ATR,2R,account 1.12/1.3 + 0.5 slip,2022-24,1293,-0.189
+US30m,sweep+0.25ATR,2R,account 1.12/1.3 + 0.5 slip,2025-26,752,-0.128
+US30m,sweep+0.25ATR,2R,recorded spread + 0.5 slip,2022-24,1293,-0.56
+US30m,sweep+0.25ATR,2R,recorded spread + 0.5 slip,2025-26,752,-0.165
+US30m,sweep+0.25ATR,3R,account 1.12/1.3 + 0.5 slip,2022-24,1275,-0.185
+US30m,sweep+0.25ATR,3R,account 1.12/1.3 + 0.5 slip,2025-26,744,-0.104
+US30m,sweep+0.25ATR,3R,recorded spread + 0.5 slip,2022-24,1275,-0.556
+US30m,sweep+0.25ATR,3R,recorded spread + 0.5 slip,2025-26,744,-0.14
+US30m,sweep+0.5ATR,1R,account 1.12/1.3 + 0.5 slip,2022-24,1305,-0.186
+US30m,sweep+0.5ATR,1R,account 1.12/1.3 + 0.5 slip,2025-26,758,-0.126
+US30m,sweep+0.5ATR,1R,recorded spread + 0.5 slip,2022-24,1305,-0.477
+US30m,sweep+0.5ATR,1R,recorded spread + 0.5 slip,2025-26,758,-0.154
+US30m,sweep+0.5ATR,2R,account 1.12/1.3 + 0.5 slip,2022-24,1285,-0.191
+US30m,sweep+0.5ATR,2R,account 1.12/1.3 + 0.5 slip,2025-26,749,-0.096
+US30m,sweep+0.5ATR,2R,recorded spread + 0.5 slip,2022-24,1285,-0.482
+US30m,sweep+0.5ATR,2R,recorded spread + 0.5 slip,2025-26,749,-0.124
+US30m,sweep+0.5ATR,3R,account 1.12/1.3 + 0.5 slip,2022-24,1268,-0.17
+US30m,sweep+0.5ATR,3R,account 1.12/1.3 + 0.5 slip,2025-26,738,-0.083
+US30m,sweep+0.5ATR,3R,recorded spread + 0.5 slip,2022-24,1268,-0.461
+US30m,sweep+0.5ATR,3R,recorded spread + 0.5 slip,2025-26,738,-0.112
+US30m,"sweep+0.1ATR, min 1.0ATR",1R,account 1.12/1.3 + 0.5 slip,2022-24,1306,-0.194
+US30m,"sweep+0.1ATR, min 1.0ATR",1R,account 1.12/1.3 + 0.5 slip,2025-26,760,-0.146
+US30m,"sweep+0.1ATR, min 1.0ATR",1R,recorded spread + 0.5 slip,2022-24,1306,-0.516
+US30m,"sweep+0.1ATR, min 1.0ATR",1R,recorded spread + 0.5 slip,2025-26,760,-0.177
+US30m,"sweep+0.1ATR, min 1.0ATR",2R,account 1.12/1.3 + 0.5 slip,2022-24,1291,-0.166
+US30m,"sweep+0.1ATR, min 1.0ATR",2R,account 1.12/1.3 + 0.5 slip,2025-26,753,-0.106
+US30m,"sweep+0.1ATR, min 1.0ATR",2R,recorded spread + 0.5 slip,2022-24,1291,-0.489
+US30m,"sweep+0.1ATR, min 1.0ATR",2R,recorded spread + 0.5 slip,2025-26,753,-0.138
+US30m,"sweep+0.1ATR, min 1.0ATR",3R,account 1.12/1.3 + 0.5 slip,2022-24,1276,-0.147
+US30m,"sweep+0.1ATR, min 1.0ATR",3R,account 1.12/1.3 + 0.5 slip,2025-26,746,-0.1
+US30m,"sweep+0.1ATR, min 1.0ATR",3R,recorded spread + 0.5 slip,2022-24,1276,-0.469
+US30m,"sweep+0.1ATR, min 1.0ATR",3R,recorded spread + 0.5 slip,2025-26,746,-0.131
+US30m,"sweep+0.1ATR, min 2.0ATR",1R,account 1.12/1.3 + 0.5 slip,2022-24,1298,-0.101
+US30m,"sweep+0.1ATR, min 2.0ATR",1R,account 1.12/1.3 + 0.5 slip,2025-26,749,-0.061
+US30m,"sweep+0.1ATR, min 2.0ATR",1R,recorded spread + 0.5 slip,2022-24,1298,-0.311
+US30m,"sweep+0.1ATR, min 2.0ATR",1R,recorded spread + 0.5 slip,2025-26,749,-0.081
+US30m,"sweep+0.1ATR, min 2.0ATR",2R,account 1.12/1.3 + 0.5 slip,2022-24,1281,-0.077
+US30m,"sweep+0.1ATR, min 2.0ATR",2R,account 1.12/1.3 + 0.5 slip,2025-26,741,-0.035
+US30m,"sweep+0.1ATR, min 2.0ATR",2R,recorded spread + 0.5 slip,2022-24,1281,-0.287
+US30m,"sweep+0.1ATR, min 2.0ATR",2R,recorded spread + 0.5 slip,2025-26,741,-0.055
+US30m,"sweep+0.1ATR, min 2.0ATR",3R,account 1.12/1.3 + 0.5 slip,2022-24,1261,-0.097
+US30m,"sweep+0.1ATR, min 2.0ATR",3R,account 1.12/1.3 + 0.5 slip,2025-26,731,-0.044
+US30m,"sweep+0.1ATR, min 2.0ATR",3R,recorded spread + 0.5 slip,2022-24,1261,-0.308
+US30m,"sweep+0.1ATR, min 2.0ATR",3R,recorded spread + 0.5 slip,2025-26,731,-0.064

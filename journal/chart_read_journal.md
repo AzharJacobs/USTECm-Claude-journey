@@ -1,0 +1,33 @@
+# 30-day chart-read journal (OANDA NAS100USD / US30USD)
+
+Live version: Claude Sheet https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
+This file is a snapshot (30 Nov 2026, 14:10 SAST). All times SAST.
+
+Scoring rule: entry must trade through; SL or TP1 first (same 5m candle = Lost);
+at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
+
+## Trades
+
+| Date | Time | Index | Setup | Dir | Zone | Entry | SL | TP1 | TP2 | Status | R | What happened |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 26 Nov | 05:52 | USTEC | Plan A | Sell | 26,250-26,380 | 26,300 | 26,420 | 26,000 | 25,920 | Won | +1.1 | Filled ~07:15 after rejection at 26,388. Low 26,085 (TP1 missed by 85). Thin Thanksgiving chop, closed at session end ~26,170. |
+| 26 Nov | 05:52 | USTEC | Plan B | Buy | 26,250-26,380 | 26,320 | 26,180 | 26,750 | 27,000 | Not triggered | | No H1 close above 26,400. |
+| 27 Nov | 09:06 | USTEC | Plan A | Buy | 26,400-26,500 | 26,450 | 26,330 | 26,700 | 26,950 | Not triggered | | Zone ~150 too low. 16:30 crash went straight through with no rejection. |
+| 27 Nov | 09:06 | USTEC | Plan B | Sell | 26,850-27,030 | 26,920 | 27,070 | 26,620 | 26,450 | Not triggered | | Double top at 26,840, 10 pts under the zone. |
+| 27 Nov | 09:06 | US30 | Plan A | Buy | 50,400-50,480 | 50,470 | 50,330 | 50,750 | 50,950 | Won | +2.2 | 16:30 crash to ~50,400, rejection wicks, filled ~17:05. TP1 ~18:30; rest closed at session end ~50,815. |
+| 27 Nov | 07:30 | USTEC | **User trade** | Sell | ~26,800-26,820 | 26,809 | 26,906 | 26,606 | | Won | +2.1 | Azhar sold the stall at the overnight high. |
+| 27 Nov | 09:50 | USTEC | **User trade** | Buy | ~26,600-26,620 | 26,617 | 26,554 | 26,811 | | Won | +3.1 | Azhar bought the 26,600 low; ran back to 26,811. |
+| 27 Nov | 12:10 | USTEC | Plan C | Buy | 26,600-26,620 | 26,615 | 26,550 | 26,800 | 26,830 | Lost | -1.0 | No real stall; wick to ~26,536 hit SL, then bounced. |
+| 27 Nov | 12:10 | USTEC | Plan D | Sell | 26,580-26,600 | 26,590 | 26,660 | 26,460 | 26,400 | Not triggered | | Break at 16:15 but no retest; crashed to 26,180. |
+| 27 Nov | 12:10 | US30 | Plan B | Buy | 50,750-50,770 | 50,765 | 50,700 | 50,890 | 50,950 | Won | +1.0 | Wicked into zone ~13:50, TP1 ~14:50; rest stopped at entry in the 16:30 crash. |
+| 30 Nov | 09:40 | USTEC | Plan A | Buy | 26,960-27,000 | 26,990 | 26,920 | 27,130 | 27,200 | Lost | -1.0 | Filled ~10:05; ~12:00 wick to 26,904 took SL, then reversed to 27,030 (stop sweep). |
+| 30 Nov | 09:40 | USTEC | Plan B | Buy | 26,840-26,880 | 26,870 | 26,800 | 27,010 | 27,100 | Planned | | |
+| 30 Nov | 09:40 | US30 | Plan A | Buy | 50,900-50,940 | 50,935 | 50,870 | 51,065 | 51,150 | Lost | -1.0 | Filled ~10:35; same ~12:00 dip, wick to 50,863 took SL by 7 pts, then reversed to 50,983. |
+| 30 Nov | 09:40 | US30 | Plan B | Buy | 50,780-50,820 | 50,815 | 50,745 | 50,955 | 51,000 | Planned | | |
+
+## Score so far
+
+| | Trades | Won | Lost | Total R | Avg R |
+|---|---|---|---|---|---|
+| Claude | 6 | 3 | 3 | +1.3 | +0.2 |
+| Azhar | 2 | 2 | 0 | +5.2 | +2.6 |

@@ -1,0 +1,3 @@
+4f3ba327dc8f3017a7a3e73b3571ab5f  /home/claude/kb/results/sweep_reclaim.txt
+28f7dfa09377255a295efd2c39d5aeae  /home/claude/kb/scripts/sweep.py
+288daf5db4d73419d25a4a13c7d91fc9  /home/claude/kb/scripts/sweep_slice.py

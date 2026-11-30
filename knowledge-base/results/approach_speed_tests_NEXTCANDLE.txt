@@ -1,0 +1,60 @@
+
+######## USTECm
+
+-- break_atr_2.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 271 win= 32.8% avgR=-0.100 | OOS n= 112 win= 27.7% avgR=-0.205
+  slope   0..2   IS  n= 784 win= 33.0% avgR=-0.112 | OOS n= 493 win= 31.8% avgR=-0.095
+  slope   2..4   IS  n= 648 win= 32.7% avgR=-0.097 | OOS n= 360 win= 33.1% avgR=-0.089
+  slope   4..6   IS  n= 230 win= 34.8% avgR=-0.019 | OOS n= 134 win= 38.1% avgR=+0.093
+  slope   6..99  IS  n=  88 win= 36.4% avgR=+0.028 | OOS n=  58 win= 36.2% avgR=-0.017
+
+-- break_atr_3.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 271 win= 21.0% avgR=-0.264 | OOS n= 112 win= 25.0% avgR=-0.044
+  slope   0..2   IS  n= 784 win= 28.1% avgR=-0.032 | OOS n= 493 win= 26.2% avgR=-0.055
+  slope   2..4   IS  n= 648 win= 25.0% avgR=-0.113 | OOS n= 360 win= 26.9% avgR=-0.067
+  slope   4..6   IS  n= 230 win= 26.5% avgR=-0.027 | OOS n= 134 win= 32.1% avgR=+0.152
+  slope   6..99  IS  n=  88 win= 27.3% avgR=-0.015 | OOS n=  58 win= 31.0% avgR=-0.006
+
+-- fade_atr_1.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 271 win= 51.3% avgR=-0.041 | OOS n= 112 win= 57.1% avgR=+0.100
+  slope   0..2   IS  n= 784 win= 52.3% avgR=-0.013 | OOS n= 493 win= 47.3% avgR=-0.092
+  slope   2..4   IS  n= 648 win= 51.2% avgR=-0.027 | OOS n= 360 win= 51.4% avgR=+0.001
+  slope   4..6   IS  n= 230 win= 50.4% avgR=-0.046 | OOS n= 134 win= 45.5% avgR=-0.121
+  slope   6..99  IS  n=  88 win= 50.0% avgR=-0.055 | OOS n=  58 win= 51.7% avgR=+0.004
+
+-- fade_atr_2.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 271 win= 33.2% avgR=-0.070 | OOS n= 112 win= 36.6% avgR=+0.061
+  slope   0..2   IS  n= 784 win= 36.6% avgR=-0.012 | OOS n= 493 win= 30.8% avgR=-0.154
+  slope   2..4   IS  n= 648 win= 35.5% avgR=-0.011 | OOS n= 360 win= 36.7% avgR=+0.056
+  slope   4..6   IS  n= 230 win= 35.7% avgR=-0.002 | OOS n= 134 win= 26.9% avgR=-0.232
+  slope   6..99  IS  n=  88 win= 40.9% avgR=+0.182 | OOS n=  58 win= 31.0% avgR=-0.100
+
+######## US30m
+
+-- break_atr_2.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 259 win= 30.5% avgR=-0.154 | OOS n= 140 win= 26.4% avgR=-0.248
+  slope   0..2   IS  n= 805 win= 35.8% avgR=-0.019 | OOS n= 507 win= 34.9% avgR=-0.024
+  slope   2..4   IS  n= 664 win= 32.5% avgR=-0.098 | OOS n= 353 win= 36.0% avgR=+0.015
+  slope   4..6   IS  n= 273 win= 26.4% avgR=-0.269 | OOS n= 145 win= 39.3% avgR=+0.119
+  slope   6..99  IS  n=  76 win= 42.1% avgR=+0.216 | OOS n=  47 win= 38.3% avgR=+0.023
+
+-- break_atr_3.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 259 win= 26.6% avgR=-0.037 | OOS n= 140 win= 21.4% avgR=-0.212
+  slope   0..2   IS  n= 805 win= 28.4% avgR=-0.009 | OOS n= 507 win= 28.4% avgR=+0.006
+  slope   2..4   IS  n= 664 win= 26.8% avgR=-0.047 | OOS n= 353 win= 29.5% avgR=+0.060
+  slope   4..6   IS  n= 273 win= 20.5% avgR=-0.258 | OOS n= 145 win= 32.4% avgR=+0.153
+  slope   6..99  IS  n=  76 win= 32.9% avgR=+0.254 | OOS n=  47 win= 31.9% avgR=+0.087
+
+-- fade_atr_1.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 259 win= 56.4% avgR=+0.072 | OOS n= 140 win= 60.0% avgR=+0.163
+  slope   0..2   IS  n= 805 win= 48.6% avgR=-0.069 | OOS n= 507 win= 50.3% avgR=-0.027
+  slope   2..4   IS  n= 664 win= 52.4% avgR=-0.005 | OOS n= 353 win= 46.5% avgR=-0.100
+  slope   4..6   IS  n= 273 win= 51.3% avgR=-0.026 | OOS n= 145 win= 45.5% avgR=-0.124
+  slope   6..99  IS  n=  76 win= 47.4% avgR=-0.100 | OOS n=  47 win= 46.8% avgR=-0.092
+
+-- fade_atr_2.0R slope thresholds (move into level, in ATRs over 30min)
+  slope -99..0   IS  n= 259 win= 40.9% avgR=+0.150 | OOS n= 140 win= 44.3% avgR=+0.287
+  slope   0..2   IS  n= 805 win= 34.9% avgR=-0.022 | OOS n= 507 win= 35.3% avgR=-0.001
+  slope   2..4   IS  n= 664 win= 34.6% avgR=-0.045 | OOS n= 353 win= 32.9% avgR=-0.077
+  slope   4..6   IS  n= 273 win= 33.0% avgR=-0.074 | OOS n= 145 win= 30.3% avgR=-0.142
+  slope   6..99  IS  n=  76 win= 31.6% avgR=-0.120 | OOS n=  47 win= 29.8% avgR=-0.135

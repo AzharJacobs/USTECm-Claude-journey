@@ -1,0 +1,41 @@
+sym,N,step,period,n,win,avgR
+USTECm,3,A original (as published),2022-24,1341,36.5,-0.062
+USTECm,3,A original (as published),2025-26,755,31.9,-0.144
+USTECm,3,B + entry candle cannot hit target,2022-24,1341,35.2,-0.1
+USTECm,3,B + entry candle cannot hit target,2025-26,755,31.3,-0.164
+USTECm,3,C + correct session clock (DST),2022-24,1247,34.4,-0.122
+USTECm,3,C + correct session clock (DST),2025-26,728,31.2,-0.163
+USTECm,3,D + one trade at a time (no overlaps),2022-24,1179,34.1,-0.134
+USTECm,3,D + one trade at a time (no overlaps),2025-26,703,31.4,-0.152
+USTECm,3,E + real recorded spread + 0.5pt slip each way,2022-24,1179,32.8,-0.669
+USTECm,3,E + real recorded spread + 0.5pt slip each way,2025-26,703,31.4,-0.265
+USTECm,1,A original (as published),2022-24,902,36.3,-0.096
+USTECm,1,A original (as published),2025-26,501,31.5,-0.167
+USTECm,1,B + entry candle cannot hit target,2022-24,902,34.5,-0.149
+USTECm,1,B + entry candle cannot hit target,2025-26,501,30.5,-0.197
+USTECm,1,C + correct session clock (DST),2022-24,850,33.8,-0.17
+USTECm,1,C + correct session clock (DST),2025-26,489,30.3,-0.202
+USTECm,1,D + one trade at a time (no overlaps),2022-24,822,33.8,-0.171
+USTECm,1,D + one trade at a time (no overlaps),2025-26,478,30.5,-0.194
+USTECm,1,E + real recorded spread + 0.5pt slip each way,2022-24,822,32.1,-0.809
+USTECm,1,E + real recorded spread + 0.5pt slip each way,2025-26,478,30.5,-0.325
+US30m,3,A original (as published),2022-24,1423,34.0,-0.121
+US30m,3,A original (as published),2025-26,817,36.8,-0.002
+US30m,3,B + entry candle cannot hit target,2022-24,1423,32.3,-0.172
+US30m,3,B + entry candle cannot hit target,2025-26,817,35.6,-0.038
+US30m,3,C + correct session clock (DST),2022-24,1365,31.5,-0.197
+US30m,3,C + correct session clock (DST),2025-26,792,33.2,-0.112
+US30m,3,D + one trade at a time (no overlaps),2022-24,1294,31.4,-0.201
+US30m,3,D + one trade at a time (no overlaps),2025-26,754,33.0,-0.119
+US30m,3,E + real recorded spread + 0.5pt slip each way,2022-24,1294,29.8,-0.722
+US30m,3,E + real recorded spread + 0.5pt slip each way,2025-26,754,33.0,-0.212
+US30m,1,A original (as published),2022-24,959,34.6,-0.13
+US30m,1,A original (as published),2025-26,572,35.3,-0.05
+US30m,1,B + entry candle cannot hit target,2022-24,959,32.3,-0.198
+US30m,1,B + entry candle cannot hit target,2025-26,572,33.9,-0.092
+US30m,1,C + correct session clock (DST),2022-24,911,31.4,-0.23
+US30m,1,C + correct session clock (DST),2025-26,559,31.8,-0.154
+US30m,1,D + one trade at a time (no overlaps),2022-24,885,31.1,-0.239
+US30m,1,D + one trade at a time (no overlaps),2025-26,540,31.7,-0.159
+US30m,1,E + real recorded spread + 0.5pt slip each way,2022-24,885,29.0,-0.861
+US30m,1,E + real recorded spread + 0.5pt slip each way,2025-26,540,31.7,-0.266
