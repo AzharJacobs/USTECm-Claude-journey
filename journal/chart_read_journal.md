@@ -1,7 +1,7 @@
 # 30-day chart-read journal (OANDA NAS100USD / US30USD)
 
 Live version: Claude Sheet https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
-This file is a snapshot (30 Nov 2026, 14:10 SAST). All times SAST.
+This file is a snapshot (30 Nov 2026, 15:40 SAST). All times SAST.
 
 Scoring rule: entry must trade through; SL or TP1 first (same 5m candle = Lost);
 at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
@@ -21,9 +21,9 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
 | 27 Nov | 12:10 | USTEC | Plan D | Sell | 26,580-26,600 | 26,590 | 26,660 | 26,460 | 26,400 | Not triggered | | Break at 16:15 but no retest; crashed to 26,180. |
 | 27 Nov | 12:10 | US30 | Plan B | Buy | 50,750-50,770 | 50,765 | 50,700 | 50,890 | 50,950 | Won | +1.0 | Wicked into zone ~13:50, TP1 ~14:50; rest stopped at entry in the 16:30 crash. |
 | 30 Nov | 09:40 | USTEC | Plan A | Buy | 26,960-27,000 | 26,990 | 26,920 | 27,130 | 27,200 | Lost | -1.0 | Filled ~10:05; ~12:00 wick to 26,904 took SL, then reversed to 27,030 (stop sweep). |
-| 30 Nov | 09:40 | USTEC | Plan B | Buy | 26,840-26,880 | 26,870 | 26,800 | 27,010 | 27,100 | Planned | | |
+| 30 Nov | 09:40 | USTEC | Plan B | Buy | 26,840-26,880 | 26,870 | 26,800 | 27,010 | 27,100 | Open | | Filled ~14:05: long-wick 15m candle swept to ~26,851 and closed back near 26,950. 15:25 at ~26,926 (+0.8R). |
 | 30 Nov | 09:40 | US30 | Plan A | Buy | 50,900-50,940 | 50,935 | 50,870 | 51,065 | 51,150 | Lost | -1.0 | Filled ~10:35; same ~12:00 dip, wick to 50,863 took SL by 7 pts, then reversed to 50,983. |
-| 30 Nov | 09:40 | US30 | Plan B | Buy | 50,780-50,820 | 50,815 | 50,745 | 50,955 | 51,000 | Planned | | |
+| 30 Nov | 09:40 | US30 | Plan B | Buy | 50,780-50,820 | 50,815 | 50,745 | 50,955 | 51,000 | Open | | Filled ~14:05, same candle: wick to ~50,796, closed back up. 15:25 at ~50,893 (+1.1R). Same bet as USTEC B. |
 
 ## Score so far
 

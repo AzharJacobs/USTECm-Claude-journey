@@ -6,7 +6,7 @@ Claude's research on USTECm (Nasdaq) and US30, built from Azhar's live trades an
 
 | Folder | What it holds |
 |---|---|
-| `journal/` | 30-day chart-read forward test (started 26 Nov 2026): every plan, entry, SL, TP, result, plus `lessons.md` |
+| `journal/` | 30-day chart-read forward test (started 26 Nov 2026): every plan, entry, SL, TP, result, plus `lessons.md` and `ideas.md` (new setups being tested) |
 | `knowledge-base/` | The research knowledge base: confirmed / promising / rejected ideas, research log, drawdown study, portfolio v1/v2, audit of the sweep & reclaim study |
 | `research/` | Python test scripts, results (txt/csv) and charts from the rule-based tests |
 | `ea/` | `NYMomentum_v2.mq5` MT5 EA and its README |
