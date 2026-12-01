@@ -1,7 +1,7 @@
 # 30-day chart-read journal (OANDA NAS100USD / US30USD)
 
 Live version: Claude Sheet https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
-This file is a snapshot (30 Nov 2026, 19:20 SAST). All times SAST.
+This file is a snapshot (1 Dec 2026, 08:50 SAST). All times SAST.
 
 Scoring rule: entry must trade through; SL or TP1 first (same 5m candle = Lost);
 at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
@@ -24,6 +24,10 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
 | 30 Nov | 09:40 | USTEC | Plan B | Buy | 26,840-26,880 | 26,870 | 26,800 | 27,010 | 27,100 | Won | +1.0 | Filled ~14:05 on a sweep to ~26,851. NY open spike: TP1 ~16:35. Runner stopped at entry ~17:30 (dip to 26,849), then price ran to 27,108. |
 | 30 Nov | 09:40 | US30 | Plan A | Buy | 50,900-50,940 | 50,935 | 50,870 | 51,065 | 51,150 | Lost | -1.0 | Filled ~10:35; same ~12:00 dip, wick to 50,863 took SL by 7 pts, then reversed to 50,983. |
 | 30 Nov | 09:40 | US30 | Plan B | Buy | 50,780-50,820 | 50,815 | 50,745 | 50,955 | 51,000 | Won | +2.3 | Filled ~14:05 on the same sweep (~50,796). NY open spike to ~51,085 at ~16:35 hit TP1 and TP2. |
+| 1 Dec | 08:50 | USTEC | Plan A (I1) | Buy | 26,940-26,980 | 26,970 | 26,910 | 27,090 | 27,180 | Planned | | Enter on a 15m close back above 26,960 after a wick into/below the zone. |
+| 1 Dec | 08:50 | USTEC | Plan B (I2) | Sell | 27,240-27,280 | 27,240 | 27,300 | 27,120 | 27,040 | Planned | | Stall at the rejected overnight spike high. |
+| 1 Dec | 08:50 | US30 | Plan A (I1) | Buy | 50,770-50,800 | 50,795 | 50,740 | 50,905 | 51,000 | Planned | | Range floor; I1 reclaim close. I4: only the cleaner of USTEC/US30 if both trigger. |
+| 1 Dec | 08:50 | US30 | Plan B (I2) | Sell | 51,000-51,040 | 51,010 | 51,065 | 50,900 | 50,820 | Planned | | Range top, rejected 3x. |
 
 ## Score so far
 
