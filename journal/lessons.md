@@ -9,3 +9,6 @@
 | 30 Nov | USTEC and US30 move together. Two buys at the same time = one double-size bet; take only the better one. | 30 Nov both stopped in the same dip |
 | 30 Nov | Deeper zones with room under them survived the morning sweep and paid at the 16:30 NY open; the shallow A zones got swept. Prefer the deeper zone when price is still pulling back in the morning. | 30 Nov A (lost) vs B (won) |
 | 30 Nov | After TP1 the stop-to-entry rule gave back the USTEC runner (dip to 26,849, then 27,108). On USTEC give the runner room (stop under the last 15m swing low instead of entry). | 30 Nov USTEC B |
+| 1 Dec | Azhar's zones are narrow (20-40 pts) on exact highs/lows and get redrawn during the day; mine were wide and set once. After a big move, redraw (flip old highs/lows). | 1 Dec user trades vs mine |
+| 1 Dec | He targets the next zone, not a fixed 2R; small SL + next-zone TP gave 5-6R. | 1 Dec user trades |
+| 1 Dec | Don't hold a counter-trend sell into the NY afternoon on a strong up-day. Take profit at +1R or skip range-top sells when both indices trend up. | 1 Dec US30 B (-1R) |

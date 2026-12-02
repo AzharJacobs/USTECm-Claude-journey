@@ -1,7 +1,7 @@
 # 30-day chart-read journal (OANDA NAS100USD / US30USD)
 
 Live version: Claude Sheet https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
-This file is a snapshot (1 Dec 2026, 18:20 SAST). All times SAST.
+This file is a snapshot (2 Dec 2026, 08:55 SAST). All times SAST.
 
 Scoring rule: entry must trade through; SL or TP1 first (same 5m candle = Lost);
 at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
@@ -27,11 +27,19 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
 | 1 Dec | 08:50 | USTEC | Plan A (I1) | Buy | 26,940-26,980 | 26,970 | 26,910 | 27,090 | 27,180 | Not triggered | | Low ~27,003; zone never reached, ran to 27,447 at NY. |
 | 1 Dec | 08:50 | USTEC | Plan B (I2) | Sell | 27,240-27,280 | 27,240 | 27,300 | 27,120 | 27,040 | Not triggered | | Blew straight through with no stall; cancelled. |
 | 1 Dec | 08:50 | US30 | Plan A (I1) | Buy | 50,770-50,800 | 50,790 | 50,706 | 50,905 | 51,000 | Won | +1.9 | NY dump ~17:00 swept to ~50,716, 15m closed back ~50,790 (I1/I3). Spike to 51,090 hit TP1 and TP2 ~17:35. |
-| 1 Dec | 08:50 | US30 | Plan B (I2) | Sell | 51,000-51,040 | 51,010 | 51,065 | 50,900 | 50,820 | Open | | Stall after the 51,090 spike, entry ~17:50; 18:20 at ~50,973 (+0.7R). |
+| 1 Dec | 08:50 | US30 | Plan B (I2) | Sell | 51,000-51,040 | 51,010 | 51,065 | 50,900 | 50,820 | Lost | -1.0 | Went +0.85R, then the NY up-day resumed ~20:30 and took SL. |
+| 1 Dec | 18:40 | USTEC | Plan C (flip) | Buy | 27,265-27,280 | 27,280 | 27,245 | 27,360 | 27,440 | Not triggered | | Low after 18:40 ~27,345; ran to 27,575. |
+| 1 Dec | 09:30 | USTEC | User trade | Buy | ~26,988-27,022 | 27,022 | 26,978 | 27,265 | | Won | +5.5 | Azhar (approx, from screenshot). |
+| 1 Dec | 13:15 | USTEC | User trade | Sell | ~27,360 | 27,360 | 27,405 | 27,144 | | Won | +4.8 | Azhar (approx). |
+| 1 Dec | 16:45 | USTEC | User trade | Buy | ~27,114-27,144 | 27,144 | 27,094 | 27,446 | | Won | +6.0 | Azhar (approx). |
+| 2 Dec | 08:55 | USTEC | Plan A (I1) | Buy | 27,140-27,160 | 27,155 | 27,105 | 27,260 | 27,330 | Planned | | |
+| 2 Dec | 08:55 | USTEC | Plan B (I2) | Sell | 27,320-27,340 | 27,325 | 27,355 | 27,250 | 27,160 | Planned | | |
+| 2 Dec | 08:55 | US30 | Plan A (I1) | Buy | 50,820-50,840 | 50,835 | 50,795 | 50,920 | 50,980 | Planned | | |
+| 2 Dec | 08:55 | US30 | Plan B (I2) | Sell | 50,970-50,990 | 50,975 | 51,010 | 50,900 | 50,840 | Planned | | |
 
 ## Score so far
 
 | | Trades | Won | Lost | Total R | Avg R |
 |---|---|---|---|---|---|
-| Claude | 9 | 6 | 3 | +6.5 | +0.7 |
-| Azhar | 2 | 2 | 0 | +5.2 | +2.6 |
+| Claude | 10 | 6 | 4 | +5.5 | +0.55 |
+| Azhar | 5 | 5 | 0 | +21.5 (approx) | +4.3 |
