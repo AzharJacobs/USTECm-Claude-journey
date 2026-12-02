@@ -12,3 +12,5 @@
 | 1 Dec | Azhar's zones are narrow (20-40 pts) on exact highs/lows and get redrawn during the day; mine were wide and set once. After a big move, redraw (flip old highs/lows). | 1 Dec user trades vs mine |
 | 1 Dec | He targets the next zone, not a fixed 2R; small SL + next-zone TP gave 5-6R. | 1 Dec user trades |
 | 1 Dec | Don't hold a counter-trend sell into the NY afternoon on a strong up-day. Take profit at +1R or skip range-top sells when both indices trend up. | 1 Dec US30 B (-1R) |
+| 2 Dec | On strong trend days the first flip zone often doesn't get retested. | 2 Dec C plans |
+| 2 Dec | Trend-day pullbacks stop at the LAST broken high, not older levels. Mark news times (ADP 15:15 fired the move). | 2 Dec D plans (missed) |

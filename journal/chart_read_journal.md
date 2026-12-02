@@ -33,9 +33,13 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
 | 1 Dec | 13:15 | USTEC | User trade | Sell | ~27,360 | 27,360 | 27,405 | 27,144 | | Won | +4.8 | Azhar (approx). |
 | 1 Dec | 16:45 | USTEC | User trade | Buy | ~27,114-27,144 | 27,144 | 27,094 | 27,446 | | Won | +6.0 | Azhar (approx). |
 | 2 Dec | 08:55 | USTEC | Plan A (I1) | Buy | 27,140-27,160 | 27,155 | 27,105 | 27,260 | 27,330 | Planned | | |
-| 2 Dec | 08:55 | USTEC | Plan B (I2) | Sell | 27,320-27,340 | 27,325 | 27,355 | 27,250 | 27,160 | Planned | | |
+| 2 Dec | 08:55 | USTEC | Plan B (I2) | Sell | 27,320-27,340 | 27,325 | 27,355 | 27,250 | 27,160 | Not triggered | | Replaced at 10:30. |
 | 2 Dec | 08:55 | US30 | Plan A (I1) | Buy | 50,820-50,840 | 50,835 | 50,795 | 50,920 | 50,980 | Planned | | |
-| 2 Dec | 08:55 | US30 | Plan B (I2) | Sell | 50,970-50,990 | 50,975 | 51,010 | 50,900 | 50,840 | Planned | | |
+| 2 Dec | 08:55 | US30 | Plan B (I2) | Sell | 50,970-50,990 | 50,975 | 51,010 | 50,900 | 50,840 | Not triggered | | Cancelled 10:20 (closed through). |
+| 2 Dec | 10:30 | USTEC | Plan C | Sell | 27,295-27,310 | | | | | Not triggered | | Cancelled ~14:00, breakout. |
+| 2 Dec | 10:30 | US30 | Plan C | Buy | 51,000-51,015 | | | | | Not triggered | | Trend never pulled back. |
+| 2 Dec | 15:00 | US30 | Plan D (flip, preferred) | Buy | 51,120-51,140 | 51,138 | 51,105 | 51,215 | 51,260 | Planned | | Pullback held 51,165; ran to 51,245 without us. |
+| 2 Dec | 15:00 | USTEC | Plan D (flip, backup) | Buy | 27,300-27,315 | 27,312 | 27,280 | 27,395 | 27,450 | Planned | | Pullback held 27,325; ran to 27,428 without us. |
 
 ## Score so far
 
