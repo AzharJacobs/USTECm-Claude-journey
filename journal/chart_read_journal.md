@@ -1,7 +1,7 @@
 # 30-day chart-read journal (OANDA NAS100USD / US30USD)
 
 Live version: Claude Sheet https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
-This file is a snapshot (2 Dec 2026, 08:55 SAST). All times SAST.
+This file is a snapshot (2 Dec 2026, 15:35 SAST). All times SAST.
 
 Scoring rule: entry must trade through; SL or TP1 first (same 5m candle = Lost);
 at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
