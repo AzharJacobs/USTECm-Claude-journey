@@ -1,7 +1,7 @@
 # 30-day chart-read journal (OANDA NAS100USD / US30USD)
 
 Live version: Claude Sheet https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
-This file is a snapshot (2 Dec 2026, 15:35 SAST). All times SAST.
+This file is a snapshot (3 Dec 2026, 09:45 SAST). All times SAST.
 
 Scoring rule: entry must trade through; SL or TP1 first (same 5m candle = Lost);
 at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
@@ -32,14 +32,19 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or 0).
 | 1 Dec | 09:30 | USTEC | User trade | Buy | ~26,988-27,022 | 27,022 | 26,978 | 27,265 | | Won | +5.5 | Azhar (approx, from screenshot). |
 | 1 Dec | 13:15 | USTEC | User trade | Sell | ~27,360 | 27,360 | 27,405 | 27,144 | | Won | +4.8 | Azhar (approx). |
 | 1 Dec | 16:45 | USTEC | User trade | Buy | ~27,114-27,144 | 27,144 | 27,094 | 27,446 | | Won | +6.0 | Azhar (approx). |
-| 2 Dec | 08:55 | USTEC | Plan A (I1) | Buy | 27,140-27,160 | 27,155 | 27,105 | 27,260 | 27,330 | Planned | | |
+| 2 Dec | 08:55 | USTEC | Plan A (I1) | Buy | 27,140-27,160 | 27,155 | 27,105 | 27,260 | 27,330 | Not triggered | | Day low 27,215. |
 | 2 Dec | 08:55 | USTEC | Plan B (I2) | Sell | 27,320-27,340 | 27,325 | 27,355 | 27,250 | 27,160 | Not triggered | | Replaced at 10:30. |
-| 2 Dec | 08:55 | US30 | Plan A (I1) | Buy | 50,820-50,840 | 50,835 | 50,795 | 50,920 | 50,980 | Planned | | |
+| 2 Dec | 08:55 | US30 | Plan A (I1) | Buy | 50,820-50,840 | 50,835 | 50,795 | 50,920 | 50,980 | Not triggered | | Day low ~51,015. |
 | 2 Dec | 08:55 | US30 | Plan B (I2) | Sell | 50,970-50,990 | 50,975 | 51,010 | 50,900 | 50,840 | Not triggered | | Cancelled 10:20 (closed through). |
 | 2 Dec | 10:30 | USTEC | Plan C | Sell | 27,295-27,310 | | | | | Not triggered | | Cancelled ~14:00, breakout. |
 | 2 Dec | 10:30 | US30 | Plan C | Buy | 51,000-51,015 | | | | | Not triggered | | Trend never pulled back. |
-| 2 Dec | 15:00 | US30 | Plan D (flip, preferred) | Buy | 51,120-51,140 | 51,138 | 51,105 | 51,215 | 51,260 | Planned | | Pullback held 51,165; ran to 51,245 without us. |
-| 2 Dec | 15:00 | USTEC | Plan D (flip, backup) | Buy | 27,300-27,315 | 27,312 | 27,280 | 27,395 | 27,450 | Planned | | Pullback held 27,325; ran to 27,428 without us. |
+| 2 Dec | 15:00 | US30 | Plan D (flip, preferred) | Buy | 51,120-51,140 | 51,138 | 51,105 | 51,215 | 51,260 | Not triggered | | Entry traded ~16:15-16:20 inside the no-entry window = skipped; closed through SL (I3 saved -1R). Bounced to 51,440 without us. |
+| 2 Dec | 15:00 | USTEC | Plan D (flip, backup) | Buy | 27,300-27,315 | 27,312 | 27,280 | 27,395 | 27,450 | Not triggered | | Entry traded ~16:20 inside the no-entry window = skipped; closed through SL (I3 saved -1R). Spiked to 27,520 without us. |
+| 3 Dec | 08:55 | USTEC | Plan A (shallow, I6) | Buy | 27,420-27,440 | 27,438 | 27,390 | 27,560 | 27,620 | Planned | | Pre-NY only. SL under 27,400 (Lesson #4). |
+| 3 Dec | 08:55 | USTEC | Plan B (deep, I6/I3) | Buy | 27,330-27,350 | 27,348 | 27,310 | 27,440 | 27,560 | Planned | | After 16:45 only. |
+| 3 Dec | 08:55 | US30 | Plan A (lower high, I2) | Sell | 51,100-51,120 | 51,105 | 51,140 | 51,010 | 50,950 | Planned | | Only if USTEC not breaking 27,565 (Lesson #10). |
+| 3 Dec | 08:55 | US30 | Plan B (deep, I6/I3) | Buy | 50,870-50,890 | 50,888 | 50,850 | 50,990 | 51,100 | Planned | | After 16:45 only. |
+| 3 Dec | 09:05 | US30 | Plan C (near, flip) | Sell | 51,030-51,045 | 51,032 | 51,065 | 50,960 | 50,900 | Planned | | Proximity rule. |
 
 ## Score so far
 

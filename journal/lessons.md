@@ -14,3 +14,6 @@
 | 1 Dec | Don't hold a counter-trend sell into the NY afternoon on a strong up-day. Take profit at +1R or skip range-top sells when both indices trend up. | 1 Dec US30 B (-1R) |
 | 2 Dec | On strong trend days the first flip zone often doesn't get retested. | 2 Dec C plans |
 | 2 Dec | Trend-day pullbacks stop at the LAST broken high, not older levels. Mark news times (ADP 15:15 fired the move). | 2 Dec D plans (missed) |
+| 2 Dec | When it's a trend day before NY: keep TWO buy zones (shallow last-broken high pre-NY + deep session level for the NY flush after 16:45). | 2 Dec NY flush |
+| 2 Dec | Root cause of the 2 Dec miss: cancel rule killed zones before the NY reversal (now re-arm as sweep-reclaim); no continuation plan; no check-in after the NY flush (added 16:50). | 2 Dec whole day |
+| 3 Dec | Proximity rule: at least one plan per index within ~60 pts of price. No sells while the 15m trend is up, no buys while it's down. Lesson 'prefer deeper zone' now only for the NY flush. | Reviews: 15 of 25 plans never triggered |
