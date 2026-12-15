@@ -1,13 +1,20 @@
-# Ideas to test
+# Ideas being tested
 
-Each idea comes from something seen in a real trade. Plans that use an idea are tagged with its ID in the journal, e.g. "Plan A (I1)".
-After about 5 trades, an idea gets marked **Promising** or **Dropped**.
+Snapshot 15 Dec 2026, 12:30 SAST. Live: https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
 
-| ID | Noticed | What I noticed | Idea (what if...) | Test rules | Tested | Won | Lost | Total R | Status |
-|---|---|---|---|---|---|---|---|---|---|
-| I1 | 30 Nov | Morning stops were swept just under the zone, then price reversed up. The 14:05 deep wick into the B zones was the same sweep, and those entries are winning. | Sweep & reclaim: don't enter on the first touch; wait for a wick through the zone, then enter when the candle closes back inside. | 15m candle wicks below the zone low (buy) or above the zone high (sell) and closes back inside. Enter on that close. SL 10 pts past the wick. TP1 2R. | 1 | 1 | 0 | +1.9 | Testing |
-| I2 | 27 Nov | Azhar sold the stall at the overnight high (26,809) and bought the 26,600 low; both won. I was waiting at far zones and missed both. | Trade the nearest high/low of the day: when price stalls at today's high or low, trade the reversal. | 2-3 M5 candles with wicks at the day's high/low, no new extreme. Enter on the next candle against the move. SL just past the extreme. TP1 2R. | 0 | 0 | 0 | 0 | Testing |
-| I3 | 27 Nov | At the 16:30 SAST NY open price crashed straight through zones, then bounced hard (US30 +2.2R on the bounce). | NY open fade: don't trade before 16:30; after the first big move, enter the bounce back into a zone. | No new entries 16:15-16:45. After 16:45, if price spiked through a zone and a 15m candle closes back inside it, enter in the bounce direction. SL past the spike. TP1 2R. | 1 | 1 | 0 | +1.9 | Testing |
-| I4 | 30 Nov | USTEC and US30 hit SL in the same dip and triggered in the same candle. Two trades = one double bet. | One trade at a time: when both indices trigger together, take only the one with the cleaner rejection. | If both trigger within 15 min, keep the one with the longer rejection wick / stronger close. Log the other as skipped and track what it would have done. | 0 | 0 | 0 | 0 | Testing |
-| I5 | 27 Nov | Friday's US30 B hit TP1, then the 16:30 crash took the rest out at entry. | Protect before NY open: if a trade is +1R or more by 16:15 SAST, move SL to entry. | At 16:15 SAST, any open trade at +1R or better gets its SL moved to entry. Compare the result vs leaving it. | 0 | 0 | 0 | 0 | Testing |
-| I6 | 2 Dec | Missed twice on 2 Dec for opposite reasons: shallow pullback at 15:05, then the NY flush went to the deep zone I'd cancelled. | Two-zone trend day: shallow zone pre-NY, deep zone kept for the NY flush. | Zone 1 = last broken high (until 16:15). Zone 2 = deeper session level, only after 16:45 with a 15m close back inside. | 0 | 0 | 0 | 0 | Testing |
+| ID | Since | Idea | Test rules | Tested | W | L |
+|---|---|---|---|---|---|---|
+| I1 | 30 Nov | Sweep & reclaim: wait for a wick THROUGH the zone, enter on the close back inside | 15m wick past zone, close back inside; SL 10 pts past wick; TP1 2R | 1 | 1 | 0 |
+| I2 | 27 Nov | Trade the stall at the day's high/low | 2-3 M5 wicks at the extreme, no new extreme; SL past it; TP1 2R | 1 | 0 | 1 |
+| I3 | 27 Nov | NY open fade: no entries 16:15-16:45; after the first big move, enter the bounce back into a zone | 15m close back inside after 16:45; SL past the spike | 1 | 1 | 0 |
+| I4 | 30 Nov | One trade at a time, unless the 1st is risk-free or both have their own clean setup | Track 'both' vs 'one' days | 1 | 0 | 1 |
+| I5 | 27 Nov | Protect before NY: +1R at 16:15 = SL to entry | Compare vs leaving it | 0 | | |
+| I6 | 2 Dec | Two-zone trend day: shallow pre-NY, deep for the NY flush | Deep zone only after 16:45 with 15m close back inside | 0 | | |
+| I7 | 3 Dec | Zone = whole prior consolidation, SL past its far edge | Rejection inside; TP1 next zone, min 2R | 2 | 0 | 2 |
+| I8 | 7 Dec | Looser runner trail: last 15m swing + 0.5R buffer | Compare vs current trail | 0 | | |
+| I9 | 8 Dec | Daily stop: 2 losses = done for the day | Track -2R days | 0 | | |
+| I10 | 9 Dec | A+/B/C grading (15m trend, first retest/sweep, long wick, other index agrees) | Compare avg R per grade | 0 | | |
+| I12 | 10 Dec | News fade: trade against the first spike when a 5m closes back inside the pre-news range | Score every red-news event; need 8-10 | 0 | | |
+| I13 | 10 Dec | Near-edge entry on continuation retests | Entry at the zone's near edge; same SL; rejection needed | 0 | | |
+| I14 | 11 Dec | Exhaustion exception: one counter-trend sweep-reclaim after a 2%+ leg and 2h+ range | All 4 conditions; grade B; max 1/day | 0 | | |
+| I15 | 15 Dec | Big-target runner: TP2 = next 1H zone, not the next 5m level | Score both ways on every win | 0 | | |
