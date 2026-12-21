@@ -163,7 +163,7 @@ All times are SAST unless marked otherwise.
 
 - **v3 backtest (US30m, Sep–Dec):** +$152.89, PF 1.60, 21% drawdown, 86 setups. It matched several of Claude's US30 trades. USTECm matched less well.
 - **Why MT5 results differ from the journal:** different zones, entry times, data feed (Exness vs OANDA), and the EA can't see what Claude sees.
-- The 3 ChartReadEA files are on the old cloud copy only. They were never committed, so **they're not in this repo yet** (see section 9).
+- All 3 ChartReadEA files are committed in `ea/` (21 Dec).
 
 ## 8. Repo layout
 
@@ -182,7 +182,6 @@ Market data (`.pkl` files) is not in the repo.
 ## 9. Unfinished
 
 - [ ] Finish the forward test to 25 Dec (about 10 more trades to reach the 45 bar), then write the go/no-go review.
-- [ ] Commit `ea/ChartReadEA.mq5`, `_v2` and `_v3`.
 - [ ] Refresh the `journal/*.md` snapshots from the Sheet, and update `README.md` status.
 - [ ] Build the January funnel:
   - Supabase table for standing plans.
