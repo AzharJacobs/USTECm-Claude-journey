@@ -56,3 +56,11 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 
 ## Source change (21 Dec)
 - Journal moves from the Claude Sheet to these repo files. Market data moves to MT5 Exness candles; plans/results to local JSON on the PC.
+
+## 21 Dec afternoon (to 16:40)
+- USTEC C: +1.9R, missed TP1 by 4 pts at the prior high, closed at entry by L28 = 0R (saved -1R). -> L29 (TP1 under nearest high).
+- US30 C: TP1 hit 13:45, runner trailed to 49,822 (min +2.4R). 14:45 dip missed the old runner SL by 1 pt.
+- US30 D (I16 continuation): filled 14:45, TP1 hit 15:00, runner SL 49,822 (min +1.2R). First I16 wins.
+- USTEC A cancelled: 14:05 dump through zone, 15m lower low (L18/L22). USTEC/US30 diverged all afternoon (L17).
+- Running: 36 scored, +33.0R, plus ~+3.6R locked open.
+

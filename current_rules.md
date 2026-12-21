@@ -38,6 +38,7 @@ Updated 21 Dec 2026. Times SAST. Full history: `journal/lessons.md`.
 ## Manage
 - At TP1: close half, SL to entry. Runner trails the last 15m higher low / lower high. (L8)
 - +1.5R and TP1 not hit: SL to entry (EA does this). (L28)
+- TP1 just under the nearest swing high (above the low for sells), not a round 2R past it. Under 1.5R → skip. (L29)
 - +2R before 16:15 on a big-news day: take half off. (L19)
 - 16:25: close anything not risk-free, unless SL is past the day's extreme. (L24)
 
