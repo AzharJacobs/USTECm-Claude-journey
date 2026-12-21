@@ -15,7 +15,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get("USTEC_DATA") or os.path.join(
     os.environ.get("APPDATA", ""), "MetaQuotes", "Terminal", "Common", "Files", "USTEC_Pipeline")
 WATCH = os.path.join(ROOT, "watch_list.json")
-PENDING = os.path.join(ROOT, "events", "pending")
+PENDING = os.path.join(ROOT, "events", "pending")   # wake events
+INFO = os.path.join(ROOT, "events", "info")         # context only
 SEEN = os.path.join(ROOT, "events", "seen.json")
 STATE = os.path.join(ROOT, "events", "state.json")
 LOG = os.path.join(ROOT, "logs", "watcher.log")
@@ -28,7 +29,20 @@ BIG_LOOKBACK = 20
 STALE_MIN = 10
 RUN_DELAY_S = 15     # run this long after each M5 close
 
+WAKE = {"zone_entered", "structure_break_up_15m", "structure_break_down_15m", "data_stale"}
+
 log = logging.getLogger("watcher")
+
+
+def priority(kind):
+    return "wake" if kind in WAKE else "info"
+
+
+def market_open(t):
+    """USTECm/US30m hours read from the H1/M15 CSV gaps (SAST): Mon-Fri 01:00-24:00,
+    closed 00:00-01:00 daily and Fri 24:00 -> Mon 01:00. (Early closes on US holidays
+    are not predictable from the data; a stale flag on those days is a true 'no data'.)"""
+    return t.weekday() < 5 and t.hour >= 1
 
 
 def now_sast():
@@ -51,7 +65,7 @@ def load_bars(sym, tf):
 
 
 def ev(sym, kind, price, t, detail, key):
-    return dict(symbol=sym, event=kind, price=round(price, 2), time_sast=t.strftime(FMT),
+    return dict(symbol=sym, event=kind, priority=priority(kind), price=round(price, 2), time_sast=t.strftime(FMT),
                 detail=detail, key=key)
 
 
@@ -118,6 +132,9 @@ def big_candle_events(sym, m5):
 
 
 def stale_event(now):
+    # only when the market has been open for the whole stale window
+    if not (market_open(now) and market_open(now - timedelta(minutes=STALE_MIN + 1))):
+        return None
     hb = os.path.join(DATA, "heartbeat.txt")
     try:
         txt = open(hb).read().strip().replace("SAST", "").strip()
@@ -175,18 +192,20 @@ def run_once():
         name = hashlib.md5(e["key"].encode()).hexdigest()[:8]
         fn = f"{p(e['time_sast']):%Y%m%d_%H%M%S}_{e['symbol']}_{e['event']}_{name}.json"
         out = {k: v for k, v in e.items() if k != "key"}
-        json.dump(out, open(os.path.join(PENDING, fn), "w"), indent=1)
-        log.info("FLAG %s %s @ %s (%s)", e["symbol"], e["event"], e["price"], e["time_sast"])
+        json.dump(out, open(os.path.join(PENDING if e["priority"] == "wake" else INFO, fn), "w"), indent=1)
+        log.info("%s %s %s %s @ %s (%s)", e["priority"].upper(), e["symbol"], e["event"], e["price"], e["time_sast"])
     json.dump(sorted(seen), open(SEEN, "w"))
     state["last_run"] = now.strftime(FMT)
     json.dump(state, open(STATE, "w"))
     log.info("run %s: %d candidates, %d new flagged", now.strftime(FMT), len(cand), len(new))
 
 
-def replay(day):
+def replay(day, wake_only=False):
     zones = jload(WATCH, {}).get("zones", [])
     d0 = datetime.strptime(day, "%Y-%m-%d")
     evs = [e for e in all_events(zones) if d0 <= p(e["time_sast"]) < d0 + timedelta(days=1)]
+    if wake_only:
+        evs = [e for e in evs if e["priority"] == "wake"]
     for e in evs:
         print(f"{e['time_sast'][11:16]}  {e['symbol']:7} {e['event']:26} {e['price']:>10}  {e['detail']}")
     from collections import Counter
@@ -197,10 +216,12 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
     ap.add_argument("--replay", metavar="YYYY-MM-DD")
+    ap.add_argument("--wake-only", action="store_true")
     a = ap.parse_args()
     if a.replay:
-        return replay(a.replay)
+        return replay(a.replay, a.wake_only)
     os.makedirs(PENDING, exist_ok=True)
+    os.makedirs(INFO, exist_ok=True)
     os.makedirs(os.path.dirname(LOG), exist_ok=True)
     logging.basicConfig(filename=LOG, level=logging.INFO, format="%(asctime)s SAST %(message)s")
     logging.Formatter.converter = lambda *_: (datetime.now(timezone.utc) + timedelta(hours=2)).timetuple()

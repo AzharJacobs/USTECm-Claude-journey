@@ -2,3 +2,4 @@ events/pending/*.json
 events/seen.json
 events/state.json
 logs/
+events/info/*.json
