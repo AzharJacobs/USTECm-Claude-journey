@@ -1,18 +1,7 @@
 {
  "_note": "TEST zones redrawn from Exness candles (no OANDA offset). Times SAST.",
- "updated_sast": "2026-12-21 14:05",
+ "updated_sast": "2026-12-21 15:36",
  "zones": [
-  {
-   "id": "2026-12-21-USTEC-C",
-   "symbol": "USTECm",
-   "setup": "C",
-   "dir": "Buy",
-   "bottom": 28000,
-   "top": 28020,
-   "created_sast": "2026-12-21 10:50",
-   "expiry_sast": "2026-12-21 15:45",
-   "note": "15m/1H swing low 28004-28012, price 28044"
-  },
   {
    "id": "2026-12-21-USTEC-A",
    "symbol": "USTECm",
@@ -21,8 +10,19 @@
    "bottom": 27926,
    "top": 27949,
    "created_sast": "2026-12-21 08:30",
-   "expiry_sast": "2026-12-21 15:45",
-   "note": "Deep buy, 15m swing low 27944.31 (07:15)"
+   "expiry_sast": "2026-12-21 18:00",
+   "note": "Buy, 15m swing low 27944.55 (14:30)"
+  },
+  {
+   "id": "2026-12-21-US30-G",
+   "symbol": "US30m",
+   "setup": "G",
+   "dir": "Buy",
+   "bottom": 49865,
+   "top": 49890,
+   "created_sast": "2026-12-21 15:08",
+   "expiry_sast": "2026-12-21 18:00",
+   "note": "Flip of 14:30 15m high 49892; swept twice 15:25/15:30, closed back in"
   },
   {
    "id": "2026-12-21-US30-F",
@@ -32,8 +32,8 @@
    "bottom": 49790,
    "top": 49811,
    "created_sast": "2026-12-21 14:05",
-   "expiry_sast": "2026-12-21 15:45",
-   "note": "Flip of 13:30 15m high 49811, 1H close above 49758, price 49853"
+   "expiry_sast": "2026-12-21 18:00",
+   "note": "Deep, flip of 13:30 15m high 49811"
   },
   {
    "id": "2026-12-21-US30-D",
@@ -43,8 +43,8 @@
    "bottom": 49760,
    "top": 49780,
    "created_sast": "2026-12-21 13:50",
-   "expiry_sast": "2026-12-21 15:45",
-   "note": "Flip: 15m close above 49780.3 high (13:45), price 49809"
+   "expiry_sast": "2026-12-21 18:00",
+   "note": "Deep, flip: 15m close above 49780.3 high (13:45)"
   },
   {
    "id": "2026-12-21-US30-E",
@@ -54,7 +54,7 @@
    "bottom": 49733,
    "top": 49755,
    "created_sast": "2026-12-21 13:50",
-   "expiry_sast": "2026-12-21 15:45",
+   "expiry_sast": "2026-12-21 18:00",
    "note": "Deeper buy, 15m swing low 49733.4 (12:45)"
   }
  ]

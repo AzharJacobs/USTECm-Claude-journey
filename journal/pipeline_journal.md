@@ -1,5 +1,17 @@
 # Pipeline journal
 
+## 2026-12-21 15:36 SAST — wake (US30 G swept twice)
+US30 G (49865-49890) swept at 15:25 (low 49856) and 15:30 (low 49859), closed back in each time; price 49898. USTEC 27988, 15m lower after 14:00 drop; A kept as near buy.
+All plans were due to expire 15:45: extended to 18:00 so they stay armed through the 15:45–16:45 blackout (L21). No other changes.
+
+## 2026-12-21 15:20 SAST — wake (US30 zone G entered)
+US30 5m 15:15 dipped to 49868 into G (49865-49890), closed 49881; 1H and 15m up. G stays live (entry 49883).
+USTEC 15m lower after the 14:00 drop; A stays as the deep buy ~35 pts below. No plan changes. Plans expire 15:45 (blackout to 16:45); renew after.
+
+## 2026-12-21 15:05 SAST — wake (US30 no plan within 60)
+US30 ran to 49921 (15:00 5m +50 pts); nearest plan F was 110 away. USTEC 28005 is 56 above plan A, fine.
+Added US30-G buy 49865-49890 (flip of 14:30 high 49892), entry 49883, SL 49848, TP1 49953. F/D/E kept as deep zones (L14). Expiry 15:45 blackout.
+
 ## 2026-12-21 13:50 SAST — daily (US30 15m break up)
 Both 1H trends up. US30 closed above 49780 (13:45), now 49809. USTEC 28044, ranging 28004-28083.
 Added US30 flip-zone buy D (49760-49780) and deeper E. Kept USTEC C and A. Dropped USTEC-B, US30 A/B/C (too far).
@@ -13,3 +25,15 @@ No changes to plans.
 US30m ran from 49760 to 49853, 1H closed above 49758. Plan D was 73 pts away.
 Added US30-F buy 49790-49811 (flip of 13:30 15m high), SL 49762, TP1 49886. D/E kept as deep zones (L14).
 USTECm unchanged: C is 25 pts below price (28037).
+
+## 2026-12-21 14:30 SAST — wake (USTEC zone C close-through, data_stale)
+USTEC dropped 28052 → 27955 in the 14:00 15m bar, closed through zone C and made a 15m lower low (L22: skip chasing buys). Removed C; kept deep buy A 27926–27949 as the near plan (L16).
+US30 still up, price 49862; F/D/E unchanged. Heartbeat file missing, but candles are current to 14:20 — runner/EA heartbeat worth a check.
+
+## 2026-12-21 14:50 SAST — wake (USTEC zone A touched)
+USTEC wicked 27944.55 into zone A at 14:45 and closed back at 27963; old entry 27940 missed by 4.5 pts.
+Moved A entry to 27944 (5 pts inside top), TP1 28000 / TP2 28060 to keep 2R. US30 plans unchanged (price 49863, F is 52 pts away, D/E deep, L14).
+
+## 2026-12-21 15:50 SAST — wake (blackout start + US30 rejection)
+USTEC dipped to 27929, into zone A (27926-27949), now 27941. US30 wicked to 49887 in zone G, closed 49894 back out, then 49878.
+Blackout 15:45-16:45: no new entries. Plans unchanged, stay armed (L21). USTEC A: watch for 15m lower low (L22) at entry.

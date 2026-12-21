@@ -7,3 +7,7 @@ events/done/*.json
 events/running/
 events/trigger_state.json
 events/claude.lock
+.env
+.env.*
+pipeline/data/buffer.db
+pipeline/data/buffer.db-*
