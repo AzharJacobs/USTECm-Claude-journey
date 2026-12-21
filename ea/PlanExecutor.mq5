@@ -583,12 +583,35 @@ void MarkDone(const Plan &p, const string why)
    AppendResult("skipped", p.id, 0, p.symbol, p.buy ? "Buy" : "Sell", p.entry, 0, p.sl, p.tp1, p.lot, 0, 0, 0, 0, why);
 }
 
+// true if a pending order or open position with our magic already exists for this plan id
+bool PlanHasOrderOrPos(const string pid)
+{
+   for(int i = OrdersTotal() - 1; i >= 0; i--)
+   {
+      ulong t = OrderGetTicket(i);
+      if(t == 0 || OrderGetInteger(ORDER_MAGIC) != InpMagic) continue;
+      if(PlanOfComment(OrderGetString(ORDER_COMMENT)) == pid) return true;
+   }
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(t == 0 || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+      if(PlanOfComment(PositionGetString(POSITION_COMMENT)) == pid) return true;
+   }
+   return false;
+}
+
 void PlaceNew(datetime sast)
 {
    for(int i = 0; i < ArraySize(g_plans); i++)
    {
       Plan p = g_plans[i];
       if(GlobalVariableCheck(Gv("PE_PL_", p.id)) || GlobalVariableCheck(Gv("PE_DN_", p.id))) continue;
+      if(PlanHasOrderOrPos(p.id))                                   // restart safety: never re-place a live plan
+      {
+         GlobalVariableSet(Gv("PE_PL_", p.id), 1);
+         continue;
+      }
       if(sast >= p.expiry) continue;
       if(!SymbolSelect(p.symbol, true)) continue;
       if(SymbolHasOpenPosition(p.symbol)) continue;                 // max 1 open setup per index
