@@ -2,12 +2,12 @@
   "permissions": {
     "allow": [
       "Read(./**)",
-      "Read(//C:/Users/Mediapc/AppData/Roaming/MetaQuotes/Terminal/Common/Files/USTEC_Pipeline/**)",
+      "Read(//F:/MT5 USTEC-US30/MetaTrader 5/MQL5/Files/USTEC_Pipeline/**)",
       "Glob",
       "Grep",
       "Edit(./pipeline/data/**)",
       "Edit(./journal/pipeline_journal.md)",
-      "Edit(//C:/Users/Mediapc/AppData/Roaming/MetaQuotes/Terminal/Common/Files/USTEC_Pipeline/**)",
+      "Edit(//F:/MT5 USTEC-US30/MetaTrader 5/MQL5/Files/USTEC_Pipeline/**)",
       "Bash(python *)",
       "Bash(git status*)",
       "Bash(git diff*)",
@@ -20,7 +20,7 @@
       "Read(./.env*)"
     ],
     "additionalDirectories": [
-      "C:\\Users\\Mediapc\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\USTEC_Pipeline"
+      "F:\\MT5 USTEC-US30\\MetaTrader 5\\MQL5\\Files\\USTEC_Pipeline"
     ]
   }
 }

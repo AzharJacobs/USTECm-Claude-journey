@@ -4,7 +4,7 @@
 //|                                                                  |
 //| On every new closed M5 bar, writes the last N closed bars of     |
 //| M5, M15 and H1 for each symbol to CSV in                         |
-//|   Common\Files\USTEC_Pipeline\<SYMBOL>_<TF>.csv                  |
+//|   <terminal>\MQL5\Files\USTEC_Pipeline\<SYMBOL>_<TF>.csv          |
 //| plus heartbeat.txt with the last update time (SAST).             |
 //| Files are written to .tmp first, then swapped in, so readers     |
 //| never see a half-written file.                                   |
@@ -16,7 +16,7 @@
 input string InpSymbols        = "USTECm,US30m";   // Symbols (comma separated)
 input int    InpBars           = 500;              // Closed bars per file
 input int    InpServerUtcHours = 0;                // Broker server offset from UTC (Exness = 0)
-input string InpFolder         = "USTEC_Pipeline"; // Folder inside Common\Files
+input string InpFolder         = "USTEC_Pipeline"; // Folder inside this terminal's MQL5\Files (no Common)
 
 #define SAST_OFFSET_HOURS 2
 
@@ -52,9 +52,9 @@ int OnInit()
    ArrayResize(g_lastM5, ArraySize(g_symbols));
    ArrayInitialize(g_lastM5, 0);
 
-   FolderCreate(InpFolder, FILE_COMMON);
+   FolderCreate(InpFolder);
    EventSetTimer(1); // check every second; works for all symbols, not just the chart's
-   PrintFormat("CandleExport: started for %s, writing to Common\\Files\\%s", InpSymbols, InpFolder);
+   PrintFormat("CandleExport: started for %s, writing to MQL5\\Files\\%s", InpSymbols, InpFolder);
    return INIT_SUCCEEDED;
 }
 
@@ -102,7 +102,7 @@ bool ExportOne(const string sym, const ENUM_TIMEFRAMES tf, const string tfName)
    string name   = InpFolder + "\\" + sym + "_" + tfName + ".csv";
    string tmp    = name + ".tmp";
 
-   int h = FileOpen(tmp, FILE_WRITE | FILE_TXT | FILE_ANSI | FILE_COMMON);
+   int h = FileOpen(tmp, FILE_WRITE | FILE_TXT | FILE_ANSI);
    if(h == INVALID_HANDLE)
    {
       PrintFormat("CandleExport: cannot open %s (%d)", tmp, GetLastError());
@@ -124,7 +124,7 @@ bool ExportOne(const string sym, const ENUM_TIMEFRAMES tf, const string tfName)
    }
    FileClose(h);
 
-   if(!FileMove(tmp, FILE_COMMON, name, FILE_REWRITE | FILE_COMMON))
+   if(!FileMove(tmp, 0, name, FILE_REWRITE))
    {
       PrintFormat("CandleExport: cannot replace %s (%d)", name, GetLastError());
       return false;
@@ -137,7 +137,7 @@ void WriteHeartbeat()
 {
    datetime sast = TimeGMT() + SAST_OFFSET_HOURS * 3600;
    string   name = InpFolder + "\\heartbeat.txt";
-   int h = FileOpen(name, FILE_WRITE | FILE_TXT | FILE_ANSI | FILE_COMMON);
+   int h = FileOpen(name, FILE_WRITE | FILE_TXT | FILE_ANSI);
    if(h == INVALID_HANDLE) return;
    FileWriteString(h, FmtTime(sast) + " SAST\r\n");
    FileClose(h);

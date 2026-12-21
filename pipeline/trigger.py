@@ -3,7 +3,7 @@
 Every 5 min (just after the watcher): if events/pending/ has wake events and the last Claude
 run was 15+ min ago -> bundle them and run `claude -p --model sonnet` with pipeline/prompts/wake.md.
 Also: one run per hour (08:30-22:00, Mon-Fri, even with no events) and one at 08:45 (daily plan).
-After a good run: validate + copy plans.json to Common\\Files\\USTEC_Pipeline, move events to events/done/.
+After a good run: validate + copy plans.json to the data folder (pipeline/config.json), move events to events/done/.
 
   python pipeline/trigger.py          loop
   python pipeline/trigger.py --once   one check, then exit
@@ -24,7 +24,7 @@ LOCK = os.path.join(ROOT, "events", "claude.lock")
 LOG = os.path.join(ROOT, "logs", "trigger.log")
 PLANS = os.path.join(ROOT, "pipeline", "data", "plans.json")
 PROMPT = os.path.join(ROOT, "pipeline", "prompts", "wake.md")
-COMMON = W.DATA
+DATA_DIR = W.DATA
 FMT = W.FMT
 
 MIN_GAP_MIN = 15          # min minutes between wake runs
@@ -129,7 +129,7 @@ def publish_plans():
     for pl in d["plans"]:
         for k in ("id", "symbol", "direction", "zone", "entry", "sl", "tp1", "tp2", "lot", "expiry_sast", "reason"):
             assert k in pl, f"plan {pl.get('id')} missing {k}"
-    shutil.copyfile(PLANS, os.path.join(COMMON, "plans.json"))
+    shutil.copyfile(PLANS, os.path.join(DATA_DIR, "plans.json"))
     return len(d["plans"])
 
 
@@ -153,7 +153,7 @@ def check(force=False):
         note = ""
         if ok:
             try:
-                note = f"plans.json ok, {publish_plans()} plans, copied to Common"
+                note = f"plans.json ok, {publish_plans()} plans, copied to data folder"
             except Exception as ex:
                 ok, note = False, f"plans.json problem: {ex}"
         if ok:
@@ -175,6 +175,9 @@ def check(force=False):
             log.info("claude said: %s", " / ".join(out.splitlines())[:600])
     except subprocess.TimeoutExpired:
         log.error("RUN reason=%s TIMEOUT after %ds; events stay pending", reason, RUN_TIMEOUT_S)
+        st["last_run"] = now.strftime(FMT); json.dump(st, open(STATE, "w"))
+    except Exception:
+        log.exception("RUN reason=%s crashed before/while running Claude; events stay pending, backing off", reason)
         st["last_run"] = now.strftime(FMT); json.dump(st, open(STATE, "w"))
     finally:
         try: os.remove(LOCK)

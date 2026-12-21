@@ -1,6 +1,6 @@
 """USTEC/US30 watcher. Flags events only (wake = needs Claude, info = context). No Claude calls, no trading.
 
-Reads M5/M15 CSVs + heartbeat from MT5 Common\\Files\\USTEC_Pipeline, checks
+Reads M5/M15 CSVs + heartbeat from the data folder in pipeline/config.json, checks
 pipeline/data/watch_list.json, writes one small JSON per new event to events/pending/.
 All times SAST (UTC+2).
 
@@ -12,8 +12,8 @@ import argparse, csv, hashlib, json, logging, os, sys, time
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-DATA = os.environ.get("USTEC_DATA") or os.path.join(
-    os.environ.get("APPDATA", ""), "MetaQuotes", "Terminal", "Common", "Files", "USTEC_Pipeline")
+CONFIG = os.path.join(ROOT, "pipeline", "config.json")
+DATA = json.load(open(CONFIG, encoding="utf-8"))["data_dir"]   # the ONE data-folder setting (portable MT5, no Common)
 WATCH = os.path.join(ROOT, "pipeline", "data", "watch_list.json")
 PENDING = os.path.join(ROOT, "events", "pending")   # wake events
 INFO = os.path.join(ROOT, "events", "info")         # context only
@@ -292,7 +292,7 @@ def run_once():
         fn = f"{p(e['time_sast']):%Y%m%d_%H%M%S}_{e['symbol']}_{e['event']}_{name}.json"
         out = {k: v for k, v in e.items() if k != "key"}
         json.dump(out, open(os.path.join(PENDING if e["priority"] == "wake" else INFO, fn), "w"), indent=1)
-        log.info("%s %s %s %s @ %s (%s)", e["priority"].upper(), e["symbol"], e["event"], e["price"], e["time_sast"])
+        log.info("%s %s %s @ %s (%s)", e["priority"].upper(), e["symbol"], e["event"], e["price"], e["time_sast"])
     json.dump(sorted(seen), open(SEEN, "w"))
     state["last_run"] = now.strftime(FMT)
     json.dump(state, open(STATE, "w"))

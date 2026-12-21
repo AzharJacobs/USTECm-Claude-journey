@@ -10,7 +10,7 @@ All times SAST (UTC+2). Candle files are Exness (server UTC+0): use `time_sast`.
 4. `events/running/bundle.json` — the wake events that triggered this run, plus run reason and time.
 5. `events/info/*.json` with a `time_sast` in the last hour — context only.
 6. `events/running/candles.txt` — last hours of M5, M15, H1 for both symbols (already cut for you).
-   Full files are in `C:\Users\Mediapc\AppData\Roaming\MetaQuotes\Terminal\Common\Files\USTEC_Pipeline\` if you need more.
+   Full files are in `F:\MT5 USTEC-US30\MetaTrader 5\MQL5\Files\USTEC_Pipeline\` if you need more.
 Do not read anything else.
 
 ## Do
