@@ -1,6 +1,6 @@
 # Reviews
 
-Snapshot 15 Dec 2026, 12:30 SAST. Live: https://claude.ai/artifact/8nLsyFZhnrfxJiCErHaE7N
+Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on this repo file is the source of truth.
 
 ## Trigger-rate review (3 Dec, covering 26 Nov - 2 Dec)
 - 25 plans, 10 triggered (40%). Triggered trades: 6W 4L, +5.5R.
@@ -33,3 +33,26 @@ Snapshot 15 Dec 2026, 12:30 SAST. Live: https://claude.ai/artifact/8nLsyFZhnrfxJ
 ## 15 Dec notes
 - Standalone scheduled check-ins have no browser: the 10:27 run couldn't open TradingView. Check-ins moved back into the main chat.
 - Funnel plan for January: EA on an always-on PC sends trades + candles to Supabase; Claude reviews blind (before the outcome), keeps its own scorecard, weekly comparison vs the EA.
+
+## 15 Dec scoring (added 21 Dec)
+- 15 Dec day: US30 B +2.9R, USTEC D +2.9R, US30 D +1.0R, US30 F +2.6R. 10:27 and 16:50 check-ins failed (TradingView blocked).
+- US30 D: late fill after 16:45 cut a ~3R move to +1.0R -> Lesson 25 (reset TPs from the actual entry).
+
+## Weekly review 18 Dec (week 14-17 Dec)
+- 10 trades, 7W / 3L (70%), +12.3R, avg +1.23R/trade. Days: 14 Dec -2R, 15 Dec +9.4R, 16 Dec +1.5R, 17 Dec +3.4R. One losing day, worst run 2R.
+- Running: 30 trades, +28.6R (~+0.95R/trade). Passes avg R and drawdown. Short on count: need ~45 by 25 Dec (~3/day).
+- Best: 1H-first reads (L23), buys in the 17 Dec trend, entries inside the zone (L27). Trailing the runner (17 Dec D) saved +0.4R.
+- Worst: missed check-ins (16 Dec 12:30, 16:50, 18:15), NY blackout on trend days, zones too deep on runaway days (Missed 30-35, ~+8R left). Losses: SL inside structure (L26), NY spike (L24).
+- Rule changes: L26 SL beyond the flip swing; L27 entry 5-10 pts inside (review after 10 trades); test I16 (latest 5m pause on runaway days); test NY trend-day exception. Promote L23/L26. Drop nothing.
+
+## 18 Dec day (scored 21 Dec 08:30)
+- US30 B +2.6R, US30 C +1.0R, USTEC F +2.8R, USTEC C -1R (+1.8R then SL; no check-in to protect -> L28), US30 F -1R (Friday sell-off).
+- Runaway NY day: zones/retests couldn't catch it -> I16 v2 (EA stop entry) and day-high breakout retest ideas.
+
+## Running total (21 Dec, 11:00)
+- Claude: 35 trades, 23W / 12L (66%), +33.0R, ~+0.94R/trade. Azhar: 8 trades, 8W, +21.5R.
+- Plans made: 144. Trigger rate ~24% (35 of 144) is still the weak spot.
+- 21 Dec: plans A-C live on both indices; US30 A missed by 2 pts (3rd L27 near-miss).
+
+## Source change (21 Dec)
+- Journal moves from the Claude Sheet to these repo files. Market data moves to MT5 Exness candles; plans/results to local JSON on the PC.
