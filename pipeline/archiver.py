@@ -20,7 +20,8 @@ DB = os.path.join(ROOT, "pipeline", "data", "buffer.db")
 LOG = os.path.join(ROOT, "logs", "archiver.log")
 PLANS = os.path.join(ROOT, "pipeline", "data", "plans.json")
 EVENT_DIRS = [os.path.join(ROOT, "events", d) for d in ("pending", "info", "done")]
-CONFLICT = {"candles": "symbol,timeframe,time_utc", "events": "event_key", "plans": "plan_id,version"}
+CONFLICT = {"candles": "symbol,timeframe,time_utc", "events": "event_key", "plans": "plan_id,version",
+            "results": None}   # results: plain insert (one row per EA event); de-duplicated locally by event_id
 TFS = {"M5": 5, "M15": 15, "H1": 60}
 BATCH = 1000
 log = logging.getLogger("archiver")
@@ -47,6 +48,7 @@ def db():
       CREATE TABLE IF NOT EXISTS queue(tbl TEXT, k TEXT, payload TEXT, PRIMARY KEY(tbl,k));
       CREATE TABLE IF NOT EXISTS mark(name TEXT PRIMARY KEY, val TEXT);
       CREATE TABLE IF NOT EXISTS seen_events(k TEXT PRIMARY KEY);
+      CREATE TABLE IF NOT EXISTS seen_results(k TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS plan_state(plan_id TEXT PRIMARY KEY, hash TEXT, version INT);""")
     return c
 
@@ -137,13 +139,40 @@ def collect_plans(c):
     return n
 
 
+RES_COLS = ("plan_id", "ticket", "symbol", "direction", "entry_price", "exit_price", "sl", "tp", "lot",
+            "open_sast", "close_sast", "profit", "result_r", "status")
+
+
+def collect_results(c):
+    """PlanExecutor appends one record per placed/filled/modified/closed/cancelled/skipped event."""
+    path = os.path.join(W.DATA, "results.json")
+    try:
+        recs = json.load(open(path, encoding="utf-8-sig")).get("results", [])
+    except Exception:
+        return 0
+    n = 0
+    for r in recs:
+        k = r.get("event_id")
+        if not k or c.execute("SELECT 1 FROM seen_results WHERE k=?", (k,)).fetchone():
+            continue
+        row = {col: r.get(col) for col in RES_COLS}
+        for col in ("open_sast", "close_sast"):
+            if row[col]:
+                row[col] = row[col].replace(" ", "T")
+        row["notes"] = f"{r.get('time_sast', '')} {r.get('notes') or ''}".strip()
+        enqueue(c, "results", k, row)
+        c.execute("INSERT INTO seen_results VALUES(?)", (k,)); n += 1
+    return n
+
+
 # ---------- upload ----------
 def post(url, key, tbl, rows):
-    req = urllib.request.Request(f"{url}/rest/v1/{tbl}?on_conflict={CONFLICT[tbl]}", method="POST",
+    q = f"?on_conflict={CONFLICT[tbl]}" if CONFLICT[tbl] else ""
+    req = urllib.request.Request(f"{url}/rest/v1/{tbl}{q}", method="POST",
                                  data=json.dumps(rows).encode(),
                                  headers={"apikey": key, "Authorization": "Bearer " + key,
                                           "Content-Type": "application/json",
-                                          "Prefer": "resolution=merge-duplicates,return=minimal"})
+                                          "Prefer": ("resolution=merge-duplicates," if CONFLICT[tbl] else "") + "return=minimal"})
     urllib.request.urlopen(req, timeout=60).read()
 
 
@@ -176,10 +205,10 @@ def flush(c, url, key):
 def run_once():
     url, key = load_env()
     c = db()
-    q = (collect_candles(c), collect_events(c), collect_plans(c))
+    q = (collect_candles(c), collect_events(c), collect_plans(c), collect_results(c))
     c.commit()
     sent, left = flush(c, url, key)
-    log.info("run: queued candles=%d events=%d plans=%d | uploaded=%d buffered=%d", *q, sent, left)
+    log.info("run: queued candles=%d events=%d plans=%d results=%d | uploaded=%d buffered=%d", *q, sent, left)
 
 
 def counts():

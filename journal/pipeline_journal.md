@@ -37,3 +37,11 @@ Moved A entry to 27944 (5 pts inside top), TP1 28000 / TP2 28060 to keep 2R. US3
 ## 2026-12-21 15:50 SAST — wake (blackout start + US30 rejection)
 USTEC dipped to 27929, into zone A (27926-27949), now 27941. US30 wicked to 49887 in zone G, closed 49894 back out, then 49878.
 Blackout 15:45-16:45: no new entries. Plans unchanged, stay armed (L21). USTEC A: watch for 15m lower low (L22) at entry.
+
+## 2026-12-21 16:05 SAST — wake
+USTEC: 16:00 wick into A (27940.8) closed back out at 27957; A held, kept armed (blackout, L21).
+US30: G closed through (5m 49856.4 under 49865), dropped. F (49790-49811) now nearest, ~50 pts away; D/E kept deep (L14).
+
+## 2026-12-21 16:20 SAST — wake (US30 no plan within 60)
+US30 at 49879, nearest plan F top 49811 = 68 away. 1H still up, 15m higher lows.
+Added US30-H buy 49825-49850 (15m swing low 49837), entry 49843, SL 49808, TP1 49915. Armed through blackout (L21). USTEC-A kept (54 pts away).
