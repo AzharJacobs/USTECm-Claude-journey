@@ -1,0 +1,72 @@
+{
+ "_note": "TEST zones redrawn from Exness candles (no OANDA offset). Times SAST.",
+ "updated_sast": "2026-12-21 13:42",
+ "zones": [
+  {
+   "id": "2026-12-21-USTEC-A",
+   "symbol": "USTECm",
+   "setup": "A",
+   "dir": "Buy",
+   "bottom": 27926,
+   "top": 27949,
+   "created_sast": "2026-12-21 08:30",
+   "expiry_sast": "2026-12-21 15:45",
+   "note": "Exness test redraw: 15m/1H swing low 27944.31 (07:15), price 28004.55"
+  },
+  {
+   "id": "2026-12-21-USTEC-B",
+   "symbol": "USTECm",
+   "setup": "B",
+   "dir": "Buy",
+   "bottom": 27817,
+   "top": 27840,
+   "created_sast": "2026-12-21 08:30",
+   "expiry_sast": "2026-12-21 15:45",
+   "note": "Exness test redraw: 15m/1H swing low 27835.07 (01:00), price 28004.55"
+  },
+  {
+   "id": "2026-12-21-US30-A",
+   "symbol": "US30m",
+   "setup": "A",
+   "dir": "Buy",
+   "bottom": 49564,
+   "top": 49584,
+   "created_sast": "2026-12-21 08:30",
+   "expiry_sast": "2026-12-21 15:45",
+   "note": "Exness test redraw: 15m/1H swing low 49579.4 (03:30), price 49659.3"
+  },
+  {
+   "id": "2026-12-21-US30-B",
+   "symbol": "US30m",
+   "setup": "B",
+   "dir": "Buy",
+   "bottom": 49535,
+   "top": 49555,
+   "created_sast": "2026-12-21 08:30",
+   "expiry_sast": "2026-12-21 15:45",
+   "note": "Exness test redraw: 15m/1H swing low 49550.4 (07:00), price 49659.3"
+  },
+  {
+   "id": "2026-12-21-USTEC-C",
+   "symbol": "USTECm",
+   "setup": "C",
+   "dir": "Buy",
+   "bottom": 28000,
+   "top": 28020,
+   "created_sast": "2026-12-21 10:50",
+   "expiry_sast": "2026-12-21 15:45",
+   "note": "Exness test redraw: 15m/1H swing low 28014.56 (09:30), price 28032.8"
+  },
+  {
+   "id": "2026-12-21-US30-C",
+   "symbol": "US30m",
+   "setup": "C",
+   "dir": "Buy",
+   "bottom": 49649,
+   "top": 49670,
+   "created_sast": "2026-12-21 10:50",
+   "expiry_sast": "2026-12-21 15:45",
+   "note": "Exness test redraw: 15m/1H swing low 49665.3 (02:00), price 49705.4"
+  }
+ ]
+}

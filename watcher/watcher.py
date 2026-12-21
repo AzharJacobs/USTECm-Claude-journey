@@ -1,7 +1,7 @@
-"""USTEC/US30 watcher. Flags events only. No Claude calls, no trading.
+"""USTEC/US30 watcher. Flags events only (wake = needs Claude, info = context). No Claude calls, no trading.
 
 Reads M5/M15 CSVs + heartbeat from MT5 Common\\Files\\USTEC_Pipeline, checks
-watch_list.json, writes one small JSON per new event to events/pending/.
+pipeline/data/watch_list.json, writes one small JSON per new event to events/pending/.
 All times SAST (UTC+2).
 
   python watcher/watcher.py            loop: run just after each M5 close
@@ -14,7 +14,7 @@ from datetime import datetime, timedelta, timezone
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.environ.get("USTEC_DATA") or os.path.join(
     os.environ.get("APPDATA", ""), "MetaQuotes", "Terminal", "Common", "Files", "USTEC_Pipeline")
-WATCH = os.path.join(ROOT, "watch_list.json")
+WATCH = os.path.join(ROOT, "pipeline", "data", "watch_list.json")
 PENDING = os.path.join(ROOT, "events", "pending")   # wake events
 INFO = os.path.join(ROOT, "events", "info")         # context only
 SEEN = os.path.join(ROOT, "events", "seen.json")
@@ -30,7 +30,16 @@ BIG_LOOKBACK = 20
 STALE_MIN = 10
 RUN_DELAY_S = 15     # run this long after each M5 close
 
-WAKE = {"zone_entered", "structure_break_up_15m", "structure_break_down_15m", "data_stale"}
+APPROACH_WAKE, APPROACH_INFO = 10, 25    # pts from zone edge
+NO_PLAN_PTS = 60
+PLAN_START = (8, 30)                     # daily plan time; "no plan" check starts here
+CLOCK = [((15, 45), "clock_1545_blackout_start"), ((16, 25), "clock_1625_protect"),
+         ((16, 45), "clock_1645_blackout_end")]
+WAKE = {"zone_entered", "approach_10", "rejection_in_zone", "zone_close_through", "zone_sweep_reclaim",
+        "structure_break_up_15m", "structure_break_down_15m", "structure_break_up_1h",
+        "structure_break_down_1h", "no_plan_within_60", "data_stale",
+        "clock_1545_blackout_start", "clock_1625_protect", "clock_1645_blackout_end"}
+# info: approach_25, swing_*_15m, swing_*_1h, big_5m_candle, index_divergence
 
 log = logging.getLogger("watcher")
 
@@ -75,48 +84,129 @@ def zone_events(sym, m5, zones):
     for z in zones:
         if z["symbol"] != sym:
             continue
+        buy = z["dir"] == "Buy"
+        top, bot, zid = z["top"], z["bottom"], z["id"]
         created, expiry = p(z["created_sast"]), p(z["expiry_sast"])
+        entered = a25 = a10 = False
+        prev_through = False
         for b in m5:
-            close_t = b["t"] + timedelta(minutes=5)
-            if close_t <= created or close_t > expiry:
+            ct = b["t"] + timedelta(minutes=5)
+            if ct <= created or ct > expiry:
                 continue
-            if b["l"] <= z["top"] and b["h"] >= z["bottom"]:
-                out.append(ev(sym, "zone_entered", b["c"], close_t,
-                              f"{z['id']} {z['dir']} {z['bottom']}-{z['top']}; 5m bar {b['l']}-{b['h']}",
-                              f"zone|{z['id']}"))
-                break  # first touch only
+            hi, lo, c = b["h"], b["l"], b["c"]
+            gap = (lo - top) if buy else (bot - hi)          # >0 = still outside the zone
+            in_zone = lo <= top and hi >= bot
+            tag = f"{z['dir']} {bot}-{top}"
+            if not entered and gap > 0:
+                if gap <= APPROACH_INFO and not a25:
+                    a25 = True
+                    out.append(ev(sym, "approach_25", c, ct, f"{zid} {tag}; {gap:.1f} pts away", f"approach_25|{zid}"))
+                if gap <= APPROACH_WAKE and not a10:
+                    a10 = True
+                    out.append(ev(sym, "approach_10", c, ct, f"{zid} {tag}; {gap:.1f} pts away", f"approach_10|{zid}"))
+            if in_zone and not entered:
+                entered = True
+                depth = min(top - lo, top - bot) if buy else min(hi - bot, top - bot)
+                out.append(ev(sym, "zone_entered", c, ct, f"{zid} {tag}; depth {depth:.1f} pts; 5m bar {lo}-{hi}",
+                              f"zone_entered|{zid}"))
+            # close-through / sweep-reclaim / rejection (plan direction)
+            through = (c < bot) if buy else (c > top)
+            swept = (lo < bot and c >= bot) if buy else (hi > top and c <= top)
+            rej = (bot <= lo <= top and c > top) if buy else (bot <= hi <= top and c < bot)
+            if through and not prev_through:
+                out.append(ev(sym, "zone_close_through", c, ct, f"{zid} {tag}; 5m closed through the far edge",
+                              f"zone_close_through|{zid}|{b['t']}"))
+            elif swept:
+                out.append(ev(sym, "zone_sweep_reclaim", c, ct, f"{zid} {tag}; wick to {lo if buy else hi}, closed back in",
+                              f"zone_sweep_reclaim|{zid}|{b['t']}"))
+            elif rej:
+                out.append(ev(sym, "rejection_in_zone", c, ct, f"{zid} {tag}; wick {lo if buy else hi}, closed {c} back out",
+                              f"rejection_in_zone|{zid}|{b['t']}"))
+            prev_through = through
     return out
 
 
-def swing_events(sym, m15):
+def no_plan_events(sym, m5, zones):
+    """Wake if no live plan for this symbol is within 60 pts of price. Max once per hour."""
+    out, fired = [], set()
+    for b in m5:
+        ct = b["t"] + timedelta(minutes=5)
+        if not market_open(b["t"]) or (ct.hour, ct.minute) < PLAN_START:
+            continue
+        c = b["c"]
+        dists = []
+        for z in zones:
+            if z["symbol"] == sym and p(z["created_sast"]) <= ct < p(z["expiry_sast"]):
+                dists.append(c - z["top"] if c > z["top"] else (z["bottom"] - c if c < z["bottom"] else 0))
+        if (not dists or min(dists) > NO_PLAN_PTS) and (ct.date(), ct.hour) not in fired:
+            fired.add((ct.date(), ct.hour))
+            out.append(ev(sym, "no_plan_within_60", c, ct,
+                          "no live plan within 60 pts" + (f" (nearest {min(dists):.0f})" if dists else " (none live)"),
+                          f"noplan|{sym}|{ct:%Y%m%d%H}"))
+    return out
+
+
+def clock_events(m5):
+    out = []
+    d = m5[0]["t"].date()
+    last = m5[-1]["t"] + timedelta(minutes=5)
+    while d <= last.date():
+        if d.weekday() < 5:
+            for (h, m), name in CLOCK:
+                t = datetime(d.year, d.month, d.day, h, m)
+                if t <= last:
+                    out.append(ev("ALL", name, 0, t, "time-based", f"{name}|{d}"))
+        d += timedelta(days=1)
+    return out
+
+
+def swing_events(sym, bars, tf, tf_min):
+    """Fractal swings (N bars each side) and closes beyond the last swing by MIN_BREAK pts."""
     out = []
     n = SWING_N
     last_sh = last_sl = None  # (price, swing_bar_time)
     broken = set()
-    for i in range(len(m15)):
-        close_t = m15[i]["t"] + timedelta(minutes=15)
+    for i in range(len(bars)):
+        close_t = bars[i]["t"] + timedelta(minutes=tf_min)
         j = i - n
         if j >= n:
-            w = m15[j - n:j + n + 1]
-            if m15[j]["h"] == max(x["h"] for x in w) and sum(x["h"] == m15[j]["h"] for x in w) == 1:
-                last_sh = (m15[j]["h"], m15[j]["t"])
-                out.append(ev(sym, "swing_high_15m", last_sh[0], close_t,
-                              f"swing bar {m15[j]['t'].strftime('%H:%M')}", f"sh|{sym}|{m15[j]['t']}"))
-            if m15[j]["l"] == min(x["l"] for x in w) and sum(x["l"] == m15[j]["l"] for x in w) == 1:
-                last_sl = (m15[j]["l"], m15[j]["t"])
-                out.append(ev(sym, "swing_low_15m", last_sl[0], close_t,
-                              f"swing bar {m15[j]['t'].strftime('%H:%M')}", f"sl|{sym}|{m15[j]['t']}"))
-        c = m15[i]["c"]
+            w = bars[j - n:j + n + 1]
+            if bars[j]["h"] == max(x["h"] for x in w) and sum(x["h"] == bars[j]["h"] for x in w) == 1:
+                last_sh = (bars[j]["h"], bars[j]["t"])
+                out.append(ev(sym, f"swing_high_{tf}", last_sh[0], close_t,
+                              f"swing bar {bars[j]['t'].strftime('%H:%M')}", f"sh{tf}|{sym}|{bars[j]['t']}"))
+            if bars[j]["l"] == min(x["l"] for x in w) and sum(x["l"] == bars[j]["l"] for x in w) == 1:
+                last_sl = (bars[j]["l"], bars[j]["t"])
+                out.append(ev(sym, f"swing_low_{tf}", last_sl[0], close_t,
+                              f"swing bar {bars[j]['t'].strftime('%H:%M')}", f"sl{tf}|{sym}|{bars[j]['t']}"))
+        c = bars[i]["c"]
         if last_sh and c > last_sh[0] + MIN_BREAK[sym] and last_sh[1] not in broken:
             broken.add(last_sh[1])
-            out.append(ev(sym, "structure_break_up_15m", c, close_t,
-                          f"15m close above swing high {last_sh[0]} ({last_sh[1].strftime('%H:%M')})",
-                          f"bu|{sym}|{last_sh[1]}"))
+            out.append(ev(sym, f"structure_break_up_{tf}", c, close_t,
+                          f"{tf} close above swing high {last_sh[0]} ({last_sh[1].strftime('%H:%M')})",
+                          f"bu{tf}|{sym}|{last_sh[1]}"))
         if last_sl and c < last_sl[0] - MIN_BREAK[sym] and last_sl[1] not in broken:
             broken.add(last_sl[1])
-            out.append(ev(sym, "structure_break_down_15m", c, close_t,
-                          f"15m close below swing low {last_sl[0]} ({last_sl[1].strftime('%H:%M')})",
-                          f"bd|{sym}|{last_sl[1]}"))
+            out.append(ev(sym, f"structure_break_down_{tf}", c, close_t,
+                          f"{tf} close below swing low {last_sl[0]} ({last_sl[1].strftime('%H:%M')})",
+                          f"bd{tf}|{sym}|{last_sl[1]}"))
+    return out
+
+
+def divergence_events(evs):
+    """Info: a 15m break on one index while the other's latest 15m break (<2h) went the opposite way."""
+    brk = sorted((e for e in evs if e["event"].startswith("structure_break_") and e["event"].endswith("_15m")),
+                 key=lambda e: e["time_sast"])
+    out = []
+    for e in brk:
+        up = "_up_" in e["event"]
+        other = [o for o in brk if o["symbol"] != e["symbol"] and o["time_sast"] <= e["time_sast"]
+                 and p(e["time_sast"]) - p(o["time_sast"]) <= timedelta(hours=2)]
+        if other and ("_up_" in other[-1]["event"]) != up:
+            o = other[-1]
+            out.append(ev(e["symbol"], "index_divergence", e["price"], p(e["time_sast"]),
+                          f"{e['symbol']} broke {'up' if up else 'down'}; {o['symbol']} broke {'up' if not up else 'down'} at {o['time_sast'][11:16]}",
+                          f"div|{e['symbol']}|{e['time_sast']}"))
     return out
 
 
@@ -152,11 +242,16 @@ def stale_event(now):
 def all_events(zones, until=None):
     evs = []
     for sym in SYMBOLS:
-        m5, m15 = load_bars(sym, "M5"), load_bars(sym, "M15")
+        m5, m15, h1 = (load_bars(sym, tf) for tf in ("M5", "M15", "H1"))
         if until:  # only bars closed by `until`
             m5 = [b for b in m5 if b["t"] + timedelta(minutes=5) <= until]
             m15 = [b for b in m15 if b["t"] + timedelta(minutes=15) <= until]
-        evs += zone_events(sym, m5, zones) + swing_events(sym, m15) + big_candle_events(sym, m5)
+            h1 = [b for b in h1 if b["t"] + timedelta(minutes=60) <= until]
+        evs += (zone_events(sym, m5, zones) + no_plan_events(sym, m5, zones) + big_candle_events(sym, m5)
+                + swing_events(sym, m15, "15m", 15) + swing_events(sym, h1, "1h", 60))
+        if sym == SYMBOLS[0]:
+            evs += clock_events(m5)
+    evs += divergence_events(evs)
     return sorted(evs, key=lambda e: e["time_sast"])
 
 
