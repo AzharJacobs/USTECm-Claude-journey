@@ -29,7 +29,7 @@ FMT = W.FMT
 
 MIN_GAP_MIN = 15          # min minutes between wake runs
 HOURLY_MIN = 60
-HOURLY_WINDOW = ((8, 30), (22, 0))
+RUN_WINDOW = ((8, 0), (22, 0))   # wake + hourly runs only inside this SAST window (events wait outside it)
 DAILY = (8, 45)
 LOCK_STALE_MIN = 30
 RUN_TIMEOUT_S = 900
@@ -62,10 +62,11 @@ def due(now, st, n_events):
     weekday = now.weekday() < 5
     if weekday and (now.hour, now.minute) >= DAILY and st.get("last_daily") != now.strftime("%Y-%m-%d"):
         return "daily"
-    if n_events and since >= timedelta(minutes=MIN_GAP_MIN):
+    lo, hi = RUN_WINDOW
+    in_window = weekday and lo <= (now.hour, now.minute) <= hi     # wake and hourly runs: 08:00-22:00 SAST
+    if in_window and n_events and since >= timedelta(minutes=MIN_GAP_MIN):
         return "wake"
-    lo, hi = HOURLY_WINDOW
-    if weekday and lo <= (now.hour, now.minute) <= hi and since >= timedelta(minutes=HOURLY_MIN):
+    if in_window and since >= timedelta(minutes=HOURLY_MIN):
         return "hourly"
     return None
 
@@ -106,6 +107,7 @@ def run_claude(now, reason, events):
         f"\n\n## This run\nNow: {now.strftime(FMT)} SAST. Reason: {reason}. "
         f"Wake events bundled: {len(events)} (see events/running/bundle.json).\n")
     cmd = [claude_exe(), "-p", "--model", "sonnet", "--permission-mode", "dontAsk",
+           "--settings", os.path.join(ROOT, "pipeline", "trigger_settings.json"),
            "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     r = subprocess.run(cmd, input=prompt, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
