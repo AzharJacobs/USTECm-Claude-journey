@@ -1,0 +1,26 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(./**)",
+      "Read(//C:/Users/Mediapc/AppData/Roaming/MetaQuotes/Terminal/Common/Files/USTEC_Pipeline/**)",
+      "Glob",
+      "Grep",
+      "Edit(./pipeline/data/**)",
+      "Edit(./journal/pipeline_journal.md)",
+      "Edit(//C:/Users/Mediapc/AppData/Roaming/MetaQuotes/Terminal/Common/Files/USTEC_Pipeline/**)",
+      "Bash(python *)",
+      "Bash(git status*)",
+      "Bash(git diff*)",
+      "Bash(git log*)",
+      "Bash(git add *)",
+      "Bash(git commit *)"
+    ],
+    "deny": [
+      "Bash(git push*)",
+      "Read(./.env*)"
+    ],
+    "additionalDirectories": [
+      "C:\\Users\\Mediapc\\AppData\\Roaming\\MetaQuotes\\Terminal\\Common\\Files\\USTEC_Pipeline"
+    ]
+  }
+}

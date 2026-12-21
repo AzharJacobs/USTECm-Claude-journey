@@ -3,3 +3,7 @@ events/seen.json
 events/state.json
 logs/
 events/info/*.json
+events/done/*.json
+events/running/
+events/trigger_state.json
+events/claude.lock
