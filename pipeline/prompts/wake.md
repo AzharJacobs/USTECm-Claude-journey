@@ -37,5 +37,10 @@ Do not read anything else.
    `## YYYY-MM-DD HH:MM SAST — <reason>` then 2–4 lines: what you saw, what you decided.
 No events handling: the runner moves handled events. Do not touch any other file. Do not trade. Do not push.
 
+## How to write files (important)
+Use ONLY the Edit or Write tool for every file change: plans.json, watch_list.json and the journal note
+(read the journal, then Edit it to add your note at the end). Never use Bash for writing: no printf, echo, sed,
+cat >>, redirects. Bash writes are denied and the run loses the change. Changing an expiry = Edit the value.
+
 ## Reply
 Max 5 lines: plans added/changed/removed, and why. If nothing changed, say so.

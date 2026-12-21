@@ -20,6 +20,7 @@ input int    InpMagic          = 2701;             // Magic number
 input string InpFolder         = "USTEC_Pipeline"; // Folder inside this terminal's MQL5\Files
 input int    InpPollSeconds    = 10;               // plans.json poll
 input int    InpMaxFileAgeMin  = 120;              // plans.json older than this: no NEW orders
+input int    InpMaxHeartbeatMin = 10;             // heartbeat.txt older than this: no new orders, cancel pending
 input double InpDefaultLot     = 0.05;             // lot per order if the plan has none
 input double InpBreakevenR     = 1.5;              // L28: +1.5R with TP1 not hit -> SL to entry
 input int    InpSwingN         = 2;                // 15m swing = N bars each side (runner trail, L8)
@@ -32,6 +33,7 @@ string g_plansFile;
 string g_resFile;
 bool   g_parseOk = false;
 bool   g_lastFresh = true;
+bool   g_lastDataOk = true;
 string g_lastMsg = "";
 
 struct Plan
@@ -461,7 +463,7 @@ void LogCloses()
 //+------------------------------------------------------------------+
 //| pending orders: cancel at expiry / removed / blackout / busy     |
 //+------------------------------------------------------------------+
-void ManagePending(datetime sast, bool blackout)
+void ManagePending(datetime sast, bool blackout, bool dataOk)
 {
    for(int i = OrdersTotal() - 1; i >= 0; i--)
    {
@@ -473,6 +475,7 @@ void ManagePending(datetime sast, bool blackout)
       int idx = FindPlan(pid);
       if(g_parseOk && idx < 0)                                  why = "plan removed from plans.json";
       else if(idx >= 0 && sast >= g_plans[idx].expiry)          why = "plan expired";
+      else if(!dataOk)                                          { why = "data stale, orders paused"; rearm = true; }
       else if(blackout)                                         { why = "blackout 15:45-16:45 (L24)"; rearm = true; }
       else if(SymbolHasOpenPosition(sym, pid))                  { why = "another setup is open on " + sym; rearm = true; }
       if(why == "") continue;
@@ -672,13 +675,27 @@ void OnTimer()
       }
    }
 
-   ManagePending(sast, blackout);
+   // heartbeat.txt is rewritten by CandleExport each M5 bar (PC clock = SAST)
+   bool dataOk = false;
+   string hbFile = InpFolder + "\\heartbeat.txt";
+   if(FileIsExist(hbFile))
+   {
+      long hbAge = (long)(TimeLocal() - (datetime)FileGetInteger(hbFile, FILE_MODIFY_DATE)) / 60;
+      dataOk = hbAge <= InpMaxHeartbeatMin;
+   }
+   if(dataOk != g_lastDataOk)
+   {
+      Print(dataOk ? "PlanExecutor: data fresh again, orders resumed" : "PlanExecutor: data stale, orders paused");
+      g_lastDataOk = dataOk;
+   }
+
+   ManagePending(sast, blackout, dataOk);
    LogFills();
    LogCloses();
    ManagePositions(sast);
-   if(g_parseOk && fresh && !blackout) PlaceNew(sast);
+   if(g_parseOk && fresh && !blackout && dataOk) PlaceNew(sast);
 
    Comment("PlanExecutor (DEMO, magic ", InpMagic, ")  SAST ", FmtSast(sast), "\nplans: ", ArraySize(g_plans),
-           g_parseOk ? "" : "  (plans.json unreadable)", fresh ? "" : "  (stale: no new orders)", blackout ? "  BLACKOUT" : "");
+           g_parseOk ? "" : "  (plans.json unreadable)", fresh ? "" : "  (stale: no new orders)", dataOk ? "" : "  DATA STALE: orders paused", blackout ? "  BLACKOUT" : "");
 }
 //+------------------------------------------------------------------+
