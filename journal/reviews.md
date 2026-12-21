@@ -64,3 +64,8 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 - USTEC A cancelled: 14:05 dump through zone, 15m lower low (L18/L22). USTEC/US30 diverged all afternoon (L17).
 - Running: 36 scored, +33.0R, plus ~+3.6R locked open.
 
+
+## 21 Dec day result
+- 3 trades: USTEC C 0R (L28), US30 C +2.4R, US30 D +1.2R = +3.6R. First I16 continuation wins.
+- Misses: USTEC NY crash (no sell allowed, 1H up) and the re-arm retest (7 pts short).
+- Running: 38 trades, 25W / 12L, +36.6R (~+0.96R/trade). Need ~7 more by 25 Dec for the 45 bar.

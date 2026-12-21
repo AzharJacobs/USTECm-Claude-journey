@@ -157,19 +157,20 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or run
 | 18 Dec | 18:54 | USTEC | F | Buy | 27,675-27,695 | 27,690 | 27,650 | 27,770 | 27,830 | Won | +2.8 | Scored Mon 08:30: dip to ~27,677 at ~19:45 Fri with long lower wick, green next -> filled 27,690. TP1 27,770 ~20:45 (+2R half). Runner: high ~27,878 before close, TP2 27,830 hit (+3.5R half). = +2.8R. |
 | 18 Dec | 18:54 | US30 | F | Buy | 49,680-49,705 | 49,700 | 49,650 | 49,800 | 49,880 | Lost | -1.0 | Scored Mon 08:30: 19:00 Fri 15m candle wicked to ~49,661 and closed 49,710 (rejection) -> filled 49,700. Next 15m closed 49,646, low ~49,612 -> SL 49,650 hit. Friday sell-off after the 49,855 high. |
 | 21 Dec | 08:30 | USTEC | A | Buy | 27,950-27,965 | 27,960 | 27,920 | 28,040 | 28,100 | Cancelled |  | 14:16: 14:05-14:15 USTEC dumped 28,050 -> 27,948 straight through the zone, no rejection, 15m lower low under 27,995 -> L18/L22 skip. US30 not following (L17). |
-| 21 Dec | 08:30 | USTEC | B | Buy | 27,880-27,900 | 27,895 | 27,850 | 27,985 | 28,050 | Planned |  | 15:51: USTEC 15m now down (lower highs 28,050 -> 28,005 -> 27,985, now 27,938). Pre-NY buy blocked (L16). Kept only as NY-flush (I3): after 16:45, 15m close back inside 27,880-27,900. |
+| 21 Dec | 08:30 | USTEC | B | Buy | 27,880-27,900 | 27,895 | 27,850 | 27,985 | 28,050 | Not triggered |  | 16:54: NY crash 28,065 -> 27,790 blew straight through 16:35-16:40 (blackout, no rejection). Re-armed as SELL retest (D). |
 | 21 Dec | 08:30 | US30 | A | Buy | 49,585-49,600 | 49,595 | 49,550 | 49,685 | 49,730 | Planned |  | 10:50: not yet - 10:10 dip low ~49,597, 2 pts above entry 49,595, then +100 pts to 49,698. Near miss. Still live to 15:45. |
 | 21 Dec | 08:30 | US30 | B | Buy | 49,530-49,550 | 49,545 | 49,500 | 49,635 | 49,700 | Planned |  | 10:50: not near. |
 | 21 Dec | 10:50 | USTEC | C | Buy | 28,000-28,015 | 28,010 | 27,975 | 28,080 | 28,120 | Won | 0 | 13:00: filled ~11:00 (dip ~28,007, wick rejections). High ~28,076 at ~11:45 (+1.9R) - TP1 28,080 missed by 4 pts AGAIN (TP1 should have been under the 28,060 high, L28). L28 moved SL to entry at +1.5R; price back to 28,008 at 13:00 -> closed at entry, 0R (saved -1R). |
-| 21 Dec | 10:50 | US30 | C | Buy | 49,640-49,655 | 49,650 | 49,590 | 49,770 | 49,830 | Open |  | 15:51: TP1 hit 13:45. 14:45 dip wicked to ~49,781 - runner SL 49,780 survived by 1 pt. High 49,906 at ~15:05. Runner SL now trailed to 49,822 (under 15:20 15m higher low ~49,826) -> locks +2.9R on runner = min +2.4R total. |
-| 21 Dec | 14:33 | US30 | D | Buy | 49,795-49,810 | 49,808 | 49,775 | 49,874 | 49,920 | Open |  | 15:51: filled ~14:45 (wick ~49,781 into zone, long lower wick, green next; SL 49,775 missed by 6). TP1 49,874 hit ~15:00 (+2R half). High 49,906, TP2 49,920 missed by 14. Runner SL 49,822 (+0.4R) -> min +1.2R. |
-| 21 Dec | 14:33 | US30 | E | Buy | Day-high retest ~49,850-49,860 |  |  |  |  | Planned (conditional) |  |  |
+| 21 Dec | 10:50 | US30 | C | Buy | 49,640-49,655 | 49,650 | 49,590 | 49,770 | 49,830 | Won | +2.4 | TP1 49,770 13:45 (+2R half). Runner trailed to 49,822; NY spike 49,903 then dump to 49,722 ~16:35 -> runner out 49,822 (+2.87R). |
+| 21 Dec | 14:33 | US30 | D | Buy | 49,795-49,810 | 49,808 | 49,775 | 49,874 | 49,920 | Won | +1.2 | Filled 14:45, TP1 49,874 15:00 (+2R half). Runner out at 49,822 on the NY dump (+0.4R). |
+| 21 Dec | 14:33 | US30 | E | Buy | Day-high retest ~49,850-49,860 |  |  |  |  | Not triggered |  | NY spike 49,903 did not break the 49,906 day high -> no retest. Untested. |
+| 21 Dec | 16:54 | USTEC | D | Sell | 27,900-27,930 | 27,905 | 27,955 | 27,805 | 27,750 | Not triggered |  | Re-arm sell after NY crash. Bounce high ~27,893 at ~17:55 (7 pts under zone), then 27,740. Missed ~3R. |
 
-## Summary (21 Dec, 16:40 SAST)
+## Summary (21 Dec, 19:45 SAST)
 
 | Who | Trades | Won | Lost | Total R | Avg R/trade |
 |---|---|---|---|---|---|
-| Claude | 36 | 23 | 12 | +33.0 | +0.92 |
+| Claude | 38 | 25 | 12 | +36.6 | +0.96 |
 | Azhar | 8 | 8 | 0 | +21.5 | +2.69 |
 
-36 = 35 + USTEC C 21 Dec (0R, closed at entry by L28). Not in totals yet: US30 C (TP1 hit, runner SL 49,822, min +2.4R) and US30 D (TP1 hit, runner SL 49,822, min +1.2R). Plans made: 152.
+21 Dec: 3 trades, +3.6R (USTEC C 0R via L28, US30 C +2.4R, US30 D +1.2R). Plans made: 153.
