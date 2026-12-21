@@ -31,6 +31,7 @@ STALE_MIN = 10
 RUN_DELAY_S = 15     # run this long after each M5 close
 
 APPROACH_WAKE, APPROACH_INFO = 10, 25    # pts from zone edge
+REJ_GAP_MIN = 30
 NO_PLAN_PTS = 60
 PLAN_START = (8, 30)                     # daily plan time; "no plan" check starts here
 CLOCK = [((15, 45), "clock_1545_blackout_start"), ((16, 25), "clock_1625_protect"),
@@ -89,6 +90,7 @@ def zone_events(sym, m5, zones):
         created, expiry = p(z["created_sast"]), p(z["expiry_sast"])
         entered = a25 = a10 = False
         prev_through = False
+        last_rej = None   # rejection cap: one per zone per REJ_GAP_MIN
         for b in m5:
             ct = b["t"] + timedelta(minutes=5)
             if ct <= created or ct > expiry:
@@ -119,7 +121,8 @@ def zone_events(sym, m5, zones):
             elif swept:
                 out.append(ev(sym, "zone_sweep_reclaim", c, ct, f"{zid} {tag}; wick to {lo if buy else hi}, closed back in",
                               f"zone_sweep_reclaim|{zid}|{b['t']}"))
-            elif rej:
+            elif rej and (last_rej is None or ct - last_rej >= timedelta(minutes=REJ_GAP_MIN)):
+                last_rej = ct
                 out.append(ev(sym, "rejection_in_zone", c, ct, f"{zid} {tag}; wick {lo if buy else hi}, closed {c} back out",
                               f"rejection_in_zone|{zid}|{b['t']}"))
             prev_through = through
