@@ -24,6 +24,7 @@ LOG = os.path.join(ROOT, "logs", "watcher.log")
 SYMBOLS = ["USTECm", "US30m"]
 FMT = "%Y-%m-%d %H:%M:%S"
 SWING_N = 2          # 15m fractal: N bars each side
+MIN_BREAK = {"USTECm": 3.0, "US30m": 5.0}   # pts a 15m close must clear the swing by
 BIG_MULT = 2.0       # 5m candle range > 2x avg of previous 20
 BIG_LOOKBACK = 20
 STALE_MIN = 10
@@ -106,12 +107,12 @@ def swing_events(sym, m15):
                 out.append(ev(sym, "swing_low_15m", last_sl[0], close_t,
                               f"swing bar {m15[j]['t'].strftime('%H:%M')}", f"sl|{sym}|{m15[j]['t']}"))
         c = m15[i]["c"]
-        if last_sh and c > last_sh[0] and last_sh[1] not in broken:
+        if last_sh and c > last_sh[0] + MIN_BREAK[sym] and last_sh[1] not in broken:
             broken.add(last_sh[1])
             out.append(ev(sym, "structure_break_up_15m", c, close_t,
                           f"15m close above swing high {last_sh[0]} ({last_sh[1].strftime('%H:%M')})",
                           f"bu|{sym}|{last_sh[1]}"))
-        if last_sl and c < last_sl[0] and last_sl[1] not in broken:
+        if last_sl and c < last_sl[0] - MIN_BREAK[sym] and last_sl[1] not in broken:
             broken.add(last_sl[1])
             out.append(ev(sym, "structure_break_down_15m", c, close_t,
                           f"15m close below swing low {last_sl[0]} ({last_sl[1].strftime('%H:%M')})",
