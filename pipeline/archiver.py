@@ -21,7 +21,7 @@ LOG = os.path.join(ROOT, "logs", "archiver.log")
 PLANS = os.path.join(ROOT, "pipeline", "data", "plans.json")
 EVENT_DIRS = [os.path.join(ROOT, "events", d) for d in ("pending", "info", "done")]
 CONFLICT = {"candles": "symbol,timeframe,time_utc", "events": "event_key", "plans": "plan_id,version",
-            "results": None}   # results: plain insert (one row per EA event); de-duplicated locally by event_id
+            "results": "event_id"}   # one row per EA event, event_id from results.json is stable + unique
 TFS = {"M5": 5, "M15": 15, "H1": 60}
 BATCH = 1000
 log = logging.getLogger("archiver")
@@ -139,7 +139,7 @@ def collect_plans(c):
     return n
 
 
-RES_COLS = ("plan_id", "ticket", "symbol", "direction", "entry_price", "exit_price", "sl", "tp", "lot",
+RES_COLS = ("event_id", "plan_id", "ticket", "symbol", "direction", "entry_price", "exit_price", "sl", "tp", "lot",
             "open_sast", "close_sast", "profit", "result_r", "status")
 
 
@@ -159,7 +159,9 @@ def collect_results(c):
         for col in ("open_sast", "close_sast"):
             if row[col]:
                 row[col] = row[col].replace(" ", "T")
-        row["notes"] = f"{r.get('time_sast', '')} {r.get('notes') or ''}".strip()
+        row["event"] = r.get("status")                       # placed|filled|modified|closed|cancelled|skipped
+        row["time_sast"] = (r.get("time_sast") or "").replace(" ", "T") or None
+        row["notes"] = r.get("notes")
         enqueue(c, "results", k, row)
         c.execute("INSERT INTO seen_results VALUES(?)", (k,)); n += 1
     return n
