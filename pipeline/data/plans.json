@@ -1,10 +1,13 @@
-{"updated_sast": "2026-12-21 13:50", "plans": [
+{"updated_sast": "2026-12-21 14:05", "plans": [
  {"id": "2026-12-21-USTEC-C", "symbol": "USTECm", "direction": "Buy", "zone": [28000, 28020],
   "entry": 28012, "sl": 27996, "tp1": 28046, "tp2": 28084, "lot": 0.05, "expiry_sast": "2026-12-21 15:45",
   "reason": "1H/15m up; buy 15m swing low 28004 / 1H low 28012", "rules": ["L16", "L23", "L4"]},
  {"id": "2026-12-21-USTEC-A", "symbol": "USTECm", "direction": "Buy", "zone": [27926, 27949],
   "entry": 27940, "sl": 27916, "tp1": 27988, "tp2": 28040, "lot": 0.05, "expiry_sast": "2026-12-21 15:45",
   "reason": "Deep buy at 07:15 swing low 27944", "rules": ["L7", "L23"]},
+ {"id": "2026-12-21-US30-F", "symbol": "US30m", "direction": "Buy", "zone": [49790, 49811],
+  "entry": 49803, "sl": 49762, "tp1": 49886, "tp2": 49940, "lot": 0.05, "expiry_sast": "2026-12-21 15:45",
+  "reason": "Near plan: 1H close above 49758 high, runaway; flip of 13:30 15m high 49811. D/E stay as deep zones (L14)", "rules": ["L12", "L13", "L16", "L23"]},
  {"id": "2026-12-21-US30-D", "symbol": "US30m", "direction": "Buy", "zone": [49760, 49780],
   "entry": 49772, "sl": 49736, "tp1": 49846, "tp2": 49882, "lot": 0.05, "expiry_sast": "2026-12-21 15:45",
   "reason": "15m close above 49780 high: broken high = support", "rules": ["L9", "L12", "L16"]},

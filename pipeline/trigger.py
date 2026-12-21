@@ -108,11 +108,18 @@ def run_claude(now, reason, events):
         f"Wake events bundled: {len(events)} (see events/running/bundle.json).\n")
     cmd = [claude_exe(), "-p", "--model", "sonnet", "--permission-mode", "dontAsk",
            "--settings", os.path.join(ROOT, "pipeline", "trigger_settings.json"),
-           "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence"]
+           "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
+           "--output-format", "json"]
     flags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
     r = subprocess.run(cmd, input=prompt, cwd=ROOT, capture_output=True, text=True, encoding="utf-8",
                        timeout=RUN_TIMEOUT_S, creationflags=flags)
-    return r.returncode, (r.stdout or "").strip(), (r.stderr or "").strip()
+    out, denials = (r.stdout or "").strip(), []
+    try:   # --output-format json: {"result": "...", "permission_denials": [...]}
+        j = json.loads(out)
+        out, denials = (j.get("result") or "").strip(), j.get("permission_denials") or []
+    except Exception:
+        pass
+    return r.returncode, out, (r.stderr or "").strip(), denials
 
 
 def publish_plans():
@@ -140,7 +147,7 @@ def check(force=False):
     t0 = time.time()
     try:
         # events arriving mid-run stay in pending for the next run
-        rc, out, err = run_claude(now, reason, events)
+        rc, out, err, denials = run_claude(now, reason, events)
         secs = time.time() - t0
         ok = rc == 0
         note = ""
@@ -161,6 +168,9 @@ def check(force=False):
         json.dump(st, open(STATE, "w"))
         log.info("RUN reason=%s events=%d duration=%.0fs exit=%s result=%s | %s", reason, len(events), secs, rc,
                  "OK" if ok else "FAILED", note or (err[:300] if err else ""))
+        for d in denials:
+            log.warning("PERMISSION DENIED tool=%s input=%s", d.get("tool_name"),
+                        json.dumps(d.get("tool_input"), ensure_ascii=False)[:300])
         if out:
             log.info("claude said: %s", " / ".join(out.splitlines())[:600])
     except subprocess.TimeoutExpired:

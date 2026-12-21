@@ -1,6 +1,6 @@
 {
  "_note": "TEST zones redrawn from Exness candles (no OANDA offset). Times SAST.",
- "updated_sast": "2026-12-21 13:50",
+ "updated_sast": "2026-12-21 14:05",
  "zones": [
   {
    "id": "2026-12-21-USTEC-C",
@@ -23,6 +23,17 @@
    "created_sast": "2026-12-21 08:30",
    "expiry_sast": "2026-12-21 15:45",
    "note": "Deep buy, 15m swing low 27944.31 (07:15)"
+  },
+  {
+   "id": "2026-12-21-US30-F",
+   "symbol": "US30m",
+   "setup": "F",
+   "dir": "Buy",
+   "bottom": 49790,
+   "top": 49811,
+   "created_sast": "2026-12-21 14:05",
+   "expiry_sast": "2026-12-21 15:45",
+   "note": "Flip of 13:30 15m high 49811, 1H close above 49758, price 49853"
   },
   {
    "id": "2026-12-21-US30-D",
