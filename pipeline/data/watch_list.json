@@ -1,13 +1,105 @@
 {
  "_note": "TEST zones redrawn from Exness candles (no OANDA offset). Times SAST.",
- "updated_sast": "2026-12-22 12:55",
+ "updated_sast": "2026-12-22 20:45",
  "zones": [
-  {"id": "2026-12-22-USTEC-A", "symbol": "USTECm", "setup": "A", "dir": "Sell", "bottom": 27805, "top": 27832, "created_sast": "2026-12-22 08:05", "expiry_sast": "2026-12-22 23:00", "note": "Deep sell, 1H broke down, 15m lower highs 27828.1/27827.3, L14"},
-  {"id": "2026-12-22-USTEC-C", "symbol": "USTECm", "setup": "C", "dir": "Sell", "bottom": 27775, "top": 27800, "created_sast": "2026-12-22 08:20", "expiry_sast": "2026-12-22 23:00", "note": "Deep sell, 15m broke 27770.8, lower highs 27786.3/27792.3, L14"},
-  {"id": "2026-12-22-USTEC-D", "symbol": "USTECm", "setup": "D", "dir": "Sell", "bottom": 27885, "top": 27915, "created_sast": "2026-12-22 08:05", "expiry_sast": "2026-12-22 23:00", "note": "Deep sell, 15m lower highs 27908.3/27915.8, L14"},
-  {"id": "2026-12-22-USTEC-E", "symbol": "USTECm", "setup": "E", "dir": "Sell", "bottom": 27705, "top": 27735, "created_sast": "2026-12-22 10:05", "expiry_sast": "2026-12-22 23:00", "note": "Deep sell, 15m lower highs 27731.8/27724.0, L14"},
-  {"id": "2026-12-22-USTEC-F", "symbol": "USTECm", "setup": "F", "dir": "Sell", "bottom": 27658, "top": 27692, "created_sast": "2026-12-22 11:05", "expiry_sast": "2026-12-22 23:00", "note": "Sell, 15m lower highs 27692.5/27656.3, L14"},
-  {"id": "2026-12-22-USTEC-G", "symbol": "USTECm", "setup": "G", "dir": "Sell", "bottom": 27610, "top": 27638, "created_sast": "2026-12-22 12:25", "expiry_sast": "2026-12-22 23:00", "note": "Near sell, 15m broke 27620.55, lower highs 27638.05/27633.8, L16"},
-  {"id": "2026-12-22-US30-E", "symbol": "US30m", "setup": "E", "dir": "Sell", "bottom": 49925, "top": 49955, "created_sast": "2026-12-22 12:25", "expiry_sast": "2026-12-22 23:00", "note": "Near sell, re-armed sweep-reclaim above wick 49935.3, L15/L16/L17"}
+  {
+   "id": "2026-12-22-USTEC-M",
+   "symbol": "USTECm",
+   "setup": "M",
+   "dir": "Sell",
+   "bottom": 27462,
+   "top": 27498,
+   "created_sast": "2026-12-22 18:35",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Near sell, retest of 15m lower high 27498 (18:00), entry 27462 (near edge), SL 27512, TP1 27380, L16/L27"
+  },
+  {
+   "id": "2026-12-22-US30-M",
+   "symbol": "US30m",
+   "setup": "M",
+   "dir": "Sell",
+   "bottom": 49808,
+   "top": 49846,
+   "created_sast": "2026-12-22 18:35",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Near sell, retest of 15m lower highs 49808.5/49845.5, SL 49858, TP1 49720, L16/L27"
+  },
+  {
+   "id": "2026-12-22-USTEC-L",
+   "symbol": "USTECm",
+   "setup": "L",
+   "dir": "Sell",
+   "bottom": 27497,
+   "top": 27533,
+   "created_sast": "2026-12-22 18:05",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Near sell, retest of 15m lower high 27532.8, SL 27548, L16/L27"
+  },
+  {
+   "id": "2026-12-22-US30-L",
+   "symbol": "US30m",
+   "setup": "L",
+   "dir": "Sell",
+   "bottom": 49850,
+   "top": 49885,
+   "created_sast": "2026-12-22 18:05",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Near sell, retest of 15m lower high 49878.5, SL 49895, L16/L27"
+  },
+  {
+   "id": "2026-12-22-USTEC-J",
+   "symbol": "USTECm",
+   "setup": "J",
+   "dir": "Sell",
+   "bottom": 27560,
+   "top": 27595,
+   "created_sast": "2026-12-22 16:45",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Near sell, retest of 5m pause high 27577.8 after 16:30 dump, SL above 15m high 27623.3, L16/L27"
+  },
+  {
+   "id": "2026-12-22-US30-J",
+   "symbol": "US30m",
+   "setup": "J",
+   "dir": "Sell",
+   "bottom": 49920,
+   "top": 49955,
+   "created_sast": "2026-12-22 16:45",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Near sell, sweep high 49972/49979.5 reclaimed, replaces invalidated H, L16"
+  },
+  {
+   "id": "2026-12-22-USTEC-A",
+   "symbol": "USTECm",
+   "setup": "A",
+   "dir": "Sell",
+   "bottom": 27805,
+   "top": 27832,
+   "created_sast": "2026-12-22 08:05",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Deep sell, 1H broke down, 15m lower highs 27828.1/27827.3, L14"
+  },
+  {
+   "id": "2026-12-22-USTEC-C",
+   "symbol": "USTECm",
+   "setup": "C",
+   "dir": "Sell",
+   "bottom": 27775,
+   "top": 27800,
+   "created_sast": "2026-12-22 08:20",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Deep sell, 15m broke 27770.8, lower highs 27786.3/27792.3, L14"
+  },
+  {
+   "id": "2026-12-22-USTEC-D",
+   "symbol": "USTECm",
+   "setup": "D",
+   "dir": "Sell",
+   "bottom": 27885,
+   "top": 27915,
+   "created_sast": "2026-12-22 08:05",
+   "expiry_sast": "2026-12-22 23:00",
+   "note": "Deep sell, 15m lower highs 27908.3/27915.8, L14"
+  }
  ]
 }

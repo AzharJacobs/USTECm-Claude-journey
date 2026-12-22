@@ -5,8 +5,10 @@
 //| Reads  <terminal>\MQL5\Files\USTEC_Pipeline\plans.json  (10 s)   |
 //| Writes <terminal>\MQL5\Files\USTEC_Pipeline\results.json         |
 //|                                                                  |
-//| Per new plan: 2 limit orders at entry (same SL), order 1 -> TP1, |
-//| order 2 -> TP2 (runner). Each plan is placed once.               |
+//| No limit orders (L2): price trades into the zone, then a 5m      |
+//| candle CLOSES back out in the plan's direction -> 2 market       |
+//| orders, plan SL, leg 1 -> TP1, leg 2 -> TP2 (runner). A 5m close |
+//| through the far side of the zone cancels the plan (L3).          |
 //| Rules (current_rules.md): L8 trail, L24 blackout/16:25, L28 BE.  |
 //| All times in logs and files are SAST (UTC+2).                    |
 //+------------------------------------------------------------------+
@@ -20,7 +22,7 @@ input int    InpMagic          = 2701;             // Magic number
 input string InpFolder         = "USTEC_Pipeline"; // Folder inside this terminal's MQL5\Files
 input int    InpPollSeconds    = 10;               // plans.json poll
 input int    InpMaxFileAgeMin  = 120;              // plans.json older than this: no NEW orders
-input int    InpMaxHeartbeatMin = 10;             // heartbeat.txt older than this: no new orders, cancel pending
+input int    InpMaxHeartbeatMin = 10;             // heartbeat.txt older than this: no new entries
 input double InpDefaultLot     = 0.05;             // lot per order if the plan has none
 input double InpBreakevenR     = 1.5;              // L28: +1.5R with TP1 not hit -> SL to entry
 input int    InpSwingN         = 2;                // 15m swing = N bars each side (runner trail, L8)
@@ -394,7 +396,7 @@ void LogFills()
       bool buy = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
       AppendResult("filled", pid, t, sym, buy ? "Buy" : "Sell", PositionGetDouble(POSITION_PRICE_OPEN), 0,
                    PositionGetDouble(POSITION_SL), PositionGetDouble(POSITION_TP), PositionGetDouble(POSITION_VOLUME),
-                   ServerToSast((datetime)PositionGetInteger(POSITION_TIME)), 0, 0, 0, "limit order filled (leg " + IntegerToString(LegOfComment(cmt)) + ")");
+                   ServerToSast((datetime)PositionGetInteger(POSITION_TIME)), 0, 0, 0, "market entry on 5m rejection (leg " + IntegerToString(LegOfComment(cmt)) + ")");
    }
 }
 
@@ -489,42 +491,21 @@ bool PlanHasPosition(const string pid)
    return false;
 }
 
-// does the selected pending order differ from the plan (direction, entry, SL or this leg's TP)?
-bool OrderDiffers(const Plan &p, const string sym, int leg)
-{
-   int dg = (int)SymbolInfoInteger(sym, SYMBOL_DIGITS);
-   double half = SymbolInfoDouble(sym, SYMBOL_POINT) / 2;
-   bool buy = OrderGetInteger(ORDER_TYPE) == ORDER_TYPE_BUY_LIMIT;
-   return buy != p.buy
-       || MathAbs(OrderGetDouble(ORDER_PRICE_OPEN) - NormalizeDouble(p.entry, dg)) > half
-       || MathAbs(OrderGetDouble(ORDER_SL) - NormalizeDouble(p.sl, dg)) > half
-       || MathAbs(OrderGetDouble(ORDER_TP) - NormalizeDouble(leg == 2 ? p.tp2 : p.tp1, dg)) > half;
-}
-
-void ManagePending(datetime sast, bool blackout, bool dataOk, bool fresh)
+// pending limit orders left by the older build: entry is now by 5m rejection close (L2)
+void CancelPending()
 {
    for(int i = OrdersTotal() - 1; i >= 0; i--)
    {
       ulong t = OrderGetTicket(i);
       if(t == 0 || OrderGetInteger(ORDER_MAGIC) != InpMagic) continue;
-      string sym = OrderGetString(ORDER_SYMBOL), cmt = OrderGetString(ORDER_COMMENT), pid = PlanOfComment(cmt);
-      string why = "";
-      bool rearm = false;
-      int idx = FindPlan(pid);
-      if(g_parseOk && idx < 0)                                  { why = "plan removed from plans.json"; rearm = !PlanEverFilled(pid); }
-      else if(idx >= 0 && sast >= g_plans[idx].expiry)          why = "plan expired";
-      else if(!dataOk)                                          { why = "data stale, orders paused"; rearm = true; }
-      else if(blackout)                                         { why = "blackout 15:45-16:45 (L24)"; rearm = true; }
-      else if(SymbolHasOpenPosition(sym, pid))                  { why = "another setup is open on " + sym; rearm = true; }
-      else if(idx >= 0 && fresh && !PlanHasPosition(pid)        // filled plans keep their own management
-              && OrderDiffers(g_plans[idx], sym, LegOfComment(cmt))) { why = "plan updated, orders replaced"; rearm = true; }
-      if(why == "") continue;
+      string sym = OrderGetString(ORDER_SYMBOL), pid = PlanOfComment(OrderGetString(ORDER_COMMENT));
+      bool rearm = !PlanEverFilled(pid);
       bool buy = OrderGetInteger(ORDER_TYPE) == ORDER_TYPE_BUY_LIMIT;
       double price = OrderGetDouble(ORDER_PRICE_OPEN), sl = OrderGetDouble(ORDER_SL), tp = OrderGetDouble(ORDER_TP), lot = OrderGetDouble(ORDER_VOLUME_CURRENT);
       if(g_trade.OrderDelete(t))
       {
          if(rearm) GlobalVariableDel(Gv("PE_PL_", pid));
-         AppendResult("cancelled", pid, t, sym, buy ? "Buy" : "Sell", price, 0, sl, tp, lot, 0, 0, 0, 0, why);
+         AppendResult("cancelled", pid, t, sym, buy ? "Buy" : "Sell", price, 0, sl, tp, lot, 0, 0, 0, 0, "limit order replaced by rejection entry (L2)");
       }
       else PrintFormat("PlanExecutor: cancel failed %I64u (%d)", t, g_trade.ResultRetcode());
    }
@@ -601,18 +582,15 @@ double NormLot(const string sym, double lot)
    return MathMin(mx, MathMax(mn, lot));
 }
 
-bool SendLimit(const Plan &p, int leg, double tp, double lot)
+bool SendMarket(const Plan &p, int leg, double tp, double lot)
 {
    string cmt = p.id + "#" + IntegerToString(leg);
    if(StringLen(cmt) > 31) cmt = StringSubstr(p.id, 0, 28) + "#" + IntegerToString(leg);
    int dg = (int)SymbolInfoInteger(p.symbol, SYMBOL_DIGITS);
-   double e = NormalizeDouble(p.entry, dg), s = NormalizeDouble(p.sl, dg), t = NormalizeDouble(tp, dg);
-   datetime exp = SastToServer(p.expiry);
-   bool ok = p.buy ? g_trade.BuyLimit(lot, e, p.symbol, s, t, ORDER_TIME_SPECIFIED, exp, cmt)
-                   : g_trade.SellLimit(lot, e, p.symbol, s, t, ORDER_TIME_SPECIFIED, exp, cmt);
-   if(!ok && g_trade.ResultRetcode() == TRADE_RETCODE_INVALID_EXPIRATION)
-      ok = p.buy ? g_trade.BuyLimit(lot, e, p.symbol, s, t, ORDER_TIME_GTC, 0, cmt)
-                 : g_trade.SellLimit(lot, e, p.symbol, s, t, ORDER_TIME_GTC, 0, cmt);   // EA cancels at expiry itself
+   double s = NormalizeDouble(p.sl, dg), t = NormalizeDouble(tp, dg);
+   g_trade.SetTypeFillingBySymbol(p.symbol);
+   bool ok = p.buy ? g_trade.Buy(lot, p.symbol, 0, s, t, cmt) : g_trade.Sell(lot, p.symbol, 0, s, t, cmt);
+   ok = ok && g_trade.ResultRetcode() == TRADE_RETCODE_DONE;
    if(!ok) PrintFormat("PlanExecutor: %s leg %d rejected (%d %s)", p.id, leg, g_trade.ResultRetcode(), g_trade.ResultRetcodeDescription());
    return ok;
 }
@@ -641,16 +619,91 @@ bool PlanHasOrderOrPos(const string pid)
    return false;
 }
 
-// changes when Claude re-arms a plan (new version, direction, levels or expiry)
-double Fingerprint(const Plan &p)
+double Hash(const string s)
 {
-   string s = StringFormat("%d|%d|%.5f|%.5f|%.5f|%.5f|%I64d", p.version, (int)p.buy, p.entry, p.sl, p.tp1, p.tp2, (long)p.expiry);
    long h = 0;
    for(int i = 0; i < StringLen(s); i++) h = (h * 31 + StringGetCharacter(s, i)) % 2147483647;
    return (double)h;
 }
 
-void PlaceNew(datetime sast)
+// changes when Claude re-arms a plan (new version, direction or levels)
+double Fingerprint(const Plan &p)
+{
+   return Hash(StringFormat("%d|%d|%.5f|%.5f|%.5f|%.5f|%.5f|%.5f", p.version, (int)p.buy, p.entry, p.zlow, p.zhigh, p.sl, p.tp1, p.tp2));
+}
+
+// server time from which this zone/SL is watched; only 5m candles that open after it count
+datetime ArmedSince(const Plan &p)
+{
+   string kg = Gv("PE_AK_", p.id), tg = Gv("PE_AR_", p.id);
+   double key = Hash(StringFormat("%d|%.5f|%.5f|%.5f", (int)p.buy, p.zlow, p.zhigh, p.sl));
+   if(!GlobalVariableCheck(kg) || !GlobalVariableCheck(tg) || GlobalVariableGet(kg) != key)
+   {
+      GlobalVariableSet(kg, key);
+      GlobalVariableSet(tg, (double)SastToServer(SastNow()));
+   }
+   return (datetime)GlobalVariableGet(tg);
+}
+
+// Walks the closed 5m candles since arming.
+// 1 = the candle that just closed is a rejection (enter), -1 = plan is dead (why), 0 = wait
+int ZoneSignal(const Plan &p, datetime armed, datetime &barTime, string &why)
+{
+   datetime now = SastToServer(SastNow());
+   MqlRates r[];
+   ArraySetAsSeries(r, false);
+   int got = CopyRates(p.symbol, PERIOD_M5, armed, now, r);
+   bool touched = false;
+   for(int i = 0; i < got; i++)
+   {
+      if(r[i].time < armed) continue;
+      if(r[i].time + 300 > now) break;                             // still forming
+      if(p.buy ? r[i].low <= p.sl : r[i].high >= p.sl) { why = "SL traded before entry (invalidated)"; return -1; }
+      if(p.buy ? r[i].close < p.zlow : r[i].close > p.zhigh) { why = "5m closed through the zone (L3)"; return -1; }
+      if(p.buy ? r[i].low <= p.zhigh : r[i].high >= p.zlow) touched = true;
+      if(touched && (p.buy ? r[i].close > p.zhigh : r[i].close < p.zlow))
+      {
+         touched = false;                                          // an old rejection is not entered late
+         if(now - (r[i].time + 300) <= 90) { barTime = r[i].time; return 1; }
+      }
+   }
+   return 0;
+}
+
+void Enter(const Plan &p)
+{
+   int dg = (int)SymbolInfoInteger(p.symbol, SYMBOL_DIGITS);
+   double lvl = SymbolInfoInteger(p.symbol, SYMBOL_TRADE_STOPS_LEVEL) * SymbolInfoDouble(p.symbol, SYMBOL_POINT);
+   double bid = SymbolInfoDouble(p.symbol, SYMBOL_BID), ask = SymbolInfoDouble(p.symbol, SYMBOL_ASK);
+   if(bid <= 0 || ask <= 0) return;
+   string d = p.buy ? "Buy" : "Sell";
+   double price = p.buy ? ask : bid;
+   bool valid = p.buy ? (p.sl < bid - lvl && p.tp1 > ask + lvl) : (p.sl > ask + lvl && p.tp1 < bid - lvl);
+   if(!valid)
+   {
+      AppendResult("skipped", p.id, 0, p.symbol, d, p.entry, 0, p.sl, p.tp1, p.lot, 0, 0, 0, 0,
+                   "rejection closed but market " + DoubleToString(price, dg) + " is already past SL or TP1");
+      return;
+   }
+   double lot = NormLot(p.symbol, p.lot > 0 ? p.lot : InpDefaultLot);
+   GlobalVariableSet(Gv("PE_R_", p.id), MathAbs(price - p.sl));
+   if(!SendMarket(p, 1, p.tp1, lot))
+   {
+      AppendResult("skipped", p.id, 0, p.symbol, d, p.entry, 0, p.sl, p.tp1, lot, 0, 0, 0, 0, "market order rejected");
+      return;
+   }
+   ulong t1 = g_trade.ResultOrder();
+   double fill = g_trade.ResultPrice();
+   if(fill > 0) GlobalVariableSet(Gv("PE_R_", p.id), MathAbs(fill - p.sl));
+   GlobalVariableSet(Gv("PE_PL_", p.id), 1);
+   if(!SendMarket(p, 2, p.tp2, lot))
+   {
+      g_trade.PositionClose(t1);                                   // leg 2 failed: take leg 1 back
+      MarkDone(p, "leg 2 rejected, leg 1 closed");
+   }
+}
+
+void WatchPlans(datetime sast, bool canEnter)
 {
    for(int i = 0; i < ArraySize(g_plans); i++)
    {
@@ -660,7 +713,7 @@ void PlaceNew(datetime sast)
       bool done = GlobalVariableCheck(Gv("PE_DN_", p.id));
       if(done || GlobalVariableCheck(Gv("PE_PL_", p.id)))
       {
-         // done/placed before: only a re-armed plan that never filled may go again (no stored levels: done ones only)
+         // done/entered before: only a re-armed plan that never filled may go again (no stored levels: done ones only)
          bool changed = GlobalVariableCheck(fpG) ? GlobalVariableGet(fpG) != fp : done;
          if(!changed || PlanHasOrderOrPos(p.id) || PlanEverFilled(p.id))
          {
@@ -669,51 +722,31 @@ void PlaceNew(datetime sast)
          }
          GlobalVariableDel(Gv("PE_DN_", p.id));
          GlobalVariableDel(Gv("PE_PL_", p.id));
-         GlobalVariableDel(Gv("PE_ER_", p.id));
-         PrintFormat("PlanExecutor: %s re-armed, placeable again", p.id);
+         PrintFormat("PlanExecutor: %s re-armed", p.id);
       }
       GlobalVariableSet(fpG, fp);
-      if(PlanHasOrderOrPos(p.id))                                   // restart safety: never re-place a live plan
+      if(PlanHasOrderOrPos(p.id))                                   // restart safety: never enter a live plan twice
       {
          GlobalVariableSet(Gv("PE_PL_", p.id), 1);
          continue;
       }
       if(sast >= p.expiry) continue;
       if(!SymbolSelect(p.symbol, true)) continue;
-      if(SymbolHasOpenPosition(p.symbol)) continue;                 // max 1 open setup per index
-      int dg = (int)SymbolInfoInteger(p.symbol, SYMBOL_DIGITS);
-      double pt = SymbolInfoDouble(p.symbol, SYMBOL_POINT);
-      double lvl = SymbolInfoInteger(p.symbol, SYMBOL_TRADE_STOPS_LEVEL) * pt;
-      double bid = SymbolInfoDouble(p.symbol, SYMBOL_BID), ask = SymbolInfoDouble(p.symbol, SYMBOL_ASK);
-      if(bid <= 0 || ask <= 0) continue;
       bool levelsOk = p.buy ? (p.sl < p.entry && p.entry < p.tp1 && p.tp1 <= p.tp2)
                             : (p.sl > p.entry && p.entry > p.tp1 && p.tp1 >= p.tp2);
       if(!levelsOk) { MarkDone(p, "bad levels (SL/entry/TP order)"); continue; }
-      bool priceOk = p.buy ? (p.entry <= ask - lvl) : (p.entry >= bid + lvl);
-      if(!priceOk) { MarkDone(p, StringFormat("entry %s already through the market (bid %s ask %s)", DoubleToString(p.entry, dg), DoubleToString(bid, dg), DoubleToString(ask, dg))); continue; }
 
-      double lot = NormLot(p.symbol, p.lot > 0 ? p.lot : InpDefaultLot);
-      string errG = Gv("PE_ER_", p.id);
-      int errs = GlobalVariableCheck(errG) ? (int)GlobalVariableGet(errG) : 0;
-      if(errs >= 3) { MarkDone(p, "order rejected 3 times, giving up"); continue; }
-
-      bool ok1 = SendLimit(p, 1, p.tp1, lot);
-      ulong t1 = g_trade.ResultOrder();
-      bool ok2 = ok1 && SendLimit(p, 2, p.tp2, lot);
-      ulong t2 = g_trade.ResultOrder();
-      if(ok1 && ok2)
-      {
-         GlobalVariableSet(Gv("PE_PL_", p.id), 1);
-         GlobalVariableSet(Gv("PE_R_", p.id), MathAbs(p.entry - p.sl));
-         string d = p.buy ? "Buy" : "Sell";
-         AppendResult("placed", p.id, t1, p.symbol, d, p.entry, 0, p.sl, p.tp1, lot, 0, 0, 0, 0, "limit order leg 1 -> TP1");
-         AppendResult("placed", p.id, t2, p.symbol, d, p.entry, 0, p.sl, p.tp2, lot, 0, 0, 0, 0, "limit order leg 2 -> TP2 (runner)");
-      }
-      else
-      {
-         if(ok1) g_trade.OrderDelete(t1);                         // leg 2 failed: take leg 1 back
-         GlobalVariableSet(errG, errs + 1);
-      }
+      datetime barTime = 0;
+      string why = "";
+      int sig = ZoneSignal(p, ArmedSince(p), barTime, why);
+      if(sig < 0) { MarkDone(p, why); continue; }
+      if(sig == 0 || !canEnter) continue;
+      string sg = Gv("PE_SG_", p.id);
+      if(GlobalVariableCheck(sg) && (datetime)GlobalVariableGet(sg) == barTime) continue;   // one try per candle
+      GlobalVariableSet(sg, (double)barTime);
+      if(SymbolHasOpenPosition(p.symbol)) { PrintFormat("PlanExecutor: %s rejection ignored, another setup is open", p.id); continue; }
+      Enter(p);
+      LogFills();
    }
 }
 
@@ -778,11 +811,11 @@ void OnTimer()
       g_lastDataOk = dataOk;
    }
 
-   ManagePending(sast, blackout, dataOk, fresh);
+   CancelPending();
    LogFills();
    LogCloses();
    ManagePositions(sast);
-   if(g_parseOk && fresh && !blackout && dataOk) PlaceNew(sast);
+   if(g_parseOk) WatchPlans(sast, fresh && !blackout && dataOk);
 
    Comment("PlanExecutor (DEMO, magic ", InpMagic, ")  SAST ", FmtSast(sast), "\nplans: ", ArraySize(g_plans),
            g_parseOk ? "" : "  (plans.json unreadable)", fresh ? "" : "  (stale: no new orders)", dataOk ? "" : "  DATA STALE: orders paused", blackout ? "  BLACKOUT" : "");

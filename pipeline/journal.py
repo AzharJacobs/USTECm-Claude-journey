@@ -119,6 +119,10 @@ def invalidate(store, bars, now):
                 p["since"] = d.get("updated_sast") if p.get("levels") else p.get("created")
                 p["levels"] = key
                 p.pop("invalid", None)
+                p.pop("closed_through", None)
+            if any(e["plan_id"] == pid and e.get("status") == "skipped" and "(L3)" in (e.get("notes") or "")
+                   and e.get("sl") == x["sl"] and e.get("entry_price") == x["entry"] for e in store["events"].values()):
+                p["closed_through"] = True                  # the EA cancelled it: a 5m closed through the zone
             if not p.get("invalid"):
                 end = t(x["expiry_sast"])
                 since = t(p.get("since")) or now
@@ -127,7 +131,7 @@ def invalidate(store, bars, now):
                 if hit:
                     p["invalid"] = hit["t"].strftime(FMT)
                     p["invalid_price"] = hit["l" if buy else "h"]
-            (dropped if p.get("invalid") else keep).append(x)
+            (dropped if p.get("invalid") or p.get("closed_through") else keep).append(x)
         # already taken out of plans.json today, but its SL traded while it was still in: label it too
         live = {x["id"] for x in d["plans"]}
         for pid, p in store["plans"].items():
@@ -155,7 +159,7 @@ def invalidate(store, bars, now):
         for x in dropped:
             p = store["plans"][x["id"]]
             p["removed"] = stamp
-            log.info("invalidated %s: SL %s traded at %s before entry filled", x["id"], x["sl"], p["invalid"])
+            log.info("removed %s: %s", x["id"], f"SL traded at {p['invalid']}" if p.get("invalid") else "5m closed through zone (L3)")
         return sorted(ids)
     finally:
         try: os.remove(trigger.LOCK)
@@ -192,10 +196,11 @@ def build_row(pid, p, events, bars, now):
     closes = {legs.get(e["ticket"], i + 1): e for i, e in enumerate(x for x in ev if x["status"] == "closed")}
     entry, sl, tp1, tp2 = p["entry"], p["sl"], p["tp1"], p["tp2"]
     if fills:                                             # what was really traded
-        entry = fills[0]["entry_price"]
-        sl = placed[1]["sl"] if 1 in placed else sl
-        tp1 = placed[1]["tp"] if 1 in placed else tp1
-        tp2 = placed[2]["tp"] if 2 in placed else tp2
+        entry = round(sum(e["entry_price"] for e in fills) / len(fills), 2)     # actual fill price
+        by_leg = {legs.get(e["ticket"]): e for e in fills}
+        sl = by_leg[1]["sl"] if 1 in by_leg else sl
+        tp1 = by_leg[1]["tp"] if 1 in by_leg else tp1
+        tp2 = by_leg[2]["tp"] if 2 in by_leg else tp2
     risk = abs(entry - sl)
     expiry = t(p.get("expiry")) or day.replace(hour=23)
     removed = t(p.get("removed"))
@@ -252,6 +257,8 @@ def build_row(pid, p, events, bars, now):
     else:
         if p.get("invalid"):
             status = "Invalidated"
+        elif p.get("closed_through"):
+            status = "Cancelled"
         elif now < end and not removed:
             status = "Planned"
         elif removed and removed < expiry:
@@ -276,7 +283,7 @@ def build_row(pid, p, events, bars, now):
                 first = next(b for b in window if sign * (b["l" if buy else "h"] - entry) <= 0)
                 story = (f"Traded through {num(entry)} at {hm(first['t'], day)}, "
                          f"{'low' if buy else 'high'} {num(closest)} at {hm(near['t'], day)}, but nothing filled.")
-                why_missed = "entry traded but no live order"
+                why_missed = "zone traded but no 5m rejection entry"
                 if sign * (closest - sl) <= 0:
                     story += f" That was past the SL {num(sl)}."
             if after is not None and sign * (after - entry) >= risk:
