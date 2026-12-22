@@ -125,3 +125,7 @@ MT5 has no US30-A orders: price was already under 49927 at restore. Cancelled at
 USTEC broke 27734.8 and made new low 27676.6 (price ~27700). Old TP1 27741 and TP2 27690 were above price: moved USTEC-A and C to TP1 27684 / TP2 27630.
 No flip plan at 27735-27765 (L16 gap, nearest plan 75 away): SL past the 27781 lower high gives under 1.5R to the 27682 low, so skipped. Far plans kept.
 US30 wicked to 49894 and closed back in zone A (sweep-reclaim); 1H up, plans A and C unchanged.
+
+## 2026-12-22 09:35 SAST — wake (US30-A sweep-reclaim + rejection)
+US30 09:00 15m made a lower low (49894 under 49908.4) while USTEC breaks down hard (27705, new low 27676). L22 + L17: no buy on US30 now. Dropped US30-A.
+US30-C buy (49855-49885) stays, ~45 pts below price. USTEC plans unchanged: no new near sell fits 1.5R (SL past 27732 high, TP1 above 27676 low); C/A kept.

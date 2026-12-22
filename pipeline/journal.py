@@ -93,6 +93,75 @@ def collect(store, now):
             p["removed"] = stamp
 
 
+# ---------- invalidation: SL traded before the entry filled ----------
+def ceil5(d):
+    return d + timedelta(minutes=(-d.minute) % 5)
+
+
+def invalidate(store, bars, now):
+    """Drop such plans from plans.json (the EA then cancels their pending orders). Holds the Claude lock."""
+    import trigger
+    if not trigger.acquire_lock():                     # a Claude run is writing plans.json: next refresh
+        return []
+    try:
+        d = jload(A.PLANS, None)
+        if d is None:
+            return []
+        filled = {e["plan_id"] for e in store["events"].values() if e.get("status") == "filled"}
+        keep, dropped = [], []
+        for x in d["plans"]:
+            pid, buy = x["id"], x["direction"] == "Buy"
+            p = store["plans"].get(pid)
+            if p is None or pid in filled:
+                keep.append(x); continue
+            key = [x["direction"], x["entry"], x["sl"]]
+            if p.get("levels") != key:                 # new levels: judge only candles from now on
+                p["since"] = d.get("updated_sast") if p.get("levels") else p.get("created")
+                p["levels"] = key
+                p.pop("invalid", None)
+            if not p.get("invalid"):
+                end = t(x["expiry_sast"])
+                since = t(p.get("since")) or now
+                hit = next((b for b in bars.get(x["symbol"], [])
+                            if ceil5(since) <= b["t"] < end and (b["l"] <= x["sl"] if buy else b["h"] >= x["sl"])), None)
+                if hit:
+                    p["invalid"] = hit["t"].strftime(FMT)
+                    p["invalid_price"] = hit["l" if buy else "h"]
+            (dropped if p.get("invalid") else keep).append(x)
+        # already taken out of plans.json today, but its SL traded while it was still in: label it too
+        live = {x["id"] for x in d["plans"]}
+        for pid, p in store["plans"].items():
+            if pid in live or pid in filled or p.get("invalid") or pid[:10] != now.strftime("%Y-%m-%d") or p.get("sl") is None:
+                continue
+            buy, end = p["direction"] == "Buy", min(x for x in (t(p.get("expiry")), t(p.get("removed")), now) if x)
+            since = t(p.get("created")) or now
+            hit = next((b for b in bars.get(p["symbol"], [])
+                        if ceil5(since) <= b["t"] < end and (b["l"] <= p["sl"] if buy else b["h"] >= p["sl"])), None)
+            if hit:
+                p["invalid"], p["invalid_price"] = hit["t"].strftime(FMT), hit["l" if buy else "h"]
+        if not dropped:
+            return []
+        stamp = now.strftime(FMT)
+        ids = {x["id"] for x in dropped}
+        for path, data in ((A.PLANS, d), (W.WATCH, jload(W.WATCH, None))):
+            if data is None:
+                continue
+            k = "plans" if path == A.PLANS else next(n for n, v in data.items() if isinstance(v, list))
+            data[k] = [z for z in data[k] if z["id"] not in ids]
+            data["updated_sast"] = stamp
+            with open(path, "w", encoding="utf-8") as f:
+                json.dump(data, f, indent=1)
+        trigger.publish_plans()                        # copy to the EA folder + archive the version
+        for x in dropped:
+            p = store["plans"][x["id"]]
+            p["removed"] = stamp
+            log.info("invalidated %s: SL %s traded at %s before entry filled", x["id"], x["sl"], p["invalid"])
+        return sorted(ids)
+    finally:
+        try: os.remove(trigger.LOCK)
+        except OSError: pass
+
+
 # ---------- one plan -> one row ----------
 def num(v):
     return "-" if v is None else f"{v:g}"
@@ -181,7 +250,9 @@ def build_row(pid, p, events, bars, now):
                 if sign * (xp - entry) / risk >= 1:
                     story += f" Later ran to {num(xp)} ({sign * (xp - entry) / risk:+.1f}R from entry)."
     else:
-        if now < end and not removed:
+        if p.get("invalid"):
+            status = "Invalidated"
+        elif now < end and not removed:
             status = "Planned"
         elif removed and removed < expiry:
             status = "Cancelled"
@@ -212,6 +283,9 @@ def build_row(pid, p, events, bars, now):
                 story += f" Then ran to {num(after)} ({sign * (after - entry) / risk:+.1f}R from entry)."
         skips = [e["notes"].split(" (")[0] for e in ev if e["status"] == "skipped"]
         cancels = sorted({e["notes"] for e in ev if e["status"] == "cancelled"})
+        if p.get("invalid"):
+            why_missed = f"SL {num(sl)} traded at {hm(t(p['invalid']), day)} before the entry filled"
+            story = f"Invalidated: price hit {num(p['invalid_price'])} at {hm(t(p['invalid']), day)}, past the SL {num(sl)}, with no fill."
         extra = skips + cancels + (["removed from plans before expiry"] if status == "Cancelled" and not cancels else [])
         if not ev:
             extra.append("EA never got it")
@@ -259,7 +333,7 @@ def render(rows):
                "-" if x["closest"] is None else num(x["closest"]),
                "-" if x["short"] is None else ("touched" if x["short"] <= 0 else num(x["short"])),
                "-" if x["move"] is None else num(x["move"]), x["why"]]
-              for x in rows if x["row"][12] in ("Not triggered", "Cancelled")]
+              for x in rows if x["row"][12] in ("Not triggered", "Cancelled", "Invalidated")]
     write("missed.md", "# Missed: plans that never filled\n\n"
           "Closest = nearest price while the plan was live. Move after = points it then went the plan's way (same day).\n\n"
           + table(["Date", "Time", "Index", "Setup", "Direction", "Entry", "Closest", "Short by", "Move after", "Why"], missed) + "\n")
@@ -279,6 +353,7 @@ def update():
     store = jload(STORE, {"plans": {}, "events": {}, "rows": {}, "reviewed": {}})
     collect(store, now)
     bars = {s: W.load_bars(s, "M5") for s in W.SYMBOLS}
+    invalidate(store, bars, now)
     for pid, p in store["plans"].items():
         old = store["rows"].get(pid)
         b = bars.get(p.get("symbol"))

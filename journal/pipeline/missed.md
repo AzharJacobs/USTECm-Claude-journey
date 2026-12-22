@@ -10,5 +10,6 @@ Closest = nearest price while the plan was live. Move after = points it then wen
 | 21 Dec | 15:36 | USTEC | A | Buy | 27944 | 27715.1 | touched | 233.7 | entry traded but no live order; entry 27944.00 already through the market |
 | 21 Dec | 16:06 | US30 | H | Buy | 49843 | 49702.5 | touched | 209 | entry traded but no live order; entry 49843.0 already through the market |
 | 21 Dec | 16:40 | USTEC | B | Buy | 27981 | 27715.1 | touched | 233.7 | entry traded but no live order; entry 27981.00 already through the market |
+| 22 Dec | 08:01 | US30 | A | Buy | 49927 | 49894.4 | touched | 51.9 | SL 49898 traded at 09:05 before the entry filled; plan removed from plans.json |
 | 22 Dec | 08:01 | US30 | B | Buy | 49877 | 49958.4 | 81.4 | 15.9 | price never reached entry; plan removed from plans.json |
-| 22 Dec | 08:01 | USTEC | B | Sell | 27893 | 27781.3 | 111.7 | 104.8 | price never reached entry; plan removed from plans.json |
+| 22 Dec | 08:01 | USTEC | B | Sell | 27893 | 27781.3 | 111.7 | 110 | price never reached entry; plan removed from plans.json |

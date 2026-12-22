@@ -17,6 +17,7 @@ Do not read anything else.
 1. Draw or update zones from the Exness candles using the chart-read rules: nearest recent 15m/1H swing,
    zone 20–40 pts, 1H trend first, 15m must agree, at least one plan per index within ~60 pts of price.
    Drop zones that are expired, closed through (unless re-armed as sweep-reclaim) or invalidated.
+   Invalidated = price traded through a plan's SL before its entry filled: remove it, and never re-add that id.
    L16: keep at least one plan per index within ~60 pts of price. Far plans may stay if they are valid
    deep zones (L14: shallow zone now + deep zone for later). Be consistent from run to run, and say in
    each plan's `reason` why it is near or why a far plan is kept (e.g. "deep zone, L14"). Do not drop a
