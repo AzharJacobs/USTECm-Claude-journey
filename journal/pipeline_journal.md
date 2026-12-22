@@ -108,3 +108,15 @@ No changes to plans or zones. US30 still 1H up, ~45 pts above US30-A, no change.
 ## 2026-12-22 08:45 SAST — daily
 USTEC 27751, new low 27738 at 08:35, 1H and 15m still down; USTEC-C (~25 pts above) and A/B still valid. US30 49966, 1H up, US30-A ~30 pts below, B deep (L14).
 No changes to plans or zones.
+
+## 2026-12-22 09:00 SAST — manual recheck vs rebuilt rules (L28/L29)
+Checked all 5 plans. USTEC-A, USTEC-C, US30-A keep ids: TP1 sits just before the nearest 15m swing (27734.8 low; 49997.3 high), 2.2–2.9R.
+USTEC-B TP1 27820 was past the 27831.6 swing low, so it is now USTEC-D with TP1 27836 (1.54R). US30-B TP1 49937 was past the 49926.3 swing high, so it is now US30-C with TP1 49922 (1.55R).
+Note: Exness 15m has no 49965 swing high; the nearest is 49997.3, so US30-A TP1 49992 stays.
+
+## 2026-12-22 08:58 SAST — manual re-check (L28/L29)
+US30-A dropped on Azhar's call: TP1 49992 sat above the 49965 high (49964.3, 07:35); under it is <1.5R.
+
+## 2026-12-22 09:05 SAST — US30-A restored
+Restored as before (49927 / 49898 / 49992): TP1 sits just under the 49997 high (L29); covers L16.
+MT5 has no US30-A orders: price was already under 49927 at restore. Cancelled at 08:58, the old orders would have filled.

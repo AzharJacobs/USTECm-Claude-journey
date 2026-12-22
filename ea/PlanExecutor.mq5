@@ -463,7 +463,43 @@ void LogCloses()
 //+------------------------------------------------------------------+
 //| pending orders: cancel at expiry / removed / blackout / busy     |
 //+------------------------------------------------------------------+
-void ManagePending(datetime sast, bool blackout, bool dataOk)
+// true if any leg of this plan ever filled (entry deals keep the order comment)
+bool PlanEverFilled(const string pid)
+{
+   if(!HistorySelect(TimeCurrent() - 7 * 86400, TimeCurrent() + 86400)) return true;   // unknown: do not re-arm
+   for(int i = HistoryDealsTotal() - 1; i >= 0; i--)
+   {
+      ulong d = HistoryDealGetTicket(i);
+      if(d == 0 || HistoryDealGetInteger(d, DEAL_MAGIC) != InpMagic) continue;
+      if(PlanOfComment(HistoryDealGetString(d, DEAL_COMMENT)) == pid) return true;
+   }
+   return false;
+}
+
+bool PlanHasPosition(const string pid)
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t = PositionGetTicket(i);
+      if(t == 0 || PositionGetInteger(POSITION_MAGIC) != InpMagic) continue;
+      if(PlanOfComment(PositionGetString(POSITION_COMMENT)) == pid) return true;
+   }
+   return false;
+}
+
+// does the selected pending order differ from the plan (direction, entry, SL or this leg's TP)?
+bool OrderDiffers(const Plan &p, const string sym, int leg)
+{
+   int dg = (int)SymbolInfoInteger(sym, SYMBOL_DIGITS);
+   double half = SymbolInfoDouble(sym, SYMBOL_POINT) / 2;
+   bool buy = OrderGetInteger(ORDER_TYPE) == ORDER_TYPE_BUY_LIMIT;
+   return buy != p.buy
+       || MathAbs(OrderGetDouble(ORDER_PRICE_OPEN) - NormalizeDouble(p.entry, dg)) > half
+       || MathAbs(OrderGetDouble(ORDER_SL) - NormalizeDouble(p.sl, dg)) > half
+       || MathAbs(OrderGetDouble(ORDER_TP) - NormalizeDouble(leg == 2 ? p.tp2 : p.tp1, dg)) > half;
+}
+
+void ManagePending(datetime sast, bool blackout, bool dataOk, bool fresh)
 {
    for(int i = OrdersTotal() - 1; i >= 0; i--)
    {
@@ -473,11 +509,13 @@ void ManagePending(datetime sast, bool blackout, bool dataOk)
       string why = "";
       bool rearm = false;
       int idx = FindPlan(pid);
-      if(g_parseOk && idx < 0)                                  why = "plan removed from plans.json";
+      if(g_parseOk && idx < 0)                                  { why = "plan removed from plans.json"; rearm = !PlanEverFilled(pid); }
       else if(idx >= 0 && sast >= g_plans[idx].expiry)          why = "plan expired";
       else if(!dataOk)                                          { why = "data stale, orders paused"; rearm = true; }
       else if(blackout)                                         { why = "blackout 15:45-16:45 (L24)"; rearm = true; }
       else if(SymbolHasOpenPosition(sym, pid))                  { why = "another setup is open on " + sym; rearm = true; }
+      else if(idx >= 0 && fresh && !PlanHasPosition(pid)        // filled plans keep their own management
+              && OrderDiffers(g_plans[idx], sym, LegOfComment(cmt))) { why = "plan updated, orders replaced"; rearm = true; }
       if(why == "") continue;
       bool buy = OrderGetInteger(ORDER_TYPE) == ORDER_TYPE_BUY_LIMIT;
       double price = OrderGetDouble(ORDER_PRICE_OPEN), sl = OrderGetDouble(ORDER_SL), tp = OrderGetDouble(ORDER_TP), lot = OrderGetDouble(ORDER_VOLUME_CURRENT);
@@ -712,7 +750,7 @@ void OnTimer()
       g_lastDataOk = dataOk;
    }
 
-   ManagePending(sast, blackout, dataOk);
+   ManagePending(sast, blackout, dataOk, fresh);
    LogFills();
    LogCloses();
    ManagePositions(sast);
