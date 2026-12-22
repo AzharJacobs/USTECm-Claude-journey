@@ -1,6 +1,6 @@
 # Current rules (active only)
 
-Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L29; there is no L6). Times SAST.
+Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L30; there is no L6). Times SAST.
 
 ## Read
 - Every morning: check the news calendar, then 1H (trend + zones: rejected prior-day spikes, last swing), 15m (trend + swings), 5m (entry). (L20, L23)
@@ -12,7 +12,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L29; there is no L6). Times 
 - At least one plan per index within ~60 pts of price. (L16)
 - Trend day before NY: keep a shallow zone + a deep zone (deep only after 16:45). (L7, L14)
 - Zone closed through: re-arm as sweep-reclaim; plan continuations on trend days; check again at 16:50. (L15)
-- Indices diverging: follow the one breaking structure; no buy on one while the other breaks down. (L17, L21)
+- Indices diverging: follow the one breaking structure; no buy on one while the other breaks down (and no sell while it breaks up). Check the other index before EVERY plan. Confirmed 22 Dec. (L17, L21)
 - Tight morning + 14:30 data: plans both sides (range top only with rejection, or the breakout retest). No range trade 30 min before. (L20)
 
 ## Enter
@@ -21,6 +21,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L29; there is no L6). Times 
 - No buys under a 1H sell zone, no sells over a 1H buy zone. (L23)
 - Price must trade into the zone + 5m rejection candle. (L2)
 - Entry at the zone's NEAR edge (buy: top, sell: bottom). Changed 22 Dec after 4 misses by 0–3 pts. (L27)
+- Continuation/re-arm zones: near edge = the latest 5m pause high/low, not an older swing. 22 Dec misses by 9–10 pts. (L27 note, I16)
 - Skip a buy if the drop retraced > ~2/3 of the prior leg or made a 15m lower low (reverse for sells). (L22)
 - NY blows through with no rejection: don't chase, wait for the bounce back in. (L3)
 - No counter-trend range sells into the NY afternoon on a strong up day (or take +1R). (L11)
@@ -33,7 +34,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L29; there is no L6). Times 
 
 ## Stops and targets
 - SL beyond the 15m swing that made the zone or flip, not a fixed distance; never just under an obvious level. (L4, L26)
-- TP1 just under the nearest swing high (above the nearest low for sells), about 1.5–2R, never a round number past it. Under 1.5R → skip or wait for a deeper entry. (L28, L29)
+- TP1 just under the nearest swing high (above the nearest low for sells), about 1.5–2R, never a round number past it. Under 1.5R → skip or wait for a deeper entry. A far 1H level is TP2 only, never TP1. (L28, L29, L30)
 - TP2 = next zone / 1H level. (L10)
 - Late fill after 16:45: TP1 = 2R and TP2 = next 1H level from the actual entry, SL past the retest wick. (L25)
 
