@@ -28,8 +28,8 @@ Do not read anything else.
       "entry": n, "sl": n, "tp1": n, "tp2": n, "lot": 0.05, "expiry_sast": "YYYY-MM-DD HH:MM",
       "reason": "one line", "rules": ["L16", ...]}]}
    ```
-   SL beyond the 15m swing that made the zone; TP1 >= 2R; entry 5–10 pts inside the zone (or per the
-   current-rules test). If 2R does not fit, skip the plan. Respect blackouts (no new entries 15:45–16:45).
+   SL beyond the 15m swing that made the zone; TP1 per current rules (L29: just before the nearest swing, min 1.5R); entry 5–10 pts inside the zone (or per the
+   current-rules test). If 1.5R does not fit, skip the plan. Respect blackouts (no new entries 15:45–16:45).
    Write the JSON with the Edit/Write tool, valid JSON only. Do not copy it anywhere: the runner copies it to the EA folder.
 3. Rewrite `pipeline/data/watch_list.json` so its zones match the plans (same format as now:
    id, symbol, setup, dir, bottom, top, created_sast, expiry_sast, note). Keep `_note` and `updated_sast`.

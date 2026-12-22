@@ -130,6 +130,14 @@ def publish_plans():
         for k in ("id", "symbol", "direction", "zone", "entry", "sl", "tp1", "tp2", "lot", "expiry_sast", "reason"):
             assert k in pl, f"plan {pl.get('id')} missing {k}"
     shutil.copyfile(PLANS, os.path.join(DATA_DIR, "plans.json"))
+    try:                                            # queue this version now, before a later run can overwrite it
+        import archiver
+        c = archiver.db()
+        archiver.collect_plans(c)
+        c.commit()
+        c.close()
+    except Exception:
+        log.exception("plan snapshot failed (the archiver will retry)")
     return len(d["plans"])
 
 

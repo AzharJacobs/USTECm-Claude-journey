@@ -49,7 +49,10 @@ def db():
       CREATE TABLE IF NOT EXISTS mark(name TEXT PRIMARY KEY, val TEXT);
       CREATE TABLE IF NOT EXISTS seen_events(k TEXT PRIMARY KEY);
       CREATE TABLE IF NOT EXISTS seen_results(k TEXT PRIMARY KEY);
-      CREATE TABLE IF NOT EXISTS plan_state(plan_id TEXT PRIMARY KEY, hash TEXT, version INT);""")
+      CREATE TABLE IF NOT EXISTS plan_state(plan_id TEXT PRIMARY KEY, hash TEXT, version INT);
+      CREATE TABLE IF NOT EXISTS rejected(tbl TEXT, k TEXT, payload TEXT, error TEXT, PRIMARY KEY(tbl,k));""")
+    if "row" not in [col[1] for col in c.execute("PRAGMA table_info(plan_state)")]:
+        c.execute("ALTER TABLE plan_state ADD COLUMN row TEXT")   # last full row, for the "removed" version
     return c
 
 
@@ -107,6 +110,15 @@ def collect_events(c):
     return n
 
 
+# every plan row must carry exactly these keys: PostgREST rejects a batch whose objects differ (PGRST102)
+PLAN_COLS = ("plan_id", "version", "symbol", "direction", "zone_low", "zone_high", "entry", "sl", "tp1", "tp2",
+             "lot", "expiry_sast", "reason", "status", "created_sast")
+
+
+def plan_row(**kw):
+    return {col: kw.get(col) for col in PLAN_COLS}
+
+
 def collect_plans(c):
     try:
         d = json.load(open(PLANS))
@@ -118,24 +130,26 @@ def collect_plans(c):
         live.add(p["id"])
         core = {k: p.get(k) for k in ("symbol", "direction", "zone", "entry", "sl", "tp1", "tp2", "lot", "expiry_sast", "reason")}
         h = hashlib.md5(json.dumps(core, sort_keys=True).encode()).hexdigest()
-        row = c.execute("SELECT hash, version FROM plan_state WHERE plan_id=?", (p["id"],)).fetchone()
-        if row and row[0] == h:
+        state = c.execute("SELECT hash, version FROM plan_state WHERE plan_id=?", (p["id"],)).fetchone()
+        if state and state[0] == h:
             continue
-        v = (row[1] + 1) if row else 1
+        v = (state[1] + 1) if state else 1
         z = p.get("zone") or [None, None]
-        enqueue(c, "plans", f"{p['id']}|{v}", dict(
+        row = plan_row(
             plan_id=p["id"], version=v, symbol=p["symbol"], direction=p["direction"], zone_low=z[0], zone_high=z[1],
             entry=p.get("entry"), sl=p.get("sl"), tp1=p.get("tp1"), tp2=p.get("tp2"), lot=p.get("lot"),
             expiry_sast=(p.get("expiry_sast") or "").replace(" ", "T") or None, reason=p.get("reason"),
-            status="active", created_sast=stamp))
-        c.execute("INSERT OR REPLACE INTO plan_state VALUES(?,?,?)", (p["id"], h, v)); n += 1
-    for plan_id, h, v in c.execute("SELECT plan_id, hash, version FROM plan_state").fetchall():
+            status="active", created_sast=stamp)
+        enqueue(c, "plans", f"{p['id']}|{v}", row)
+        c.execute("INSERT OR REPLACE INTO plan_state(plan_id, hash, version, row) VALUES(?,?,?,?)",
+                  (p["id"], h, v, json.dumps(row))); n += 1
+    for plan_id, h, v, last in c.execute("SELECT plan_id, hash, version, row FROM plan_state").fetchall():
         if plan_id not in live and h != "removed":     # plan left plans.json: record a final version
-            last = c.execute("SELECT payload FROM queue WHERE tbl='plans' AND k=?", (f"{plan_id}|{v}",)).fetchone()
-            base = json.loads(last[0]) if last else dict(plan_id=plan_id, symbol="?", direction="?")
-            base.update(version=v + 1, status="removed", created_sast=stamp)
-            enqueue(c, "plans", f"{plan_id}|{v+1}", base)
-            c.execute("INSERT OR REPLACE INTO plan_state VALUES(?,?,?)", (plan_id, "removed", v + 1)); n += 1
+            base = json.loads(last) if last else dict(plan_id=plan_id, symbol="?", direction="?")
+            row = plan_row(**{**base, "version": v + 1, "status": "removed", "created_sast": stamp})
+            enqueue(c, "plans", f"{plan_id}|{v+1}", row)
+            c.execute("INSERT OR REPLACE INTO plan_state(plan_id, hash, version, row) VALUES(?,?,?,?)",
+                      (plan_id, "removed", v + 1, json.dumps(row))); n += 1
     return n
 
 
@@ -168,6 +182,23 @@ def collect_results(c):
 
 
 # ---------- upload ----------
+def send_each(c, url, key, tbl, rows):
+    """Upload a rejected batch row by row. Nothing is thrown away: bad rows move to the `rejected` table."""
+    sent = 0
+    for k, p in rows:
+        try:
+            post(url, key, tbl, [json.loads(p)])
+            sent += 1
+        except urllib.error.HTTPError as e:
+            if e.code not in (400, 404, 409, 422):
+                raise
+            body = e.read()[:300].decode("utf-8", "replace")
+            c.execute("INSERT OR REPLACE INTO rejected VALUES(?,?,?,?)", (tbl, k, p, body))
+            log.error("%s %s rejected, kept in buffer.db table 'rejected': %s", tbl, k, body)
+        c.execute("DELETE FROM queue WHERE tbl=? AND k=?", (tbl, k))
+        c.commit()
+    return sent
+
 def post(url, key, tbl, rows):
     q = f"?on_conflict={CONFLICT[tbl]}" if CONFLICT[tbl] else ""
     req = urllib.request.Request(f"{url}/rest/v1/{tbl}{q}", method="POST",
@@ -191,9 +222,12 @@ def flush(c, url, key):
             except urllib.error.HTTPError as e:
                 body = e.read()[:300].decode("utf-8", "replace")
                 log.error("%s upload rejected HTTP %s: %s", tbl, e.code, body)
-                if e.code in (400, 404, 409, 422):      # bad rows: park them so they don't block the queue
-                    c.executemany("DELETE FROM queue WHERE tbl=? AND k=?", [(tbl, k) for k, _ in rows])
-                    log.error("%s: %d rows dropped (rejected)", tbl, len(rows))
+                if e.code in (400, 404, 409, 422):      # retry one by one; keep only the bad rows, in `rejected`
+                    try:
+                        sent += send_each(c, url, key, tbl, rows)
+                    except Exception as e2:
+                        log.warning("Supabase unreachable (%s); rows stay buffered", type(e2).__name__)
+                        c.commit(); break
                     c.commit(); continue
                 c.commit(); return sent, c.execute("SELECT COUNT(*) FROM queue").fetchone()[0]
             except Exception as e:

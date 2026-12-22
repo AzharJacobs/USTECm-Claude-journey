@@ -45,3 +45,66 @@ US30: G closed through (5m 49856.4 under 49865), dropped. F (49790-49811) now ne
 ## 2026-12-21 16:20 SAST — wake (US30 no plan within 60)
 US30 at 49879, nearest plan F top 49811 = 68 away. 1H still up, 15m higher lows.
 Added US30-H buy 49825-49850 (15m swing low 49837), entry 49843, SL 49808, TP1 49915. Armed through blackout (L21). USTEC-A kept (54 pts away).
+
+## 2026-12-21 16:40 SAST — wake (16:30 spike)
+Both indices wicked down at 16:30 (US30 to 49790, USTEC to 27942.8) and reclaimed hard (US30 49917, USTEC 28013). 1H still up.
+USTEC had no plan within 60: added USTEC-B (27960-27988). US30-H re-armed as sweep-reclaim, SL under the wick (49780), TP1 49970. F/D/E/A kept as deep zones (L14). All entries wait for 16:45 (L21).
+
+## 2026-12-21 16:50 SAST — wake: data_stale
+MT5 heartbeat 16:35, candles end at the 16:30 bar (USTEC 28012, US30 49917). Feed is stale, so no new read.
+Kept all plans and zones as they are (L16 near plans B and H, deep plans kept per L14). Check the MT5 feed/EA.
+
+## 2026-12-21 17:50 SAST — hourly
+Candles still end at the 16:30 bar (80 min old). Feed is still stale, so no new read or zones.
+Kept all 6 plans (still valid on last data, L14/L15/L16). Moved expiry 18:00 to 20:00 so they don't lapse. MT5 feed needs a check.
+
+## 2026-12-21 18:50 SAST — hourly
+Candle file ends at the 16:30 M5 bar (about 2h stale), so no fresh read. Plans and zones left unchanged (all expire 20:00). Check that the MT5 candle export is running.
+
+## 2026-12-21 19:50 SAST — wake (US30 sweep-reclaim H)
+Feed is live again. USTEC crashed 28074→27715 after 16:30, 1H now down; buys B/A are above price and closed through, dropped. Added sell S1 27895–27925 (lower highs, broken low = resistance).
+US30 reclaimed H (wick 49819.5, close 49838.5): kept H/F/D, dropped deep E (105 pts away, 1H low 49702 held). Expiries moved to 23:00.
+
+## 2026-12-21 20:05 SAST — wake (US30 sweep-reclaim H, 19:55)
+US30 H: 19:50 wick 49819.5 reclaimed, 20:00 held 49825.5 low, price 49826 in zone. 1H low 49702 held. No change needed.
+USTEC 27847, 48 pts under sell S1 (27895–27925); 15m lower high 27889.55 (19:30) still below zone. Plans, zones and expiries left as they are.
+
+## 2026-12-21 20:25 SAST — wake (US30 closed through H and F)
+US30 20:15 5m closed 49782.5, through both H (49825–49850) and F (49790–49811). 1H still up, 15m lower low not yet below 49702.
+Dropped H and F. D (49760–49780) is now the near plan, price at its top. Re-added deep E 49700–49722 (double bottom 49702.5, L14). USTEC S1 kept.
+
+## 2026-12-21 20:40 SAST — wake (US30 rejection + sweep-reclaim in D)
+US30 wicked to 49756.5 (under D bottom 49760) and closed back in at 49761.5. 1H up, 15m low 49767.5 (20:15) only just broken, no 15m lower low below 49702.
+D stays valid (sweep-reclaim, L15), SL 49736 is beyond the swing. E kept as deep zone. USTEC 27849, S1 ~46 pts away, still valid. No plan changes.
+
+## 2026-12-21 20:50 SAST — wake (US30 D sweep-reclaim, 20:35 bar)
+US30 wicked to 49754.5 (below D bottom), closed back in 49777.5, then ran to 49814. 1H up, 15m higher low 49754.5 held, no 15m lower low. D stays valid (L15), entry 49772 still waits for a pullback; E kept as deep zone (L14).
+USTEC 27860, 1H down, S1 27895–27925 ~35 pts above, valid. No plan changes.
+
+## 2026-12-21 21:10 SAST — wake (US30 D rejection in zone, 21:05 bar)
+US30 wicked to 49774.5, closed 49795.5. Entry 49772 missed by 2.5 pts (another near-miss, L27). 1H up, 15m low 49754.5 held.
+D kept, entry moved to 49776 (near edge), TP1 49846 still ~1.75R under the 49853 high (L29). E and USTEC S1 unchanged (USTEC 27839, S1 ~56 pts above).
+
+## 2026-12-21 21:45 SAST — wake (no plan within 60, both indices)
+US30 49842, nearest plan D 62 away. USTEC 27832, S1 63 away. Both drifted out of range after small moves.
+Added US30-F buy 49775–49805 (15m higher lows, 1H up) and USTEC-S2 sell 27850–27876 (15m lower highs, 1H down). D, E, S1 kept as deeper zones (L14).
+
+## 2026-12-21 21:55 SAST — wake (USTEC S2 rejection in zone, 21:45 bar)
+USTEC wicked to 27850.3 (zone bottom), closed 27844. Entry 27858 not reached, 8 pts short. 1H still down, 15m lower highs intact.
+No change: S2 stays (entry 27858 deep in zone, L27 near-edge test not triggered as miss > 2 pts). US30 F/D/E, USTEC S1 unchanged.
+
+## 2026-12-22 08:05 SAST — wake (overnight 15m/1H structure breaks)
+All old plans expired. USTEC 27779: 1H broke down 07:00, lower highs. US30 49982: 1H up, near 49999 high.
+New: USTEC-A sell 27805–27832 (near), USTEC-B sell 27885–27915 (deep, L14); US30-A buy 49905–49935 (near), US30-B buy 49855–49885 (deep, L14). All expire 23:00.
+
+## 2026-12-22 08:20 SAST — wake (USTEC 15m close below 27770.8)
+USTEC 27752, 15m broke the 06:15 low; new lower highs 27786.3/27792.3. USTEC-A is now ~55 pts away.
+Added USTEC-C sell 27775–27800 (near, TP1 above 27734.8 low). Others unchanged. US30 untouched (1H up, near 49990).
+
+## 2026-12-22 08:30 SAST — wake (USTEC-C zone entered, 5m rejection)
+USTEC-C touched at 08:25 (wick 27781.3, closed 27772.55 back out). Plan is live for the EA; structure still bearish.
+No changes to plans or zones. US30 still 1H up, ~45 pts above US30-A, no change.
+
+## 2026-12-22 08:45 SAST — daily
+USTEC 27751, new low 27738 at 08:35, 1H and 15m still down; USTEC-C (~25 pts above) and A/B still valid. US30 49966, 1H up, US30-A ~30 pts below, B deep (L14).
+No changes to plans or zones.
