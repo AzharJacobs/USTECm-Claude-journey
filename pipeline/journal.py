@@ -288,7 +288,7 @@ def build_row(pid, p, events, bars, now):
                     story += f" That was past the SL {num(sl)}."
             if after is not None and sign * (after - entry) >= risk:
                 story += f" Then ran to {num(after)} ({sign * (after - entry) / risk:+.1f}R from entry)."
-        skips = [e["notes"].split(" (")[0] for e in ev if e["status"] == "skipped"]
+        skips = list(dict.fromkeys(e["notes"].split(" (")[0] for e in ev if e["status"] == "skipped"))
         cancels = sorted({e["notes"] for e in ev if e["status"] == "cancelled"})
         if p.get("invalid"):
             why_missed = f"SL {num(sl)} traded at {hm(t(p['invalid']), day)} before the entry filled"

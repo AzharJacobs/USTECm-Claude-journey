@@ -23,6 +23,7 @@ input string InpFolder         = "USTEC_Pipeline"; // Folder inside this termina
 input int    InpPollSeconds    = 10;               // plans.json poll
 input int    InpMaxFileAgeMin  = 120;              // plans.json older than this: no NEW orders
 input int    InpMaxHeartbeatMin = 10;             // heartbeat.txt older than this: no new entries
+input double InpMinR             = 1.5;              // L29: min R to TP1 at the market price
 input double InpDefaultLot     = 0.05;             // lot per order if the plan has none
 input double InpBreakevenR     = 1.5;              // L28: +1.5R with TP1 not hit -> SL to entry
 input int    InpSwingN         = 2;                // 15m swing = N bars each side (runner trail, L8)
@@ -683,6 +684,13 @@ void Enter(const Plan &p)
    {
       AppendResult("skipped", p.id, 0, p.symbol, d, p.entry, 0, p.sl, p.tp1, p.lot, 0, 0, 0, 0,
                    "rejection closed but market " + DoubleToString(price, dg) + " is already past SL or TP1");
+      return;
+   }
+   double rr = MathAbs(p.tp1 - price) / MathAbs(price - p.sl);
+   if(rr < InpMinR - 1e-9)                                           // plan stays armed for a better rejection
+   {
+      AppendResult("skipped", p.id, 0, p.symbol, d, p.entry, 0, p.sl, p.tp1, p.lot, 0, 0, 0, 0,
+                   StringFormat("R too low (%.2fR at %s)", rr, DoubleToString(price, dg)));
       return;
    }
    double lot = NormLot(p.symbol, p.lot > 0 ? p.lot : InpDefaultLot);
