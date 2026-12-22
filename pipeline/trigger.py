@@ -192,6 +192,15 @@ def check(force=False):
         except OSError: pass
 
 
+def update_journal():
+    """journal/pipeline/ follows every run, fill and close. Never allowed to break the trigger."""
+    try:
+        import journal
+        journal.tick()
+    except Exception:
+        log.exception("journal update failed")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--once", action="store_true")
@@ -205,6 +214,7 @@ def main():
             check(a.force)
         except Exception:
             log.exception("check failed")
+        update_journal()
         if a.once or a.force:
             return
         n = W.now_sast()   # next check: 5-min mark + 45 s (watcher runs at +15 s)
