@@ -76,3 +76,9 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 - USTEC D (I16 continuation) filled ~11:20, +2.3R at best, SL trailed to +0.5R. Open.
 - L21 check: US30 buy blocked at 10:47 while USTEC broke down -> US30 fell 49,958 -> 49,825. L21 right today (wrong on 21 Dec). Keep, keep tracking.
 - Running (scored): 38 trades, +36.6R. Today so far: 1 open.
+
+## 22 Dec day result
+- 2 trades, both won: USTEC D +3.6R, US30 F +2.2R = +5.8R. Both I16 continuation sells, both indices falling together.
+- L21 proved right (blocked a US30 buy that would have lost).
+- NY plans E/G invalidated: post-flush bounces went 77-87% deep, through SL, then the moves came (-250/-270). New L31.
+- Running: 40 trades, 27W / 12L, +42.4R (+1.06R/trade), ~+$215 at test size. Need 5 more for the 45 bar.

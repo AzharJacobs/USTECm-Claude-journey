@@ -1,6 +1,6 @@
 # Current rules (active only)
 
-Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L30; there is no L6). Times SAST.
+Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L31; there is no L6). Times SAST.
 
 ## Read
 - Every morning: check the news calendar, then 1H (trend + zones: rejected prior-day spikes, last swing), 15m (trend + swings), 5m (entry). (L20, L23)
@@ -22,6 +22,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L30; there is no L6). Times 
 - Price must trade into the zone + 5m rejection candle. (L2)
 - Entry at the zone's NEAR edge (buy: top, sell: bottom). Changed 22 Dec after 4 misses by 0–3 pts. (L27)
 - Continuation/re-arm zones: near edge = the latest 5m pause high/low, not an older swing. 22 Dec misses by 9–10 pts. (L27 note, I16)
+- Exception: after a fast NY-open flush (150+ pts in < 30 min), plan the retest at 60–80% of the flush leg, SL just past the NY spike high/low. (L31)
 - Skip a buy if the drop retraced > ~2/3 of the prior leg or made a 15m lower low (reverse for sells). (L22)
 - NY blows through with no rejection: don't chase, wait for the bounce back in. (L3)
 - No counter-trend range sells into the NY afternoon on a strong up day (or take +1R). (L11)

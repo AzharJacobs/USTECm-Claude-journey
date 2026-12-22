@@ -169,14 +169,16 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or run
 | 22 Dec | 08:35 | USTEC | B | Buy | Sweep of 27,725 |  |  | 27,810 |  | Cancelled |  | Conditional sweep-reclaim of the 27,730 double low. 09:11: low broke with no reclaim. |
 | 22 Dec | 08:35 | US30 | A | Buy | 49,850-49,865 | 49,862 | 49,825 | 49,960 | 50,020 | Cancelled |  | 09:00 dip low ~49,865 = 3 pts above entry (4th 0-3 pt near-miss -> L27 near edge). Then double top 49,968 + 15m lower low, USTEC breaking down (L21/L22). |
 | 22 Dec | 09:11 | USTEC | C | Sell | 27,720-27,735 | 27,720 | 27,752 | 27,660 | 27,620 | Cancelled |  | Re-arm of broken 27,730 low. High after plan ~27,700 (20 pts short); price fell to 27,618 = 3R past entry -> stale. |
-| 22 Dec | 10:47 | USTEC | D | Sell | 27,670-27,685 | 27,670 | 27,712 | 27,540 | 27,500 | Open |  | I16 continuation. Filled ~11:20 (spike 27,688, red rejection). Low 27,572 ~12:25 (+2.3R, TP1 not hit). L28 SL to entry, trailed to 27,650 (+0.5R locked). |
-| 22 Dec | 13:02 | US30 | F | Sell | 49,945-49,960 | 49,945 | 49,985 | 49,870 | 49,830 | Planned |  | Bounce into 09:30 lower high after 50,025 -> 49,825 drop (15m now down). Valid to 15:00. |
+| 22 Dec | 10:47 | USTEC | D | Sell | 27,670-27,685 | 27,670 | 27,712 | 27,540 | 27,500 | Won | +3.6 | I16 continuation. Filled ~11:20. L28 SL to entry, trailed to 27,625. 14:50-15:00 drop: TP1 (+3.1R half) and TP2 (+4.05R half). |
+| 22 Dec | 13:02 | US30 | F | Sell | 49,945-49,960 | 49,945 | 49,985 | 49,885 | 49,830 | Won | +2.2 | Filled ~14:30 (wick 49,948, red rejection). TP1 moved to 49,885 at fill (L30, 1.5R). TP1 ~14:50, TP2 ~14:55 (+2.9R half). |
+| 22 Dec | 17:00 | USTEC | E | Sell | 27,505-27,520 | 27,505 | 27,545 | 27,435 | 27,400 | Not triggered |  | Invalidated: post-flush bounce closed through zone + SL to 27,580 (77% of flush), no rejection. Then 27,330. (L31) |
+| 22 Dec | 17:00 | US30 | G | Sell | 49,810-49,825 | 49,810 | 49,850 | 49,745 | 49,700 | Not triggered |  | Invalidated: bounce to 49,918 (87% of flush), no rejection. Then 49,645. (L31) |
 
-## Summary (21 Dec, 19:45 SAST)
+## Summary (22 Dec, 19:30 SAST)
 
 | Who | Trades | Won | Lost | Total R | Avg R/trade |
 |---|---|---|---|---|---|
-| Claude | 38 | 25 | 12 | +36.6 | +0.96 |
+| Claude | 40 | 27 | 12 | +42.4 | +1.06 |
 | Azhar | 8 | 8 | 0 | +21.5 | +2.69 |
 
-21 Dec: 3 trades, +3.6R (USTEC C 0R via L28, US30 C +2.4R, US30 D +1.2R). Plans made: 153.
+22 Dec: 2 trades, +5.8R (USTEC D +3.6R, US30 F +2.2R). 21 Dec: 3 trades, +3.6R. Plans made: 161. About +$215 at test size since 26 Nov.
