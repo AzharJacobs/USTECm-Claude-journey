@@ -2,7 +2,9 @@
 
 Every 5 min (just after the watcher): if events/pending/ has wake events and the last Claude
 run was 15+ min ago -> bundle them and run `claude -p --model sonnet` with pipeline/prompts/wake.md.
-Also: one run per hour (08:30-22:00, Mon-Fri, even with no events) and one at 08:45 (daily plan).
+Also: one run per hour (08:00-18:15, Mon-Fri, even with no events) and one at 08:45 (daily plan).
+No Claude runs from 18:15 (no new plans). Every check rewrites plans.json in the data folder, changed
+or not, so the EA's 2-hour freshness check never blocks valid plans.
 After a good run: validate + copy plans.json to the data folder (pipeline/config.json), move events to events/done/.
 
   python pipeline/trigger.py          loop
@@ -29,7 +31,8 @@ FMT = W.FMT
 
 MIN_GAP_MIN = 15          # min minutes between wake runs
 HOURLY_MIN = 60
-RUN_WINDOW = ((8, 0), (22, 0))   # wake + hourly runs only inside this SAST window (events wait outside it)
+RUN_WINDOW = ((8, 0), (18, 15))  # wake + hourly runs only inside this SAST window (events wait outside it)
+CUTOFF = RUN_WINDOW[1]           # no new plans from here (the EA takes no entries after it either)
 DAILY = (8, 45)
 LOCK_STALE_MIN = 30
 RUN_TIMEOUT_S = 900
@@ -59,11 +62,13 @@ def due(now, st, n_events):
     """Return a reason string or None."""
     last = datetime.strptime(st["last_run"], FMT) if st.get("last_run") else None
     since = (now - last) if last else timedelta(days=99)
+    if (now.hour, now.minute) >= CUTOFF:
+        return None
     weekday = now.weekday() < 5
     if weekday and (now.hour, now.minute) >= DAILY and st.get("last_daily") != now.strftime("%Y-%m-%d"):
         return "daily"
     lo, hi = RUN_WINDOW
-    in_window = weekday and lo <= (now.hour, now.minute) <= hi     # wake and hourly runs: 08:00-22:00 SAST
+    in_window = weekday and lo <= (now.hour, now.minute) < hi      # wake and hourly runs: 08:00-18:15 SAST
     if in_window and n_events and since >= timedelta(minutes=MIN_GAP_MIN):
         return "wake"
     if in_window and since >= timedelta(minutes=HOURLY_MIN):
@@ -146,6 +151,9 @@ def check(force=False):
     st = jload(STATE, {})
     events = pending_events()
     reason = "manual" if force else due(now, st, len(events))
+    if force and (now.hour, now.minute) >= CUTOFF:
+        log.info("forced run refused: no new plans after %02d:%02d", *CUTOFF)
+        return
     if not reason:
         log.info("check %s: nothing due (%d pending)", now.strftime("%H:%M"), len(events))
         return
@@ -192,6 +200,16 @@ def check(force=False):
         except OSError: pass
 
 
+def refresh_plans():
+    """Rewrite the EA's plans.json (changed or not) so it never looks stale. Skipped mid-run."""
+    if os.path.exists(LOCK):
+        return
+    try:
+        publish_plans()
+    except Exception:
+        log.exception("plans.json rewrite failed")
+
+
 def update_journal():
     """journal/pipeline/ follows every run, fill and close. Never allowed to break the trigger."""
     try:
@@ -215,6 +233,7 @@ def main():
         except Exception:
             log.exception("check failed")
         update_journal()
+        refresh_plans()
         if a.once or a.force:
             return
         n = W.now_sast()   # next check: 5-min mark + 45 s (watcher runs at +15 s)

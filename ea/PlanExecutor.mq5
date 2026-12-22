@@ -10,10 +10,12 @@
 //| orders, plan SL, leg 1 -> TP1, leg 2 -> TP2 (runner). A 5m close |
 //| through the far side of the zone cancels the plan (L3).          |
 //| Rules (current_rules.md): L8 trail, L24 blackout/16:25, L28 BE.  |
+//| v1.10: no new entries after 18:15 SAST (forward-test hours);    |
+//|        L5/I4: 2nd index same direction only if 1st is risk-free.|
 //| All times in logs and files are SAST (UTC+2).                    |
 //+------------------------------------------------------------------+
 #property copyright "USTECm pipeline"
-#property version   "1.00"
+#property version   "1.10"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -28,6 +30,8 @@ input double InpDefaultLot     = 0.05;             // lot per order if the plan 
 input double InpBreakevenR     = 1.5;              // L28: +1.5R with TP1 not hit -> SL to entry
 input int    InpSwingN         = 2;                // 15m swing = N bars each side (runner trail, L8)
 input int    InpServerUtcHours = 0;                // Broker server offset from UTC (Exness = 0)
+input int    InpLastEntryHour  = 18;               // no new entries from this SAST time (forward test last check-in)
+input int    InpLastEntryMin   = 15;
 
 #define SAST_OFFSET_H 2
 
@@ -67,6 +71,7 @@ string FmtSast(datetime t)
 int MinOfDay(datetime t) { MqlDateTime d; TimeToStruct(t, d); return d.hour * 60 + d.min; }
 bool InBlackout(datetime sast) { int m = MinOfDay(sast); return m >= 15 * 60 + 45 && m < 16 * 60 + 45; }   // L24
 bool InProtect(datetime sast)  { int m = MinOfDay(sast); return m >= 16 * 60 + 25 && m < 16 * 60 + 45; }   // L24: 16:25
+bool PastCutoff(datetime sast) { return MinOfDay(sast) >= InpLastEntryHour * 60 + InpLastEntryMin; }      // 18:15
 
 datetime SastDay(datetime t) { return t - (t % 86400); }
 
@@ -298,6 +303,24 @@ bool SymbolHasOpenPosition(const string symbol, const string exceptPlan = "")
       if(PositionGetString(POSITION_SYMBOL) != symbol) continue;
       if(exceptPlan != "" && PlanOfComment(PositionGetString(POSITION_COMMENT)) == exceptPlan) continue;
       return true;
+   }
+   return false;
+}
+
+// L5/I4: an open, not-yet-risk-free trade on the OTHER index in the same direction blocks this entry
+bool OtherIndexBlocks(const Plan &p, string &blocker)
+{
+   for(int i = PositionsTotal() - 1; i >= 0; i--)
+   {
+      ulong t;
+      if(!IsOurPosition(i, t)) continue;
+      string sym = PositionGetString(POSITION_SYMBOL);
+      if(sym == p.symbol) continue;
+      bool buy = PositionGetInteger(POSITION_TYPE) == POSITION_TYPE_BUY;
+      if(buy != p.buy) continue;
+      double open = PositionGetDouble(POSITION_PRICE_OPEN), sl = PositionGetDouble(POSITION_SL);
+      bool riskFree = sl > 0 && (buy ? sl >= open : sl <= open);
+      if(!riskFree) { blocker = sym; return true; }
    }
    return false;
 }
@@ -753,6 +776,13 @@ void WatchPlans(datetime sast, bool canEnter)
       if(GlobalVariableCheck(sg) && (datetime)GlobalVariableGet(sg) == barTime) continue;   // one try per candle
       GlobalVariableSet(sg, (double)barTime);
       if(SymbolHasOpenPosition(p.symbol)) { PrintFormat("PlanExecutor: %s rejection ignored, another setup is open", p.id); continue; }
+      string blocker = "";
+      if(OtherIndexBlocks(p, blocker))
+      {
+         AppendResult("skipped", p.id, 0, p.symbol, p.buy ? "Buy" : "Sell", p.entry, 0, p.sl, p.tp1, p.lot, 0, 0, 0, 0,
+                      "L5/I4: " + blocker + " already open same direction and not risk-free");
+         continue;
+      }
       Enter(p);
       LogFills();
    }
@@ -789,6 +819,7 @@ void OnTimer()
 
    datetime sast = SastNow();
    bool blackout = InBlackout(sast);
+   bool afterCut = PastCutoff(sast);
    g_parseOk = LoadPlans();
 
    bool fresh = false;
@@ -823,9 +854,9 @@ void OnTimer()
    LogFills();
    LogCloses();
    ManagePositions(sast);
-   if(g_parseOk) WatchPlans(sast, fresh && !blackout && dataOk);
+   if(g_parseOk) WatchPlans(sast, fresh && !blackout && dataOk && !afterCut);
 
    Comment("PlanExecutor (DEMO, magic ", InpMagic, ")  SAST ", FmtSast(sast), "\nplans: ", ArraySize(g_plans),
-           g_parseOk ? "" : "  (plans.json unreadable)", fresh ? "" : "  (stale: no new orders)", dataOk ? "" : "  DATA STALE: orders paused", blackout ? "  BLACKOUT" : "");
+           g_parseOk ? "" : "  (plans.json unreadable)", fresh ? "" : "  (stale: no new orders)", dataOk ? "" : "  DATA STALE: orders paused", blackout ? "  BLACKOUT" : "", afterCut ? "  AFTER 18:15: no new entries" : "");
 }
 //+------------------------------------------------------------------+
