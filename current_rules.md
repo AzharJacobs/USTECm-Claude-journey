@@ -46,3 +46,4 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L29; there is no L6). Times 
 
 ## Size
 Demo/test: 2 × 0.05 lots per setup (1 pt = $0.05). Live (if approved): 2 × 0.1.
+- Re-arm retests of a just-broken level: start the zone 10 pts before the level. (Missed 21 Dec)
