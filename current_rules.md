@@ -20,7 +20,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L29; there is no L6). Times 
 - Skip if 15m printed 2 opposite swings since the plan was drawn. (L18)
 - No buys under a 1H sell zone, no sells over a 1H buy zone. (L23)
 - Price must trade into the zone + 5m rejection candle. (L2)
-- Entry 5–10 pts inside the zone. *Testing: review after 10 trades.* (L27)
+- Entry at the zone's NEAR edge (buy: top, sell: bottom). Changed 22 Dec after 4 misses by 0–3 pts. (L27)
 - Skip a buy if the drop retraced > ~2/3 of the prior leg or made a 15m lower low (reverse for sells). (L22)
 - NY blows through with no rejection: don't chase, wait for the bounce back in. (L3)
 - No counter-trend range sells into the NY afternoon on a strong up day (or take +1R). (L11)
