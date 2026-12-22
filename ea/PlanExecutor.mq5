@@ -42,6 +42,7 @@ struct Plan
    string   symbol;
    bool     buy;
    double   zlow, zhigh, entry, sl, tp1, tp2, lot;
+   int      version;
    datetime expiry;      // SAST
 };
 Plan g_plans[];
@@ -177,6 +178,7 @@ bool LoadPlans()
             string obj = StringSubstr(txt, start, i - start + 1);
             Plan pl;
             pl.id     = GetStr(obj, "id");
+            pl.version = (int)GetNum(obj, "version", 0);
             pl.symbol = GetStr(obj, "symbol");
             string dir = GetStr(obj, "direction");
             StringToLower(dir);
@@ -639,12 +641,38 @@ bool PlanHasOrderOrPos(const string pid)
    return false;
 }
 
+// changes when Claude re-arms a plan (new version, direction, levels or expiry)
+double Fingerprint(const Plan &p)
+{
+   string s = StringFormat("%d|%d|%.5f|%.5f|%.5f|%.5f|%I64d", p.version, (int)p.buy, p.entry, p.sl, p.tp1, p.tp2, (long)p.expiry);
+   long h = 0;
+   for(int i = 0; i < StringLen(s); i++) h = (h * 31 + StringGetCharacter(s, i)) % 2147483647;
+   return (double)h;
+}
+
 void PlaceNew(datetime sast)
 {
    for(int i = 0; i < ArraySize(g_plans); i++)
    {
       Plan p = g_plans[i];
-      if(GlobalVariableCheck(Gv("PE_PL_", p.id)) || GlobalVariableCheck(Gv("PE_DN_", p.id))) continue;
+      string fpG = Gv("PE_FP_", p.id);
+      double fp = Fingerprint(p);
+      bool done = GlobalVariableCheck(Gv("PE_DN_", p.id));
+      if(done || GlobalVariableCheck(Gv("PE_PL_", p.id)))
+      {
+         // done/placed before: only a re-armed plan that never filled may go again (no stored levels: done ones only)
+         bool changed = GlobalVariableCheck(fpG) ? GlobalVariableGet(fpG) != fp : done;
+         if(!changed || PlanHasOrderOrPos(p.id) || PlanEverFilled(p.id))
+         {
+            if(!GlobalVariableCheck(fpG)) GlobalVariableSet(fpG, fp);
+            continue;
+         }
+         GlobalVariableDel(Gv("PE_DN_", p.id));
+         GlobalVariableDel(Gv("PE_PL_", p.id));
+         GlobalVariableDel(Gv("PE_ER_", p.id));
+         PrintFormat("PlanExecutor: %s re-armed, placeable again", p.id);
+      }
+      GlobalVariableSet(fpG, fp);
       if(PlanHasOrderOrPos(p.id))                                   // restart safety: never re-place a live plan
       {
          GlobalVariableSet(Gv("PE_PL_", p.id), 1);

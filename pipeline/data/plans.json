@@ -1,94 +1,103 @@
 {
- "updated_sast": "2026-12-22 09:35",
+ "updated_sast": "2026-12-22 13:20",
  "plans": [
   {
    "id": "2026-12-22-USTEC-A",
    "symbol": "USTECm",
    "direction": "Sell",
-   "zone": [
-    27805,
-    27832
-   ],
+   "zone": [27805, 27832],
    "entry": 27813,
    "sl": 27845,
    "tp1": 27684,
    "tp2": 27630,
    "lot": 0.05,
    "expiry_sast": "2026-12-22 23:00",
-   "reason": "Near plan (~35 pts above 27779, L16): 1H broke down 07:00, 15m lower highs 27828.1 (06:45) and 27827.3 (07:15); TP1 above 27734.8 low (L29)",
-   "rules": [
-    "L16",
-    "L9",
-    "L23",
-    "L29"
-   ]
+   "reason": "Deep zone, L14 (~220 pts above): 1H broke down 07:00, 15m lower highs 27828.1 (06:45) and 27827.3 (07:15); TP1 above 27734.8 low (L29)",
+   "rules": ["L14", "L9", "L23", "L29"]
   },
   {
    "id": "2026-12-22-USTEC-C",
    "symbol": "USTECm",
    "direction": "Sell",
-   "zone": [
-    27775,
-    27800
-   ],
+   "zone": [27775, 27800],
    "entry": 27790,
    "sl": 27807,
    "tp1": 27684,
    "tp2": 27630,
    "lot": 0.05,
    "expiry_sast": "2026-12-22 23:00",
-   "reason": "Near plan (~25 pts above 27752, L16): 15m closed below 27770.8 at 08:15, lower highs 27786.3 (07:45) and 27792.3 (08:00); TP1 above 27734.8 low (L29)",
-   "rules": [
-    "L16",
-    "L9",
-    "L12",
-    "L23",
-    "L29"
-   ]
+   "reason": "Deep zone, L14 (~190 pts above): 15m closed below 27770.8 at 08:15, lower highs 27786.3 and 27792.3; TP1 above 27734.8 low (L29)",
+   "rules": ["L14", "L9", "L12", "L23", "L29"]
   },
   {
    "id": "2026-12-22-USTEC-D",
    "symbol": "USTECm",
    "direction": "Sell",
-   "zone": [
-    27885,
-    27915
-   ],
+   "zone": [27885, 27915],
    "entry": 27893,
    "sl": 27930,
    "tp1": 27836,
    "tp2": 27750,
    "lot": 0.05,
    "expiry_sast": "2026-12-22 23:00",
-   "reason": "Deep zone, L14 (~150 pts above): 15m lower highs 27908.3 (05:30) and 27915.8 (04:30); TP1 1.54R just above 27831.6 swing low (L29, was past it)",
-   "rules": [
-    "L14",
-    "L9",
-    "L23",
-    "L29"
-   ]
+   "reason": "Deep zone, L14 (~300 pts above): 15m lower highs 27908.3 (05:30) and 27915.8 (04:30); TP1 1.54R just above 27831.6 swing low (L29)",
+   "rules": ["L14", "L9", "L23", "L29"]
   },
   {
-   "id": "2026-12-22-US30-C",
-   "symbol": "US30m",
-   "direction": "Buy",
-   "zone": [
-    49855,
-    49885
-   ],
-   "entry": 49877,
-   "sl": 49848,
-   "tp1": 49922,
-   "tp2": 49990,
+   "id": "2026-12-22-USTEC-E",
+   "symbol": "USTECm",
+   "direction": "Sell",
+   "zone": [27705, 27735],
+   "entry": 27705,
+   "sl": 27746,
+   "tp1": 27643,
+   "tp2": 27580,
    "lot": 0.05,
    "expiry_sast": "2026-12-22 23:00",
-   "reason": "Now the near buy (~45 pts below 49930, L16; also deep, L14): 1H/15m lows 49878.4 (02:15) and 49880.4 (03:00); TP1 1.55R just under 49926.3 swing high (L29, was past it)",
-   "rules": [
-    "L14",
-    "L9",
-    "L23",
-    "L29"
-   ]
+   "reason": "Deep zone, L14 (~115 pts above): 15m lower highs 27731.8 (09:00), 27724.0 (09:15); 1H down; TP1 1.5R (L29)",
+   "rules": ["L14", "L9", "L23", "L27", "L29"]
+  },
+  {
+   "id": "2026-12-22-USTEC-F",
+   "symbol": "USTECm",
+   "direction": "Sell",
+   "zone": [27658, 27692],
+   "entry": 27658,
+   "sl": 27705,
+   "tp1": 27588,
+   "tp2": 27520,
+   "lot": 0.05,
+   "expiry_sast": "2026-12-22 23:00",
+   "reason": "Deep zone, L14 (~70 pts above): 15m lower highs 27692.5 (10:15) and 27656.3 (10:45); 1H and 15m down; TP1 1.5R (L29)",
+   "rules": ["L14", "L9", "L23", "L27", "L29"]
+  },
+  {
+   "id": "2026-12-22-USTEC-G",
+   "symbol": "USTECm",
+   "direction": "Sell",
+   "zone": [27610, 27638],
+   "entry": 27610,
+   "sl": 27650,
+   "tp1": 27550,
+   "tp2": 27500,
+   "lot": 0.05,
+   "expiry_sast": "2026-12-22 23:00",
+   "reason": "Near plan (~20 pts above 27589, L16): 15m broke 27620.55 low at 12:15; lower highs 27638.05 (11:45) and 27633.8 (12:00); 1H down; no swing low below so TP1 1.5R (L29)",
+   "rules": ["L16", "L9", "L12", "L23", "L27", "L29"]
+  },
+  {
+   "id": "2026-12-22-US30-E",
+   "symbol": "US30m",
+   "direction": "Sell",
+   "zone": [49925, 49955],
+   "entry": 49925,
+   "sl": 49972,
+   "tp1": 49853,
+   "tp2": 49780,
+   "lot": 0.05,
+   "expiry_sast": "2026-12-22 23:00",
+   "reason": "Near plan (L16), re-armed sweep-reclaim (L15): 12:50 5m closed through old zone, wick 49935.3 swept 12:45; zone moved up above wick; follows USTEC breakdown (L17); TP1 1.75R just above 49849.4 low (L29)",
+   "rules": ["L15", "L16", "L17", "L27", "L29"]
   }
  ]
 }

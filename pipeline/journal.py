@@ -339,7 +339,7 @@ def render(rows):
           + table(["Date", "Time", "Index", "Setup", "Direction", "Entry", "Closest", "Short by", "Move after", "Why"], missed) + "\n")
     head = ["Trades", "Won", "Lost", "Win %", "Total R", "R/trade", "Plans", "Not triggered"]
     days, idx = sorted({x["day"] for x in rows}), ["USTEC", "US30"]
-    body = "# Pipeline summary\n\nTrades = filled and closed plans. A 0R trade counts as a trade, not a win or loss.\n\n## By day\n\n"
+    body = f"# Pipeline summary\n\nUpdated {W.now_sast().strftime(FMT)} SAST.\n\nTrades = filled and closed plans. A 0R trade counts as a trade, not a win or loss.\n\n## By day\n\n"
     body += table(["Day"] + head, [[d] + stats([x for x in rows if x["day"] == d]) for d in days] + [["Total"] + stats(rows)])
     body += "\n\n## By index\n\n" + table(["Index"] + head, [[i] + stats([x for x in rows if x["row"][2] == i]) for i in idx])
     body += "\n\n## By day and index\n\n" + table(["Day", "Index"] + head, [

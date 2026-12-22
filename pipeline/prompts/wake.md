@@ -17,12 +17,18 @@ Do not read anything else.
 1. Draw or update zones from the Exness candles using the chart-read rules: nearest recent 15m/1H swing,
    zone 20–40 pts, 1H trend first, 15m must agree, at least one plan per index within ~60 pts of price.
    Drop zones that are expired, closed through (unless re-armed as sweep-reclaim) or invalidated.
-   Invalidated = price traded through a plan's SL before its entry filled: remove it, and never re-add that id.
+   Invalidated = price traded through a plan's SL before its entry filled: remove it. Re-arm that id only with
+   new levels from new candles, never the old ones.
    L16: keep at least one plan per index within ~60 pts of price. Far plans may stay if they are valid
    deep zones (L14: shallow zone now + deep zone for later). Be consistent from run to run, and say in
    each plan's `reason` why it is near or why a far plan is kept (e.g. "deep zone, L14"). Do not drop a
    valid deep zone only because it is far.
-2. Write `pipeline/data/plans.json` (keep still-valid plans, same `id`; new ids `YYYY-MM-DD-SYMBOL-X`):
+2. **L17 check, every run, before writing plans.** For USTEC and for US30 state: is the 15m breaking structure
+   up, down or neither (which swing, price, time)? If one index is breaking structure against the direction of a
+   plan on the other index, skip that new plan or drop the existing one, and say why: in the `reason` of the
+   plans you keep on that index, and in the journal note (`L17: dropped <id>, <other index> broke <level> at HH:MM`).
+   If no plan conflicts, write `L17: ok` with both states in the journal note. L16 never overrides L17.
+3. Write `pipeline/data/plans.json` (keep still-valid plans, same `id`; new ids `YYYY-MM-DD-SYMBOL-X`):
    ```
    {"updated_sast": "YYYY-MM-DD HH:MM", "plans": [
      {"id": "...", "symbol": "USTECm|US30m", "direction": "Buy|Sell", "zone": [bottom, top],
@@ -32,9 +38,9 @@ Do not read anything else.
    SL beyond the 15m swing that made the zone; TP1 per current rules (L29: just before the nearest swing, min 1.5R); entry 5–10 pts inside the zone (or per the
    current-rules test). If 1.5R does not fit, skip the plan. Respect blackouts (no new entries 15:45–16:45).
    Write the JSON with the Edit/Write tool, valid JSON only. Do not copy it anywhere: the runner copies it to the EA folder.
-3. Rewrite `pipeline/data/watch_list.json` so its zones match the plans (same format as now:
+4. Rewrite `pipeline/data/watch_list.json` so its zones match the plans (same format as now:
    id, symbol, setup, dir, bottom, top, created_sast, expiry_sast, note). Keep `_note` and `updated_sast`.
-4. Append a short note to `journal/pipeline_journal.md` (create it with a `# Pipeline journal` heading if missing):
+5. Append a short note to `journal/pipeline_journal.md` (create it with a `# Pipeline journal` heading if missing):
    `## YYYY-MM-DD HH:MM SAST — <reason>` then 2–4 lines: what you saw, what you decided.
 No events handling: the runner moves handled events. Do not touch any other file. Do not trade. Do not push.
 
