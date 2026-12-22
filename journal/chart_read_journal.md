@@ -165,6 +165,12 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or run
 | 21 Dec | 14:33 | US30 | D | Buy | 49,795-49,810 | 49,808 | 49,775 | 49,874 | 49,920 | Won | +1.2 | Filled 14:45, TP1 49,874 15:00 (+2R half). Runner out at 49,822 on the NY dump (+0.4R). |
 | 21 Dec | 14:33 | US30 | E | Buy | Day-high retest ~49,850-49,860 |  |  |  |  | Not triggered |  | NY spike 49,903 did not break the 49,906 day high -> no retest. Untested. |
 | 21 Dec | 16:54 | USTEC | D | Sell | 27,900-27,930 | 27,905 | 27,955 | 27,805 | 27,750 | Not triggered |  | Re-arm sell after NY crash. Bounce high ~27,893 at ~17:55 (7 pts under zone), then 27,740. Missed ~3R. |
+| 22 Dec | 08:35 | USTEC | A | Sell | 27,810-27,825 | 27,815 | 27,848 | 27,740 | 27,690 | Cancelled |  | 09:11: bounce only reached ~27,773 (37 pts short), then broke 27,730 to 27,680. Zone sat on the older lower high, not the latest 5m pause (I16 again). |
+| 22 Dec | 08:35 | USTEC | B | Buy | Sweep of 27,725 |  |  | 27,810 |  | Cancelled |  | Conditional sweep-reclaim of the 27,730 double low. 09:11: low broke with no reclaim. |
+| 22 Dec | 08:35 | US30 | A | Buy | 49,850-49,865 | 49,862 | 49,825 | 49,960 | 50,020 | Cancelled |  | 09:00 dip low ~49,865 = 3 pts above entry (4th 0-3 pt near-miss -> L27 near edge). Then double top 49,968 + 15m lower low, USTEC breaking down (L21/L22). |
+| 22 Dec | 09:11 | USTEC | C | Sell | 27,720-27,735 | 27,720 | 27,752 | 27,660 | 27,620 | Cancelled |  | Re-arm of broken 27,730 low. High after plan ~27,700 (20 pts short); price fell to 27,618 = 3R past entry -> stale. |
+| 22 Dec | 10:47 | USTEC | D | Sell | 27,670-27,685 | 27,670 | 27,712 | 27,540 | 27,500 | Open |  | I16 continuation. Filled ~11:20 (spike 27,688, red rejection). Low 27,572 ~12:25 (+2.3R, TP1 not hit). L28 SL to entry, trailed to 27,650 (+0.5R locked). |
+| 22 Dec | 13:02 | US30 | F | Sell | 49,945-49,960 | 49,945 | 49,985 | 49,870 | 49,830 | Planned |  | Bounce into 09:30 lower high after 50,025 -> 49,825 drop (15m now down). Valid to 15:00. |
 
 ## Summary (21 Dec, 19:45 SAST)
 

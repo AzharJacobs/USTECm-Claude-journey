@@ -69,3 +69,10 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 - 3 trades: USTEC C 0R (L28), US30 C +2.4R, US30 D +1.2R = +3.6R. First I16 continuation wins.
 - Misses: USTEC NY crash (no sell allowed, 1H up) and the re-arm retest (7 pts short).
 - Running: 38 trades, 25W / 12L, +36.6R (~+0.96R/trade). Need ~7 more by 25 Dec for the 45 bar.
+
+## 22 Dec (to 13:45)
+- Morning A/B/C cancelled: overnight drop came before 08:30; sells sat on older lower highs (I16 again).
+- US30 A missed by 3 pts -> L27 changed to near-edge entry.
+- USTEC D (I16 continuation) filled ~11:20, +2.3R at best, SL trailed to +0.5R. Open.
+- L21 check: US30 buy blocked at 10:47 while USTEC broke down -> US30 fell 49,958 -> 49,825. L21 right today (wrong on 21 Dec). Keep, keep tracking.
+- Running (scored): 38 trades, +36.6R. Today so far: 1 open.
