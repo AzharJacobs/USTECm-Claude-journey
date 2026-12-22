@@ -1,6 +1,6 @@
 # Lessons (read before planning each day)
 
-Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on this repo file is the source of truth.
+Updated 22 Dec 2026 (L1-L29, checked against the Claude Sheet). This repo file is the source of truth.
 Active rules in short form: `current_rules.md`.
 L-numbers match HANDOFF.md and current_rules.md (there is no L6).
 
@@ -34,3 +34,12 @@ L-numbers match HANDOFF.md and current_rules.md (there is no L6).
 | L27 | 17 Dec | Lesson 27 (testing): Enter 5-10 pts INSIDE the zone instead of the near edge. 16 Dec: two plans missed by 1 pt (26,140) and 0 pts (47,740). 17 Dec: USTEC A/D filled with 7/4 pts inside and won. Review after 10 trades. | 16 Dec rows 115, 120; 17 Dec rows 121, 126 |
 | L28 | 18 Dec | L28: When a trade reaches +1.5R and TP1 is not yet hit -> move SL to entry (and set TP1 max 1.5-2R / at the nearest high, not a far zone). USTEC C went +1.8R, missed TP1 by 7 pts, then lost -1R. EA must do this automatically between check-ins. | 18 Dec USTEC C |
 | L29 | 21 Dec | L29: Set TP1 just UNDER the nearest swing high (above the nearest low for sells), not on a round 2R number past it. 18 Dec USTEC C and 21 Dec USTEC C both missed TP1 by 4-7 pts at the prior high. If TP1 under the high is < 1.5R, skip or wait for a deeper entry. | 18 Dec + 21 Dec USTEC C |
+
+## Rule changes since the handoff (21 Dec, morning)
+
+| Date | Rule | Change | Status | Source |
+|---|---|---|---|---|
+| 21 Dec | L29 (new) | TP1 just under the nearest swing high (above the low for sells). Under 1.5R: skip or wait for a deeper entry. | Active | 18 Dec + 21 Dec USTEC C |
+| 21 Dec | L16 (clarified) | The ~60 pt rule needs one near plan per index. Valid deep zones (L14) may stay; don't drop them only for being far. | Active | `pipeline/prompts/wake.md` |
+| 21 Dec | Re-arm retests (L15) | After a crash, start the retest zone 10 pts before the broken level, not at it. | In use from 22 Dec (USTEC A) | Missed 21 Dec 17:55 |
+| 21 Dec | L23 exception | Divergence (L17): one index makes 3+ 15m lower highs while the other rises -> allow a sell at the NY-spike lower-high rejection after 16:45, even if the 1H is still up. | Testing | Missed 21 Dec 16:30 |
