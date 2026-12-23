@@ -226,7 +226,7 @@
    "removed": "2026-12-22 12:25"
   },
   "2026-12-22-USTEC-A": {
-   "version": 5,
+   "version": 6,
    "created": "2026-12-22 08:01",
    "symbol": "USTECm",
    "direction": "Sell",
@@ -245,7 +245,8 @@
     "Sell",
     27813,
     27845
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-USTEC-B": {
    "version": 2,
@@ -265,7 +266,7 @@
    "removed": "2026-12-22 09:00"
   },
   "2026-12-22-USTEC-C": {
-   "version": 5,
+   "version": 6,
    "created": "2026-12-22 08:05",
    "symbol": "USTECm",
    "direction": "Sell",
@@ -284,10 +285,11 @@
     "Sell",
     27790,
     27807
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-USTEC-D": {
-   "version": 4,
+   "version": 5,
    "created": "2026-12-22 09:00",
    "symbol": "USTECm",
    "direction": "Sell",
@@ -306,7 +308,8 @@
     "Sell",
     27893,
     27930
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-USTEC-E": {
    "created": "2026-12-22 10:05",
@@ -498,7 +501,7 @@
   },
   "2026-12-22-USTEC-J": {
    "created": "2026-12-22 16:45",
-   "version": 5,
+   "version": 6,
    "symbol": "USTECm",
    "direction": "Sell",
    "zone": [
@@ -516,11 +519,12 @@
     "Sell",
     27572,
     27632
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-US30-J": {
    "created": "2026-12-22 16:45",
-   "version": 5,
+   "version": 6,
    "symbol": "US30m",
    "direction": "Sell",
    "zone": [
@@ -538,7 +542,8 @@
     "Sell",
     49928,
     49985
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-USTEC-K": {
    "created": "2026-12-22 16:57",
@@ -590,7 +595,7 @@
   },
   "2026-12-22-USTEC-L": {
    "created": "2026-12-22 17:12",
-   "version": 5,
+   "version": 6,
    "symbol": "USTECm",
    "direction": "Sell",
    "zone": [
@@ -609,11 +614,12 @@
     27497,
     27548
    ],
-   "invalid_price": 27547.79
+   "invalid_price": 27547.79,
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-US30-L": {
    "created": "2026-12-22 18:05",
-   "version": 3,
+   "version": 4,
    "symbol": "US30m",
    "direction": "Sell",
    "zone": [
@@ -631,11 +637,12 @@
     "Sell",
     49852,
     49895
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-USTEC-M": {
    "created": "2026-12-22 18:35",
-   "version": 3,
+   "version": 4,
    "symbol": "USTECm",
    "direction": "Sell",
    "zone": [
@@ -653,11 +660,12 @@
     "Sell",
     27462,
     27512
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-US30-M": {
    "created": "2026-12-22 18:35",
-   "version": 4,
+   "version": 5,
    "symbol": "US30m",
    "direction": "Sell",
    "zone": [
@@ -675,7 +683,8 @@
     "Sell",
     49808,
     49858
-   ]
+   ],
+   "removed": "2026-12-23 08:05"
   },
   "2026-12-22-USTEC-N": {
    "created": "2026-12-22 19:20",
@@ -768,6 +777,96 @@
     49730
    ],
    "removed": "2026-12-22 19:50"
+  },
+  "2026-12-23-USTEC-A": {
+   "created": "2026-12-23 08:05",
+   "version": 2,
+   "symbol": "USTECm",
+   "direction": "Sell",
+   "zone": [
+    27458,
+    27490
+   ],
+   "entry": 27458,
+   "sl": 27503,
+   "tp1": 27375,
+   "tp2": 27330,
+   "expiry": "2026-12-23 23:00",
+   "why": "Near sell (~38 pts above 27420, L16): retest of 15m lower high 27488.75 (06:45) / 5m high 27485, SL above. TP1 just above 15m low 27365.75 = 1.84R (L29). L17 ok: USTEC 15m down (broke 27584.76 at 03:30, lower highs), US30 15m broke 49818.4 down at 07:45, agree. Enter only if 15m stays down and 5m rejects",
+   "since": "2026-12-23 08:05",
+   "levels": [
+    "Sell",
+    27458,
+    27503
+   ],
+   "removed": "2026-12-23 09:00"
+  },
+  "2026-12-23-US30-A": {
+   "created": "2026-12-23 08:05",
+   "version": 2,
+   "symbol": "US30m",
+   "direction": "Sell",
+   "zone": [
+    49855,
+    49888
+   ],
+   "entry": 49855,
+   "sl": 49898,
+   "tp1": 49790,
+   "tp2": 49715,
+   "expiry": "2026-12-23 23:00",
+   "why": "Near sell (~38 pts above 49817, L16): retest of 15m lower highs 49885.3 (03:15) / 49887.5 (22:45), SL above. TP1 just above 15m low 49784.4 = 1.51R (L29). L17 ok: US30 15m broke 49818.4 down at 07:45 (after up-break 07:15 failed), USTEC 15m down, agree. Enter only if 15m stays down and 5m rejects",
+   "since": "2026-12-23 08:05",
+   "levels": [
+    "Sell",
+    49855,
+    49898
+   ],
+   "removed": "2026-12-23 09:00"
+  },
+  "2026-12-23-US30m-A": {
+   "created": "2026-12-23 10:05",
+   "version": 0,
+   "symbol": "US30m",
+   "direction": "Buy",
+   "zone": [
+    49890,
+    49920
+   ],
+   "entry": 49920,
+   "sl": 49872,
+   "tp1": 50030,
+   "tp2": 50080,
+   "expiry": "2026-12-23 15:30",
+   "why": "1H closed above 49910 (01:00); retest of broken high 49890-49920, 26 pts below price; L17 ok, USTEC 15m also up",
+   "since": "2026-12-23 10:05",
+   "levels": [
+    "Buy",
+    49920,
+    49872
+   ]
+  },
+  "2026-12-23-USTECm-A": {
+   "created": "2026-12-23 10:05",
+   "version": 0,
+   "symbol": "USTECm",
+   "direction": "Buy",
+   "zone": [
+    27555,
+    27585
+   ],
+   "entry": 27585,
+   "sl": 27538,
+   "tp1": 27665,
+   "tp2": 27750,
+   "expiry": "2026-12-23 15:30",
+   "why": "15m up since 09:00 breakout, pullback to 09:25-09:35 pause 27555-27585, 20 pts below price; 1H still lower-highs so near-term only; L17 ok, US30 up",
+   "since": "2026-12-23 10:05",
+   "levels": [
+    "Buy",
+    27585,
+    27538
+   ]
   }
  },
  "events": {
@@ -7124,7 +7223,7 @@
    "closest": 27944.55,
    "short": -67.5,
    "move": 130.2,
-   "why": "entry traded but no live order; removed from plans before expiry; EA never got it",
+   "why": "entry traded but no live order; removed from plans before expiry; no entry: rejection never closed",
    "final": true
   },
   "2026-12-21-US30-D": {
@@ -7232,7 +7331,7 @@
    "closest": 49840.4,
    "short": -42.6,
    "move": 148.1,
-   "why": "entry traded but no live order; removed from plans before expiry; EA never got it",
+   "why": "entry traded but no live order; removed from plans before expiry; no entry: rejection never closed",
    "final": true
   },
   "2026-12-21-US30-H": {
@@ -7395,7 +7494,7 @@
    "short": -32.6,
    "move": 160.9,
    "why": "SL 49898 traded at 09:05 before the entry filled; plan removed from plans.json",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-B": {
    "day": "2026-12-22",
@@ -7422,7 +7521,7 @@
    "short": 81.4,
    "move": 96.9,
    "why": "price never reached entry; plan removed from plans.json",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-C": {
    "day": "2026-12-22",
@@ -7449,7 +7548,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-A": {
    "day": "2026-12-22",
@@ -7466,7 +7565,7 @@
     "27684",
     "27630",
     "32",
-    "Planned",
+    "Not triggered",
     "",
     "Bounced to 27781.3 at 08:25, 31.7 pts short of 27813. Then ran to 27317.5 (+15.5R from entry).",
     "orders placed 20:42; 09:15 cancelled: plan updated, orders replaced; 11:05 cancelled: another setup is open on USTECm; 15:45 cancelled: blackout 15:45-16:45 (L24); 16:57 cancelled: another setup is open on USTECm; 18:05 cancelled: another setup is open on USTECm; 19:37 cancelled: another setup is open on USTECm; 20:03 cancelled: another setup is open on USTECm; 20:29 cancelled: another setup is open on USTECm; 20:47 cancelled: limit order replaced by rejection entry (L2)"
@@ -7476,7 +7575,7 @@
    "short": 31.7,
    "move": 463.8,
    "why": "price never reached entry; another setup is open on USTECm; blackout 15:45-16:45 (L24); limit order replaced by rejection entry (L2); plan updated, orders replaced",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-B": {
    "day": "2026-12-22",
@@ -7503,7 +7602,7 @@
    "short": 111.7,
    "move": 463.8,
    "why": "price never reached entry; plan removed from plans.json",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-C": {
    "day": "2026-12-22",
@@ -7520,7 +7619,7 @@
     "27684",
     "27630",
     "17",
-    "Planned",
+    "Not triggered",
     "",
     "Bounced to 27781.3 at 08:25, 8.7 pts short of 27790. Then ran to 27317.5 (+27.8R from entry).",
     "orders placed 20:42; 09:15 cancelled: plan updated, orders replaced; 11:05 cancelled: another setup is open on USTECm; 15:45 cancelled: blackout 15:45-16:45 (L24); 16:57 cancelled: another setup is open on USTECm; 18:05 cancelled: another setup is open on USTECm; 19:37 cancelled: another setup is open on USTECm; 20:03 cancelled: another setup is open on USTECm; 20:29 cancelled: another setup is open on USTECm; 20:47 cancelled: limit order replaced by rejection entry (L2)"
@@ -7530,7 +7629,7 @@
    "short": 8.7,
    "move": 463.8,
    "why": "price never reached entry; another setup is open on USTECm; blackout 15:45-16:45 (L24); limit order replaced by rejection entry (L2); plan updated, orders replaced",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-D": {
    "day": "2026-12-22",
@@ -7547,7 +7646,7 @@
     "27836",
     "27750",
     "37",
-    "Planned",
+    "Not triggered",
     "",
     "Bounced to 27731.8 at 09:00, 161.2 pts short of 27893. Then ran to 27317.5 (+15.6R from entry).",
     "orders placed 20:42; 11:05 cancelled: another setup is open on USTECm; 15:45 cancelled: blackout 15:45-16:45 (L24); 16:57 cancelled: another setup is open on USTECm; 18:05 cancelled: another setup is open on USTECm; 19:37 cancelled: another setup is open on USTECm; 20:03 cancelled: another setup is open on USTECm; 20:29 cancelled: another setup is open on USTECm; 20:47 cancelled: limit order replaced by rejection entry (L2)"
@@ -7557,7 +7656,7 @@
    "short": 161.2,
    "move": 414.2,
    "why": "price never reached entry; another setup is open on USTECm; blackout 15:45-16:45 (L24); limit order replaced by rejection entry (L2)",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-E": {
    "day": "2026-12-22",
@@ -7584,7 +7683,7 @@
    "short": 10.5,
    "move": 377.0,
    "why": "price never reached entry; another setup is open on USTECm",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-D": {
    "day": "2026-12-22",
@@ -7611,7 +7710,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-F": {
    "day": "2026-12-22",
@@ -7638,7 +7737,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-E": {
    "day": "2026-12-22",
@@ -7665,7 +7764,7 @@
    "short": -64.4,
    "move": 341.9,
    "why": "SL 49972 traded at 11:05 before the entry filled; entry 49995.0 already through the market",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-G": {
    "day": "2026-12-22",
@@ -7691,8 +7790,8 @@
    "closest": 27643.55,
    "short": -33.5,
    "move": 326.0,
-   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; EA never got it",
-   "final": false
+   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; no entry: rejection never closed",
+   "final": true
   },
   "2026-12-22-USTEC-H": {
    "day": "2026-12-22",
@@ -7719,7 +7818,7 @@
    "short": -51.5,
    "move": 296.0,
    "why": "SL 27610 traded at 16:10 before the entry filled; blackout 15:45-16:45 (L24)",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-H": {
    "day": "2026-12-22",
@@ -7746,7 +7845,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-I": {
    "day": "2026-12-22",
@@ -7772,8 +7871,8 @@
    "closest": 27623.28,
    "short": -21.3,
    "move": 305.7,
-   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; EA never got it",
-   "final": false
+   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; no entry: rejection never closed",
+   "final": true
   },
   "2026-12-22-USTEC-J": {
    "day": "2026-12-22",
@@ -7790,7 +7889,7 @@
     "27358",
     "27300",
     "60",
-    "Planned",
+    "Not triggered",
     "",
     "Traded through 27572 at 17:20, high 27590.3 at 17:20, but nothing filled. Then ran to 27317.5 (+4.2R from entry).",
     "orders placed 20:42; 16:56 cancelled: plan updated, orders replaced; 16:57 cancelled: another setup is open on USTECm; 17:23 skipped: entry 27572.00 already through the market; 18:05 cancelled: another setup is open on USTECm; 19:37 cancelled: another setup is open on USTECm; 20:03 cancelled: another setup is open on USTECm; 20:29 cancelled: another setup is open on USTECm; 20:47 cancelled: limit order replaced by rejection entry (L2)"
@@ -7800,7 +7899,7 @@
    "short": -18.3,
    "move": 272.8,
    "why": "zone traded but no 5m rejection entry; entry 27572.00 already through the market; another setup is open on USTECm; limit order replaced by rejection entry (L2); plan updated, orders replaced",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-J": {
    "day": "2026-12-22",
@@ -7827,7 +7926,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-K": {
    "day": "2026-12-22",
@@ -7854,7 +7953,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-K": {
    "day": "2026-12-22",
@@ -7881,7 +7980,7 @@
    "short": -123.5,
    "move": 301.0,
    "why": "SL 49885 traded at 17:15 before the entry filled; entry 49825.0 already through the market",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-L": {
    "day": "2026-12-22",
@@ -7908,7 +8007,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-L": {
    "day": "2026-12-22",
@@ -7925,17 +8024,17 @@
     "49680",
     "49650",
     "43",
-    "Planned",
+    "Not triggered",
     "",
-    "Traded through 49852 at 20:40, high 49860.5 at 20:40, but nothing filled.",
+    "Traded through 49852 at 20:40, high 49887.5 at 22:55, but nothing filled.",
     "orders placed 20:28; 18:31 cancelled: plan updated, orders replaced; 19:16 cancelled: plan updated, orders replaced; 20:11 cancelled: another setup is open on US30m; 20:38 cancelled: another setup is open on US30m; 20:44 skipped: entry 49852.0 already through the market"
    ],
    "r": null,
-   "closest": 49860.5,
-   "short": -8.5,
-   "move": null,
+   "closest": 49887.5,
+   "short": -35.5,
+   "move": 58.1,
    "why": "zone traded but no 5m rejection entry; entry 49852.0 already through the market; another setup is open on US30m; plan updated, orders replaced",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-M": {
    "day": "2026-12-22",
@@ -7962,7 +8061,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-M": {
    "day": "2026-12-22",
@@ -7981,7 +8080,7 @@
     "50",
     "Lost",
     "-1.00",
-    "Filled 20:38 at 49808. Best 49786.5 at 20:35 (+0.4R), worst 49860.5 at 20:40. Out by 20:44.",
+    "Filled 20:38 at 49808. Best 49786.5 at 20:35 (+0.4R), worst 49860.5 at 20:40. Out by 20:44. Later ran to 49754.5 (+1.1R from entry).",
     "filled 20:38; 20:44 leg 1 stop loss -1.00R; 20:44 leg 2 stop loss -1.00R"
    ],
    "r": -1.0,
@@ -7989,7 +8088,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-N": {
    "day": "2026-12-22",
@@ -8016,7 +8115,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-N": {
    "day": "2026-12-22",
@@ -8043,7 +8142,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-USTEC-O": {
    "day": "2026-12-22",
@@ -8070,7 +8169,7 @@
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-22-US30-O": {
    "day": "2026-12-22",
@@ -8097,10 +8196,122 @@
    "short": null,
    "move": null,
    "why": "",
+   "final": true
+  },
+  "2026-12-23-USTEC-A": {
+   "day": "2026-12-23",
+   "row": [
+    "23 Dec",
+    "08:05",
+    "USTEC",
+    "A",
+    "Sell",
+    "27458-27490",
+    "Near sell (~38 pts above 27420, L16): retest of 15m lower high 27488.75 (06:45) / 5m high 27485, SL above. TP1 just above 15m low 27365.75 = 1.84R (L29). L17 ok: USTEC 15m down (broke 27584.76 at 03:30, lower highs), US30 15m broke 49818.4 down at 07:45, agree. Enter only if 15m stays down and 5m rejects",
+    "27458",
+    "27503",
+    "27375",
+    "27330",
+    "45",
+    "Cancelled",
+    "",
+    "Bounced to 27448.2 at 08:15, 9.8 pts short of 27458. Then ran to 27392.5 (+1.5R from entry).",
+    "no orders"
+   ],
+   "r": null,
+   "closest": 27448.25,
+   "short": 9.8,
+   "move": 55.8,
+   "why": "price never reached entry; removed from plans before expiry; no entry: rejection never closed",
+   "final": false
+  },
+  "2026-12-23-US30-A": {
+   "day": "2026-12-23",
+   "row": [
+    "23 Dec",
+    "08:05",
+    "US30",
+    "A",
+    "Sell",
+    "49855-49888",
+    "Near sell (~38 pts above 49817, L16): retest of 15m lower highs 49885.3 (03:15) / 49887.5 (22:45), SL above. TP1 just above 15m low 49784.4 = 1.51R (L29). L17 ok: US30 15m broke 49818.4 down at 07:45 (after up-break 07:15 failed), USTEC 15m down, agree. Enter only if 15m stays down and 5m rejects",
+    "49855",
+    "49898",
+    "49790",
+    "49715",
+    "43",
+    "Cancelled",
+    "",
+    "Traded through 49855 at 08:55, high 49867.3 at 08:55, but nothing filled.",
+    "no orders"
+   ],
+   "r": null,
+   "closest": 49867.3,
+   "short": -12.3,
+   "move": 11.0,
+   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; no entry: rejection never closed",
+   "final": false
+  },
+  "2026-12-23-US30m-A": {
+   "day": "2026-12-23",
+   "row": [
+    "23 Dec",
+    "10:05",
+    "US30m",
+    "A",
+    "Buy",
+    "49890-49920",
+    "1H closed above 49910 (01:00); retest of broken high 49890-49920, 26 pts below price; L17 ok, USTEC 15m also up",
+    "49920",
+    "49872",
+    "50030",
+    "50080",
+    "48",
+    "Planned",
+    "",
+    "No candles for this window.",
+    "no orders"
+   ],
+   "r": null,
+   "closest": null,
+   "short": null,
+   "move": null,
+   "why": "no entry: rejection never closed",
+   "final": false
+  },
+  "2026-12-23-USTECm-A": {
+   "day": "2026-12-23",
+   "row": [
+    "23 Dec",
+    "10:05",
+    "USTECm",
+    "A",
+    "Buy",
+    "27555-27585",
+    "15m up since 09:00 breakout, pullback to 09:25-09:35 pause 27555-27585, 20 pts below price; 1H still lower-highs so near-term only; L17 ok, US30 up",
+    "27585",
+    "27538",
+    "27665",
+    "27750",
+    "47",
+    "Planned",
+    "",
+    "No candles for this window.",
+    "no orders"
+   ],
+   "r": null,
+   "closest": null,
+   "short": null,
+   "move": null,
+   "why": "no entry: rejection never closed",
    "final": false
   }
  },
  "reviewed": {
-  "2026-12-21": "2026-12-22 09:14"
+  "2026-12-21": "2026-12-22 09:14",
+  "2026-12-22": "2026-12-22 22:01"
+ },
+ "tries": {
+  "2026-12-22": 1
  }
 }

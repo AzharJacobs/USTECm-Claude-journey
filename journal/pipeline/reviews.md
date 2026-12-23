@@ -20,3 +20,31 @@
 - Entries need an SL that is past the swing by a buffer, not 1 pt beyond it (L26 again, E).
 - Do not run a second sell on an index that already has an open sell (S1 and S2).
 - Fix the result log. S1 should be "Break-even" and not "Won".
+
+## 2026-12-22 (written 2026-12-22 22:01 SAST)
+
+**Wins:** 4 wins, +7.13R.
+- US30-C buy: filled 12:09 at 49877, TP1 at 12:39, runner out 14:47 (+1.30R).
+- USTEC-F sell: filled 11:05 at 27658, TP1 at 12:11, runner TP at 14:52 (+2.21R).
+- US30-J sell: filled 17:15 at 49928, runner TP at 18:19 (+1.39R).
+- USTEC-L sell: filled 18:05 at 27497, TP1 at 18:15, runner TP at 19:21 (+2.23R).
+
+**Losses:** 9 trades, about −8.0R. Net for the day is about −0.9R.
+- US30-D buy: filled 11:49 at 49925 and stopped 12:09 (−1R). The buy came while USTEC was breaking down (L17).
+- US30-H sell: filled 15:37 and hit +1.5R at 15:50, but TP1 was not hit. L24 closed it at 16:25 for −0.01R. This one is fine.
+- USTEC-K sell: filled 16:57 at 27500 and stopped 17:23 (−1R). The SL was 85 pts wide, and the 17:20 spike to 27590 hit it. It was filled 12 minutes after the blackout ended, with no 5m rejection.
+- USTEC-N and US30-N sells: filled 20:03 and 20:11, stopped 20:26 and 20:28 (−2R). Both indices did the same thing at the same time, so this was a double bet (L5).
+- USTEC-M and US30-M sells: filled 20:29 and 20:38, stopped 20:42 and 20:44 (−2R). US30-M was filled while the 15m was bouncing up (20:15 close 49787.5), so it broke "no sell while 15m is up". USTEC-M was filled 9 minutes before US30-M, and both lost.
+- USTEC-O and US30-O sells: both filled 19:37 and both stopped 19:45–19:46 (−2R). Another double bet (L5). Both were filled right after the 19:30 low, and the bounce came straight back.
+- Seven of the nine losses were sells into 15m bounces after a long fall (the 27317 low). Each stopped out within 10–25 min of the fill.
+
+**Misses:**
+- USTEC-A/C/D/E/G/I/J and US30-A/B/E/L did not fill. Price stopped short of the near edge by 8–160 pts, or the plan was cancelled with "another setup is open".
+- The USTEC-A, C and D plans were blocked all day by the "one setup per symbol" lock.
+- The big miss was the morning short from 27790–27893. Price ran to 27317 (+15R), but price never came back to the zones.
+- US30-E and US30-K were invalidated because price hit the SL before the entry. This is correct behaviour.
+
+**Change:**
+- Limit the number of sell fills in one 15m leg of a fall. Take the first one only, and skip the retests until a new 15m lower high forms.
+- Keep a hard cap of one fill per index at a time, and one per 30 min across both indices (L5).
+- Add a check that stops a fill when the 15m is up.

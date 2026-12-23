@@ -25,6 +25,7 @@ SYMBOLS = ["USTECm", "US30m"]
 FMT = "%Y-%m-%d %H:%M:%S"
 SWING_N = 2          # 15m fractal: N bars each side
 MIN_BREAK = {"USTECm": 3.0, "US30m": 5.0}   # pts a 15m close must clear the swing by
+SWING_AGE_H = {"15m": 24, "1h": 72}    # how long an unbroken swing still counts
 BIG_MULT = 2.0       # 5m candle range > 2x avg of previous 20
 BIG_LOOKBACK = 20
 STALE_MIN = 10
@@ -129,12 +130,13 @@ def zone_events(sym, m5, zones):
     return out
 
 
-def no_plan_events(sym, m5, zones):
+def no_plan_events(sym, m5, zones, since=None):
     """Wake if no live plan for this symbol is within 60 pts of price. Max once per hour."""
     out, fired = [], set()
     for b in m5:
         ct = b["t"] + timedelta(minutes=5)
-        if not market_open(b["t"]) or (ct.hour, ct.minute) < PLAN_START:
+        # only new candles: plans dropped mid-hour must still raise this hour's wake
+        if (since and ct <= since) or not market_open(b["t"]) or (ct.hour, ct.minute) < PLAN_START:
             continue
         c = b["c"]
         dists = []
@@ -164,35 +166,39 @@ def clock_events(m5):
 
 
 def swing_events(sym, bars, tf, tf_min):
-    """Fractal swings (N bars each side) and closes beyond the last swing by MIN_BREAK pts."""
+    """Fractal swings (N bars each side) and closes beyond ANY unbroken recent swing by MIN_BREAK pts."""
     out = []
     n = SWING_N
-    last_sh = last_sl = None  # (price, swing_bar_time)
-    broken = set()
+    highs, lows = [], []  # unbroken swings: (price, swing_bar_time)
     for i in range(len(bars)):
         close_t = bars[i]["t"] + timedelta(minutes=tf_min)
         j = i - n
         if j >= n:
             w = bars[j - n:j + n + 1]
             if bars[j]["h"] == max(x["h"] for x in w) and sum(x["h"] == bars[j]["h"] for x in w) == 1:
-                last_sh = (bars[j]["h"], bars[j]["t"])
-                out.append(ev(sym, f"swing_high_{tf}", last_sh[0], close_t,
+                highs.append((bars[j]["h"], bars[j]["t"]))
+                out.append(ev(sym, f"swing_high_{tf}", bars[j]["h"], close_t,
                               f"swing bar {bars[j]['t'].strftime('%H:%M')}", f"sh{tf}|{sym}|{bars[j]['t']}"))
             if bars[j]["l"] == min(x["l"] for x in w) and sum(x["l"] == bars[j]["l"] for x in w) == 1:
-                last_sl = (bars[j]["l"], bars[j]["t"])
-                out.append(ev(sym, f"swing_low_{tf}", last_sl[0], close_t,
+                lows.append((bars[j]["l"], bars[j]["t"]))
+                out.append(ev(sym, f"swing_low_{tf}", bars[j]["l"], close_t,
                               f"swing bar {bars[j]['t'].strftime('%H:%M')}", f"sl{tf}|{sym}|{bars[j]['t']}"))
         c = bars[i]["c"]
-        if last_sh and c > last_sh[0] + MIN_BREAK[sym] and last_sh[1] not in broken:
-            broken.add(last_sh[1])
+        old = bars[i]["t"] - timedelta(hours=SWING_AGE_H[tf])
+        highs = [x for x in highs if x[1] >= old]
+        lows = [x for x in lows if x[1] >= old]
+        up = [x for x in highs if c > x[0] + MIN_BREAK[sym]]
+        if up:                                   # one event per candle: the furthest level cleared
+            price, when = max(up)
+            highs = [x for x in highs if x not in up]
             out.append(ev(sym, f"structure_break_up_{tf}", c, close_t,
-                          f"{tf} close above swing high {last_sh[0]} ({last_sh[1].strftime('%H:%M')})",
-                          f"bu{tf}|{sym}|{last_sh[1]}"))
-        if last_sl and c < last_sl[0] - MIN_BREAK[sym] and last_sl[1] not in broken:
-            broken.add(last_sl[1])
+                          f"{tf} close above swing high {price} ({when.strftime('%H:%M')})", f"bu{tf}|{sym}|{when}"))
+        down = [x for x in lows if c < x[0] - MIN_BREAK[sym]]
+        if down:
+            price, when = min(down)
+            lows = [x for x in lows if x not in down]
             out.append(ev(sym, f"structure_break_down_{tf}", c, close_t,
-                          f"{tf} close below swing low {last_sl[0]} ({last_sl[1].strftime('%H:%M')})",
-                          f"bd{tf}|{sym}|{last_sl[1]}"))
+                          f"{tf} close below swing low {price} ({when.strftime('%H:%M')})", f"bd{tf}|{sym}|{when}"))
     return out
 
 
@@ -242,7 +248,7 @@ def stale_event(now):
     return None
 
 
-def all_events(zones, until=None):
+def all_events(zones, until=None, since=None):
     evs = []
     for sym in SYMBOLS:
         m5, m15, h1 = (load_bars(sym, tf) for tf in ("M5", "M15", "H1"))
@@ -250,7 +256,7 @@ def all_events(zones, until=None):
             m5 = [b for b in m5 if b["t"] + timedelta(minutes=5) <= until]
             m15 = [b for b in m15 if b["t"] + timedelta(minutes=15) <= until]
             h1 = [b for b in h1 if b["t"] + timedelta(minutes=60) <= until]
-        evs += (zone_events(sym, m5, zones) + no_plan_events(sym, m5, zones) + big_candle_events(sym, m5)
+        evs += (zone_events(sym, m5, zones) + no_plan_events(sym, m5, zones, since) + big_candle_events(sym, m5)
                 + swing_events(sym, m15, "15m", 15) + swing_events(sym, h1, "1h", 60))
         if sym == SYMBOLS[0]:
             evs += clock_events(m5)
@@ -272,9 +278,9 @@ def run_once():
     state = jload(STATE, {})
     cand = []
     try:
-        evs = all_events(zones, until=now)
         # window: events since last run (first run: last 5 min only, history stays silent)
         since = p(state["last_run"]) if "last_run" in state else now - timedelta(minutes=5)
+        evs = all_events(zones, until=now, since=since)
         cand = [e for e in evs if p(e["time_sast"]) > since]
     except Exception as e:
         log.error("read failed: %s", e)

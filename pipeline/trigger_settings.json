@@ -8,12 +8,9 @@
       "Edit(./pipeline/data/**)",
       "Edit(./journal/pipeline_journal.md)",
       "Edit(//F:/MT5 USTEC-US30/MetaTrader 5/MQL5/Files/USTEC_Pipeline/**)",
-      "Bash(python *)",
       "Bash(git status*)",
       "Bash(git diff*)",
-      "Bash(git log*)",
-      "Bash(git add *)",
-      "Bash(git commit *)"
+      "Bash(git log*)"
     ],
     "deny": [
       "Bash(git push*)",

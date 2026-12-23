@@ -295,3 +295,29 @@ L17: ok. USTEC 15m still down (lower high 27431.8 at 19:00 closed above on 5m on
 ## 2026-12-22 20:45 SAST — wake (US30-N closed through, rejections in USTEC-M/L, US30-M entered)
 Both indices bounced: US30 5m closed 49787.5 (20:25) through US30-N, SL 49785 traded (20:25 high 49794.5). Dropped US30-N. USTEC 5m wicks into M/L zones (27463.8, 27497.4) closed back out. US30 now inside US30-M (49808–49846).
 L17: US30 15m closed 49787.5 above lower high 49773.5 and tests 49808.5; USTEC 15m still below lower high 27498 (20:15 high 27463.8). Bounce is strong, no sells until 15m turns back down. Kept M/L/J zones as resistance, no new plans (no buys vs 1H down).
+
+## 2026-12-23 08:05 SAST — wake (all plans expired 23:00, no plan within 60)
+Overnight both bounced then rolled over: USTEC 15m broke down 27584.76 at 03:30, low 27329.75, now 27420 under lower high 27488.75. US30 15m broke up 49841.3 at 07:15, failed, broke down 49818.4 at 07:45, price 49817.
+Dropped all expired plans (old deep USTEC zones ~27800 are too far). Added USTEC-A sell 27458–27490 and US30-A sell 49855–49888 (L16, TP1 ≥1.5R).
+L17: ok. USTEC 15m down (27584.76 at 03:30), US30 15m down (49818.4 at 07:45). Both agree on sells.
+
+## 2026-12-23 08:20 SAST — wake (USTEC-A approach 9.8 pts)
+USTEC 27422 after 5m high 27448 rejected at 08:15; 15m lower highs 27488.75 > 27475.75 > 27446.99, still down. US30 49820, lower highs 49853 > 49840 > 49827, still down.
+L17: ok. USTEC 15m down (no break above 27488.75), US30 15m down (no break above 49853). Both plans unchanged, still valid (not touched, SL not hit).
+
+## 2026-12-23 08:45 SAST — daily
+USTEC 27411, lower highs 27488.75 > 27475.75 > 27448.25, 15m low 27395.51 at 08:30. US30 49825, range 49802–49853, lower highs intact.
+L17: ok. USTEC 15m down (no break above 27488.75), US30 15m down/ranging (no break above 49853). Plans unchanged: USTEC-A is 47 pts away, US30-A 30 pts away (L16). No SL hit.
+
+## 2026-12-23 09:00 SAST — wake (US30-A approach, zone entered, 15m break up)
+US30 15m closed 49859.3 above swing high 49853.3 (07:00), first higher high after lower highs; price 49859 inside the sell zone. USTEC 27434, 15m still lower highs (no break above 27488.75), but flattening.
+L17: dropped 2026-12-23-USTEC-A and 2026-12-23-US30-A, US30 broke 49853.3 up at 09:00 (no sells while 15m is up; USTEC sell conflicts too). No buys: 1H trend down on both. No plans until 15m picks a side (L16 yields to L17); redraw on next structure.
+
+## 2026-12-23 09:15 SAST — wake (USTEC 15m break up)
+USTEC 15m closed 27492.5 above 27448.25, high 27498.99; US30 49906 above 49867 (08:45 high). Both 15m up, 1H still down/mixed (USTEC 1H low 27329 above 27317).
+L17: ok, both indices break up, no sells. Buy retests of 27448 / 49867 flips give TP1 under 27498 / 49917 = under 1.0R: skip (L29). No plans; redraw after a pullback or higher swing.
+
+## 2026-12-23 10:05 SAST — wake (no plan within 60, US30 1H break up)
+US30 1H closed 49946 above 49910 (01:00); 15m up. USTEC 15m up (27606, broke 27488 at 09:15), 1H still lower highs.
+L17: ok. USTEC 15m up (broke 27488/27583 area), US30 15m+1H up. No sells.
+Added buys: US30 49890-49920 (retest of broken high, TP1 50030 under 50055 = 2.4R); USTEC 27555-27585 (09:25-09:35 pause, TP1 27665 = 1.7R). Expiry 15:30. USTEC is near-term only (1H not up yet); both are a double bet (L5).

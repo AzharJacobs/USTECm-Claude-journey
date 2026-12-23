@@ -295,7 +295,7 @@ def build_row(pid, p, events, bars, now):
             story = f"Invalidated: price hit {num(p['invalid_price'])} at {hm(t(p['invalid']), day)}, past the SL {num(sl)}, with no fill."
         extra = skips + cancels + (["removed from plans before expiry"] if status == "Cancelled" and not cancels else [])
         if not ev:
-            extra.append("EA never got it")
+            extra.append("no entry: rejection never closed")
         why_missed = "; ".join(x for x in [why_missed] + extra if x)
 
     zone = f"{num(p['zone'][0])}-{num(p['zone'][1])}" if p.get("zone") else "-"
