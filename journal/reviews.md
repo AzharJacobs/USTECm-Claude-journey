@@ -82,3 +82,10 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 - L21 proved right (blocked a US30 buy that would have lost).
 - NY plans E/G invalidated: post-flush bounces went 77-87% deep, through SL, then the moves came (-250/-270). New L31.
 - Running: 40 trades, 27W / 12L, +42.4R (+1.06R/trade), ~+$215 at test size. Need 5 more for the 45 bar.
+
+## 23 Dec (to 18:25)
+- Morning sells invalidated by the 09:00 Europe-open breakout (no loss) -> I19.
+- US30 B flip-retest buy won +3.3R (L30 near-swing TP1 hit fast).
+- 15:30 data spike/dump, then NY rally +245 inside blackout. USTEC 1H flipped up.
+- USTEC C (L31 60% pullback) filled at 27,605, +1.5R, SL trailed to +0.4R. L31 depth worked on its first test.
+- Running: 41 scored, 28W / 12L, +45.7R (+1.11R/trade), ~+$224. 4 more for the 45 bar.

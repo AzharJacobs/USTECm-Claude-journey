@@ -27,3 +27,6 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 | I16 v2 | 18 Dec | Runaway days, EA only: stop entry above the latest 5m pause high | SL under the pause; needs a live watch |
 | NY trend-day exception | 17 Dec | Allow a NY-open entry from 16:30 at a plan zone | 1H + 15m aligned and a rejection candle closes; keep the blackout on range/news-reversal days |
 | Day-high breakout retest | 18 Dec | If a 15m higher low forms before NY and the open breaks the day high, buy the retest of that high from 16:30 | Same in reverse for sells |
+
+## I19 (23 Dec)
+Overnight range + plans set before 09:00: wait for the 09:00 Europe open to show direction before arming. 23 Dec: both pre-09:00 sells invalidated by the open breakout. Track.

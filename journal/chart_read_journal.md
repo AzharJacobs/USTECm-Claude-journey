@@ -173,12 +173,16 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or run
 | 22 Dec | 13:02 | US30 | F | Sell | 49,945-49,960 | 49,945 | 49,985 | 49,885 | 49,830 | Won | +2.2 | Filled ~14:30 (wick 49,948, red rejection). TP1 moved to 49,885 at fill (L30, 1.5R). TP1 ~14:50, TP2 ~14:55 (+2.9R half). |
 | 22 Dec | 17:00 | USTEC | E | Sell | 27,505-27,520 | 27,505 | 27,545 | 27,435 | 27,400 | Not triggered |  | Invalidated: post-flush bounce closed through zone + SL to 27,580 (77% of flush), no rejection. Then 27,330. (L31) |
 | 22 Dec | 17:00 | US30 | G | Sell | 49,810-49,825 | 49,810 | 49,850 | 49,745 | 49,700 | Not triggered |  | Invalidated: bounce to 49,918 (87% of flush), no rejection. Then 49,645. (L31) |
+| 23 Dec | 08:35 | USTEC | A | Sell | 27,440-27,455 | 27,440 | 27,485 | 27,368 | 27,340 | Not triggered |  | Invalidated: 09:05 Europe-open rally closed through zone + SL, 27,395 -> 27,615. No loss. |
+| 23 Dec | 08:35 | US30 | A | Sell | 49,835-49,850 | 49,835 | 49,870 | 49,765 | 49,725 | Not triggered |  | Invalidated: 09:10 rally through zone + SL to 49,935 (US30 1H flipped up). No loss. |
+| 23 Dec | 10:32 | US30 | B | Buy | 49,835-49,850 | 49,850 | 49,822 | 49,925 | 49,960 | Won | +3.3 | Flip retest. Filled ~10:40 (dip 49,836, green close). TP1 ~11:10 (+2.7R half), TP2 ~11:40 (+3.9R half). |
+| 23 Dec | 17:04 | USTEC | C | Buy | 27,590-27,605 | 27,605 | 27,555 | 27,735 | 27,780 | Open |  | L31 (mirror) 60% pullback of NY spike 27,500 -> 27,745. Filled ~17:20 (low 27,578). +1.5R -> SL to entry, trailed 27,625. |
 
-## Summary (22 Dec, 19:30 SAST)
+## Summary (23 Dec, 18:25 SAST)
 
 | Who | Trades | Won | Lost | Total R | Avg R/trade |
 |---|---|---|---|---|---|
-| Claude | 40 | 27 | 12 | +42.4 | +1.06 |
+| Claude | 41 | 28 | 12 | +45.7 | +1.11 |
 | Azhar | 8 | 8 | 0 | +21.5 | +2.69 |
 
-22 Dec: 2 trades, +5.8R (USTEC D +3.6R, US30 F +2.2R). 21 Dec: 3 trades, +3.6R. Plans made: 161. About +$215 at test size since 26 Nov.
+23 Dec: 1 trade, +3.3R (US30 B), USTEC C open (+0.4R locked). 22 Dec: 2 trades, +5.8R (USTEC D +3.6R, US30 F +2.2R). 21 Dec: 3 trades, +3.6R. Plans made: 161. About +$224 at test size since 26 Nov.
