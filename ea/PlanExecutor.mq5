@@ -15,7 +15,7 @@
 //| All times in logs and files are SAST (UTC+2).                    |
 //+------------------------------------------------------------------+
 #property copyright "USTECm pipeline"
-#property version   "1.10"
+#property version   "1.11"
 #property strict
 
 #include <Trade\Trade.mqh>
@@ -25,7 +25,7 @@ input string InpFolder         = "USTEC_Pipeline"; // Folder inside this termina
 input int    InpPollSeconds    = 10;               // plans.json poll
 input int    InpMaxFileAgeMin  = 120;              // plans.json older than this: no NEW orders
 input int    InpMaxHeartbeatMin = 10;             // heartbeat.txt older than this: no new entries
-input double InpMinR             = 1.5;              // L29: min R to TP1 at the market price
+input double InpMinR             = 1.0;              // safety floor: min R to TP1 at the fill (L29 1.5R is the trigger's job)
 input double InpDefaultLot     = 0.05;             // lot per order if the plan has none
 input double InpBreakevenR     = 1.5;              // L28: +1.5R with TP1 not hit -> SL to entry
 input int    InpSwingN         = 2;                // 15m swing = N bars each side (runner trail, L8)

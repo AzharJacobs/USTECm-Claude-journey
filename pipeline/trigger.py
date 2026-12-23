@@ -154,6 +154,9 @@ def trends():
     return {s: {"1h": last_break(s, "1h", 60, "H1"), "15m": last_break(s, "15m", 15, "M15")} for s in W.SYMBOLS}
 
 
+MIN_R = 1.5  # L29, checked when the plan is made (the EA only has a 1.0R floor)
+
+
 def rule_breaks(plan, tr):
     """The hard rules every plan must pass. Returns the reasons it fails (empty = ok)."""
     want = "up" if plan["direction"] == "Buy" else "down"
@@ -161,6 +164,10 @@ def rule_breaks(plan, tr):
     way, det = tr[plan["symbol"]]["1h"]
     if way != want:
         why.append(f"against the 1H trend: {plan['symbol']} 1H is {way or 'unknown'} ({det})")
+    risk = abs(plan["entry"] - plan["sl"])
+    rr = abs(plan["tp1"] - plan["entry"]) / risk if risk else 0
+    if rr < MIN_R - 1e-9:
+        why.append(f"L29: TP1 is only {rr:.2f}R from entry")
     for other in W.SYMBOLS:
         way, det = tr[other]["15m"]
         if other != plan["symbol"] and way and way != want:

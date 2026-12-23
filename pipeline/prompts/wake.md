@@ -43,7 +43,7 @@ If no plan can pass both, write none for that index; L16 gives way.
    SL beyond the 15m swing that made the zone; TP1 per current rules (L29: just before the nearest swing, min 1.5R); `entry` = the zone's near edge (L27).
    The EA places no limit orders (L2): after price trades into the zone it enters at MARKET when a 5m candle closes back
    out (sell: below the bottom; buy: above the top), and cancels the plan if a 5m closes through the far side (L3).
-   It skips any rejection where TP1 is under 1.5R from the market price (L29).
+   L29 (min 1.5R) is checked on the plan's `entry`: a plan under 1.5R is removed. At fill the EA only skips under 1.0R.
    So the real fill is usually a bit worse than `entry`: keep zones tight and leave TP1 room. If 1.5R does not fit, skip the plan. Respect blackouts (no new entries 15:45–16:45).
    Write the JSON with the Edit/Write tool, valid JSON only. Do not copy it anywhere: the runner copies it to the EA folder.
 4. Rewrite `pipeline/data/watch_list.json` so its zones match the plans (same format as now:
