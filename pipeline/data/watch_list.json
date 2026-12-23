@@ -1,10 +1,17 @@
 {
  "_note": "TEST zones redrawn from Exness candles (no OANDA offset). Times SAST.",
- "updated_sast": "2026-12-23 10:05",
+ "updated_sast": "2026-12-23 10:08",
  "zones": [
-  {"id": "2026-12-23-US30m-A", "symbol": "US30m", "setup": "retest of broken 1H high", "dir": "Buy", "bottom": 49890, "top": 49920,
-   "created_sast": "2026-12-23 10:05", "expiry_sast": "2026-12-23 15:30", "note": "1H close above 49910; L17 ok"},
-  {"id": "2026-12-23-USTECm-A", "symbol": "USTECm", "setup": "pullback to 15m breakout pause", "dir": "Buy", "bottom": 27555, "top": 27585,
-   "created_sast": "2026-12-23 10:05", "expiry_sast": "2026-12-23 15:30", "note": "15m up; 1H still down, near-term only"}
+  {
+   "id": "2026-12-23-US30m-A",
+   "symbol": "US30m",
+   "setup": "retest of broken 1H high",
+   "dir": "Buy",
+   "bottom": 49890,
+   "top": 49920,
+   "created_sast": "2026-12-23 10:05",
+   "expiry_sast": "2026-12-23 15:30",
+   "note": "1H close above 49910; L17 ok"
+  }
  ]
 }

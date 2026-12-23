@@ -294,12 +294,15 @@ def build_row(pid, p, events, bars, now):
             why_missed = f"SL {num(sl)} traded at {hm(t(p['invalid']), day)} before the entry filled"
             story = f"Invalidated: price hit {num(p['invalid_price'])} at {hm(t(p['invalid']), day)}, past the SL {num(sl)}, with no fill."
         extra = skips + cancels + (["removed from plans before expiry"] if status == "Cancelled" and not cancels else [])
+        rule = jload(os.path.join(ROOT, "events", "rule_drops.json"), {}).get(pid)
+        if rule:
+            extra.append("hard rule: " + rule)
         if not ev:
             extra.append("no entry: rejection never closed")
         why_missed = "; ".join(x for x in [why_missed] + extra if x)
 
     zone = f"{num(p['zone'][0])}-{num(p['zone'][1])}" if p.get("zone") else "-"
-    row = [day.strftime("%d %b").lstrip("0"), start.strftime("%H:%M"), pid[11:].split("-")[0], pid.split("-")[-1],
+    row = [day.strftime("%d %b").lstrip("0"), start.strftime("%H:%M"), pid[11:].split("-")[0].rstrip("m"), pid.split("-")[-1],
            p["direction"], zone, p.get("why") or "-", num(entry), num(sl), num(tp1), num(tp2), num(round(risk, 1)),
            status, "" if r is None else f"{r:+.2f}", story, ea]
     move = None if after is None or closest is None else round(sign * (after - closest), 1)

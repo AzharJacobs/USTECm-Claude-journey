@@ -826,7 +826,7 @@
   },
   "2026-12-23-US30m-A": {
    "created": "2026-12-23 10:05",
-   "version": 0,
+   "version": 1,
    "symbol": "US30m",
    "direction": "Buy",
    "zone": [
@@ -848,7 +848,7 @@
   },
   "2026-12-23-USTECm-A": {
    "created": "2026-12-23 10:05",
-   "version": 0,
+   "version": 1,
    "symbol": "USTECm",
    "direction": "Buy",
    "zone": [
@@ -866,7 +866,8 @@
     "Buy",
     27585,
     27538
-   ]
+   ],
+   "removed": "2026-12-23 10:08"
   }
  },
  "events": {
@@ -8257,7 +8258,7 @@
    "row": [
     "23 Dec",
     "10:05",
-    "US30m",
+    "US30",
     "A",
     "Buy",
     "49890-49920",
@@ -8284,7 +8285,7 @@
    "row": [
     "23 Dec",
     "10:05",
-    "USTECm",
+    "USTEC",
     "A",
     "Buy",
     "27555-27585",
@@ -8294,7 +8295,7 @@
     "27665",
     "27750",
     "47",
-    "Planned",
+    "Cancelled",
     "",
     "No candles for this window.",
     "no orders"
@@ -8303,7 +8304,7 @@
    "closest": null,
    "short": null,
    "move": null,
-   "why": "no entry: rejection never closed",
+   "why": "removed from plans before expiry; hard rule: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00); no entry: rejection never closed",
    "final": false
   }
  },

@@ -321,3 +321,6 @@ L17: ok, both indices break up, no sells. Buy retests of 27448 / 49867 flips giv
 US30 1H closed 49946 above 49910 (01:00); 15m up. USTEC 15m up (27606, broke 27488 at 09:15), 1H still lower highs.
 L17: ok. USTEC 15m up (broke 27488/27583 area), US30 15m+1H up. No sells.
 Added buys: US30 49890-49920 (retest of broken high, TP1 50030 under 50055 = 2.4R); USTEC 27555-27585 (09:25-09:35 pause, TP1 27665 = 1.7R). Expiry 15:30. USTEC is near-term only (1H not up yet); both are a double bet (L5).
+
+## 2026-12-23 10:08 SAST — hard rules
+Removed 2026-12-23-USTECm-A: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00).

@@ -23,6 +23,11 @@ Do not read anything else.
    deep zones (L14: shallow zone now + deep zone for later). Be consistent from run to run, and say in
    each plan's `reason` why it is near or why a far plan is kept (e.g. "deep zone, L14"). Do not drop a
    valid deep zone only because it is far.
+**HARD RULES — every plan needs BOTH (the runner deletes any plan that fails; `bundle.json` > `trend` has the values):**
+- A. With the 1H trend = direction of that index's last 1H structure break. No plan against it, no exceptions.
+- B. L17/L21: no buy while the OTHER index's last 15m break is down (new 15m lows); no sell while it is up.
+If no plan can pass both, write none for that index; L16 gives way.
+
 2. **L17 check, every run, before writing plans.** For USTEC and for US30 state: is the 15m breaking structure
    up, down or neither (which swing, price, time)? If one index is breaking structure against the direction of a
    plan on the other index, skip that new plan or drop the existing one, and say why: in the `reason` of the

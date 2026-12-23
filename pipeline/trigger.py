@@ -26,6 +26,8 @@ LOCK = os.path.join(ROOT, "events", "claude.lock")
 LOG = os.path.join(ROOT, "logs", "trigger.log")
 PLANS = os.path.join(ROOT, "pipeline", "data", "plans.json")
 PROMPT = os.path.join(ROOT, "pipeline", "prompts", "wake.md")
+JOURNAL = os.path.join(ROOT, "journal", "pipeline_journal.md")
+DROPS = os.path.join(ROOT, "events", "rule_drops.json")   # plan id -> why the hard rules removed it
 DATA_DIR = W.DATA
 FMT = W.FMT
 
@@ -91,7 +93,8 @@ def acquire_lock():
 def prep_context(now, reason, events):
     os.makedirs(RUNNING, exist_ok=True)
     clean = [{k: v for k, v in e.items() if k != "_file"} for e in events]
-    json.dump({"now_sast": now.strftime(FMT), "reason": reason, "events": clean},
+    state = {s: {tf: f"{way} ({det})" for tf, (way, det) in v.items()} for s, v in trends().items()}
+    json.dump({"now_sast": now.strftime(FMT), "reason": reason, "trend": state, "events": clean},
               open(os.path.join(RUNNING, "bundle.json"), "w"), indent=1)
     lines = []
     for sym in W.SYMBOLS:
@@ -127,13 +130,74 @@ def run_claude(now, reason, events):
     return r.returncode, out, (r.stderr or "").strip(), denials
 
 
+def last_break(sym, tf, minutes, csv):
+    """("up"|"down", detail) of the latest structure break on closed candles; (None, ...) if there is none."""
+    brk = [e for e in W.swing_events(sym, W.load_bars(sym, csv), tf, minutes) if e["event"].startswith("structure_break_")]
+    if not brk:
+        return None, f"no {tf} break in the data"
+    e = brk[-1]
+    return ("up" if "_up_" in e["event"] else "down"), f"{e['detail']}, broke {e['time_sast'][5:16]}"
+
+
+def trends():
+    return {s: {"1h": last_break(s, "1h", 60, "H1"), "15m": last_break(s, "15m", 15, "M15")} for s in W.SYMBOLS}
+
+
+def rule_breaks(plan, tr):
+    """The hard rules every plan must pass. Returns the reasons it fails (empty = ok)."""
+    want = "up" if plan["direction"] == "Buy" else "down"
+    why = []
+    way, det = tr[plan["symbol"]]["1h"]
+    if way != want:
+        why.append(f"against the 1H trend: {plan['symbol']} 1H is {way or 'unknown'} ({det})")
+    for other in W.SYMBOLS:
+        way, det = tr[other]["15m"]
+        if other != plan["symbol"] and way and way != want:
+            why.append(f"L17/L21: {other} is breaking {way} on 15m ({det})")
+    return why
+
+
+def enforce_rules():
+    """Remove plans that fail the hard rules from plans.json and watch_list.json; journal why."""
+    d = json.load(open(PLANS, encoding="utf-8-sig"))
+    tr, drops = trends(), jload(DROPS, {})
+    keep, new = [], []
+    for pl in d["plans"]:
+        why = "; ".join(rule_breaks(pl, tr))
+        if not why:
+            keep.append(pl); drops.pop(pl["id"], None)
+            continue
+        if pl["id"] not in drops:
+            new.append((pl["id"], why))
+        drops[pl["id"]] = why
+    gone = {pl["id"] for pl in d["plans"]} - {pl["id"] for pl in keep}
+    if gone:
+        stamp = W.now_sast()
+        d["plans"], d["updated_sast"] = keep, f"{stamp:%Y-%m-%d %H:%M}"
+        json.dump(d, open(PLANS, "w", encoding="utf-8"), indent=1)
+        watch = jload(W.WATCH, None)
+        if watch:
+            watch["zones"] = [z for z in watch.get("zones", []) if z["id"] not in gone]
+            watch["updated_sast"] = d["updated_sast"]
+            json.dump(watch, open(W.WATCH, "w", encoding="utf-8"), indent=1)
+        for pid, why in new:
+            log.info("hard rule removed %s: %s", pid, why)
+        if new:
+            with open(JOURNAL, "a", encoding="utf-8") as f:
+                f.write(f"\n## {stamp:%Y-%m-%d %H:%M} SAST — hard rules\n"
+                        + "".join(f"Removed {pid}: {why}.\n" for pid, why in new))
+    json.dump(drops, open(DROPS, "w"), indent=1)
+
+
 def publish_plans():
-    """Validate plans.json and copy it to the EA folder."""
+    """Validate plans.json, apply the hard rules and copy it to the EA folder."""
     d = json.load(open(PLANS))
     assert isinstance(d.get("plans"), list), "plans.json needs a 'plans' list"
     for pl in d["plans"]:
         for k in ("id", "symbol", "direction", "zone", "entry", "sl", "tp1", "tp2", "lot", "expiry_sast", "reason"):
             assert k in pl, f"plan {pl.get('id')} missing {k}"
+    enforce_rules()
+    d = json.load(open(PLANS, encoding="utf-8-sig"))
     shutil.copyfile(PLANS, os.path.join(DATA_DIR, "plans.json"))
     try:                                            # queue this version now, before a later run can overwrite it
         import archiver

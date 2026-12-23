@@ -1,13 +1,28 @@
 {
- "updated_sast": "2026-12-23 10:05",
+ "updated_sast": "2026-12-23 10:08",
  "plans": [
-  {"id": "2026-12-23-US30m-A", "symbol": "US30m", "direction": "Buy", "zone": [49890, 49920],
-   "entry": 49920, "sl": 49872, "tp1": 50030, "tp2": 50080, "lot": 0.05, "expiry_sast": "2026-12-23 15:30",
+  {
+   "id": "2026-12-23-US30m-A",
+   "symbol": "US30m",
+   "direction": "Buy",
+   "zone": [
+    49890,
+    49920
+   ],
+   "entry": 49920,
+   "sl": 49872,
+   "tp1": 50030,
+   "tp2": 50080,
+   "lot": 0.05,
+   "expiry_sast": "2026-12-23 15:30",
    "reason": "1H closed above 49910 (01:00); retest of broken high 49890-49920, 26 pts below price; L17 ok, USTEC 15m also up",
-   "rules": ["L16", "L17", "L12", "L27", "L29"]},
-  {"id": "2026-12-23-USTECm-A", "symbol": "USTECm", "direction": "Buy", "zone": [27555, 27585],
-   "entry": 27585, "sl": 27538, "tp1": 27665, "tp2": 27750, "lot": 0.05, "expiry_sast": "2026-12-23 15:30",
-   "reason": "15m up since 09:00 breakout, pullback to 09:25-09:35 pause 27555-27585, 20 pts below price; 1H still lower-highs so near-term only; L17 ok, US30 up",
-   "rules": ["L16", "L17", "L27", "L29"]}
+   "rules": [
+    "L16",
+    "L17",
+    "L12",
+    "L27",
+    "L29"
+   ]
+  }
  ]
 }

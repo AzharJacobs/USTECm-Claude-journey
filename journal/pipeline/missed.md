@@ -26,3 +26,4 @@ Closest = nearest price while the plan was live. Move after = points it then wen
 | 22 Dec | 18:05 | US30 | L | Sell | 49852 | 49887.5 | touched | 58.1 | zone traded but no 5m rejection entry; entry 49852.0 already through the market; another setup is open on US30m; plan updated, orders replaced |
 | 23 Dec | 08:05 | US30 | A | Sell | 49855 | 49867.3 | touched | 11 | zone traded but no 5m rejection entry; removed from plans before expiry; no entry: rejection never closed |
 | 23 Dec | 08:05 | USTEC | A | Sell | 27458 | 27448.2 | 9.8 | 55.8 | price never reached entry; removed from plans before expiry; no entry: rejection never closed |
+| 23 Dec | 10:05 | USTEC | A | Buy | 27585 | - | - | - | removed from plans before expiry; hard rule: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00); no entry: rejection never closed |
