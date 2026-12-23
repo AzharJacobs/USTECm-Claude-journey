@@ -848,7 +848,7 @@
   },
   "2026-12-23-USTECm-A": {
    "created": "2026-12-23 10:05",
-   "version": 1,
+   "version": 2,
    "symbol": "USTECm",
    "direction": "Buy",
    "zone": [
@@ -8270,14 +8270,14 @@
     "48",
     "Planned",
     "",
-    "No candles for this window.",
+    "Traded through 49920 at 10:05, low 49899.4 at 10:05, but nothing filled.",
     "no orders"
    ],
    "r": null,
-   "closest": null,
-   "short": null,
+   "closest": 49899.4,
+   "short": -20.6,
    "move": null,
-   "why": "no entry: rejection never closed",
+   "why": "zone traded but no 5m rejection entry; no entry: rejection never closed",
    "final": false
   },
   "2026-12-23-USTECm-A": {
@@ -8297,14 +8297,14 @@
     "47",
     "Cancelled",
     "",
-    "No candles for this window.",
+    "Traded through 27585 at 10:05, low 27572.2 at 10:05, but nothing filled.",
     "no orders"
    ],
    "r": null,
-   "closest": null,
-   "short": null,
+   "closest": 27572.25,
+   "short": -12.8,
    "move": null,
-   "why": "removed from plans before expiry; hard rule: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00); no entry: rejection never closed",
+   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; hard rule: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00); no entry: rejection never closed",
    "final": false
   }
  },

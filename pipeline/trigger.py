@@ -27,6 +27,7 @@ LOG = os.path.join(ROOT, "logs", "trigger.log")
 PLANS = os.path.join(ROOT, "pipeline", "data", "plans.json")
 PROMPT = os.path.join(ROOT, "pipeline", "prompts", "wake.md")
 JOURNAL = os.path.join(ROOT, "journal", "pipeline_journal.md")
+NEWS = os.path.join(ROOT, "pipeline", "data", "news_today.json")   # extra no-entry window, one date
 DROPS = os.path.join(ROOT, "events", "rule_drops.json")   # plan id -> why the hard rules removed it
 DATA_DIR = W.DATA
 FMT = W.FMT
@@ -94,7 +95,7 @@ def prep_context(now, reason, events):
     os.makedirs(RUNNING, exist_ok=True)
     clean = [{k: v for k, v in e.items() if k != "_file"} for e in events]
     state = {s: {tf: f"{way} ({det})" for tf, (way, det) in v.items()} for s, v in trends().items()}
-    json.dump({"now_sast": now.strftime(FMT), "reason": reason, "trend": state, "events": clean},
+    json.dump({"now_sast": now.strftime(FMT), "reason": reason, "trend": state, "news_blackout": news_today(now), "events": clean},
               open(os.path.join(RUNNING, "bundle.json"), "w"), indent=1)
     lines = []
     for sym in W.SYMBOLS:
@@ -114,6 +115,10 @@ def run_claude(now, reason, events):
     prompt = open(PROMPT, encoding="utf-8").read() + (
         f"\n\n## This run\nNow: {now.strftime(FMT)} SAST. Reason: {reason}. "
         f"Wake events bundled: {len(events)} (see events/running/bundle.json).\n")
+    n = news_today(now)
+    if n:
+        prompt += (f"NEWS BLACKOUT today {n['blackout_start']}-{n['blackout_end']} SAST ({n.get('note', 'news')}): "
+                   "the EA takes no entries then. Do not count on a fill inside it.\n")
     cmd = [claude_exe(), "-p", "--model", "sonnet", "--permission-mode", "dontAsk",
            "--settings", os.path.join(ROOT, "pipeline", "trigger_settings.json"),
            "--strict-mcp-config", "--disable-slash-commands", "--no-session-persistence",
@@ -128,6 +133,12 @@ def run_claude(now, reason, events):
     except Exception:
         pass
     return r.returncode, out, (r.stderr or "").strip(), denials
+
+
+def news_today(now):
+    """Today's news blackout, or None."""
+    n = jload(NEWS, {})
+    return n if n.get("date") == f"{now:%Y-%m-%d}" else None
 
 
 def last_break(sym, tf, minutes, csv):
@@ -199,6 +210,8 @@ def publish_plans():
     enforce_rules()
     d = json.load(open(PLANS, encoding="utf-8-sig"))
     shutil.copyfile(PLANS, os.path.join(DATA_DIR, "plans.json"))
+    if os.path.exists(NEWS):
+        shutil.copyfile(NEWS, os.path.join(DATA_DIR, "news_today.json"))
     try:                                            # queue this version now, before a later run can overwrite it
         import archiver
         c = archiver.db()

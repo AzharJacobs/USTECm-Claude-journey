@@ -160,6 +160,17 @@ datetime ParseSast(string s)   // "YYYY-MM-DD HH:MM"
    return StringToTime(s);
 }
 
+// news_today.json: extra no-entry window for that date only (PCE, CPI, FOMC ...)
+bool InNewsBlackout(datetime sast)
+{
+   string txt = ReadAll(InpFolder + "\\news_today.json");
+   if(txt == "") return false;
+   string day = TimeToString(sast, TIME_DATE);
+   StringReplace(day, ".", "-");
+   if(GetStr(txt, "date") != day) return false;
+   return sast >= ParseSast(day + " " + GetStr(txt, "blackout_start")) && sast < ParseSast(day + " " + GetStr(txt, "blackout_end"));
+}
+
 // Reads plans.json into g_plans. Returns false if unreadable/unparseable (then nothing is cancelled).
 bool LoadPlans()
 {
@@ -818,7 +829,10 @@ void OnTimer()
    if(AccountInfoInteger(ACCOUNT_TRADE_MODE) != ACCOUNT_TRADE_MODE_DEMO) { Comment("PlanExecutor: NOT DEMO - stopped"); return; }
 
    datetime sast = SastNow();
-   bool blackout = InBlackout(sast);
+   bool news = InNewsBlackout(sast);
+   static bool lastNews = false;
+   if(news != lastNews) { Print(news ? "PlanExecutor: news blackout on, no new entries" : "PlanExecutor: news blackout over"); lastNews = news; }
+   bool blackout = InBlackout(sast) || news;                       // L24
    bool afterCut = PastCutoff(sast);
    g_parseOk = LoadPlans();
 

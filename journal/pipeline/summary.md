@@ -1,6 +1,6 @@
 # Pipeline summary
 
-Updated 2026-12-23 10:08 SAST.
+Updated 2026-12-23 10:11 SAST.
 
 Trades = filled and closed plans. A 0R trade counts as a trade, not a win or loss.
 
