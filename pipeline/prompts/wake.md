@@ -11,13 +11,20 @@ All times SAST (UTC+2). Candle files are Exness (server UTC+0): use `time_sast`.
 5. `events/info/*.json` with a `time_sast` in the last hour — context only.
 6. `events/running/candles.txt` — last hours of M5, M15, H1 for both symbols (already cut for you).
    Full files are in `F:\MT5 USTEC-US30\MetaTrader 5\MQL5\Files\USTEC_Pipeline\` if you need more.
+7. Used plan ids: Grep `journal/pipeline/journal.md` for today's rows (e.g. `^\| 24 Dec \|`). Column `Index` + the last
+   letter of column `ID` = the ids already used today; `Status` shows what happened to each.
 Do not read anything else.
+
+**PLAN IDS — never reuse one**, even after the plan filled, cancelled, expired, was invalidated or was removed. The EA
+ignores a new plan under an id that already filled. A new or re-armed setup always gets a new id: the next letter after
+the highest used today for that symbol (after Z: AA). Keep an id only for the same plan while its `Status` is `Planned`.
+A plan that already filled (`Open`, `Won`, `Lost`): never change its levels, and never copy the same setup to a new id.
 
 ## Do
 1. Draw or update zones from the Exness candles using the chart-read rules: nearest recent 15m/1H swing,
    zone 20–40 pts, 1H trend first, 15m must agree, at least one plan per index within ~60 pts of price.
    Drop zones that are expired, closed through (unless re-armed as sweep-reclaim) or invalidated.
-   Invalidated = price traded through a plan's SL before its entry filled: remove it. Re-arm that id only with
+   Invalidated = price traded through a plan's SL before its entry filled: remove it. Re-arm only as a new id, with
    new levels from new candles, never the old ones.
    L16: keep at least one plan per index within ~60 pts of price. Far plans may stay if they are valid
    deep zones (L14: shallow zone now + deep zone for later). Be consistent from run to run, and say in
@@ -33,7 +40,7 @@ If no plan can pass both, write none for that index; L16 gives way.
    plan on the other index, skip that new plan or drop the existing one, and say why: in the `reason` of the
    plans you keep on that index, and in the journal note (`L17: dropped <id>, <other index> broke <level> at HH:MM`).
    If no plan conflicts, write `L17: ok` with both states in the journal note. L16 never overrides L17.
-3. Write `pipeline/data/plans.json` (keep still-valid plans, same `id`; new ids `YYYY-MM-DD-SYMBOL-X`):
+3. Write `pipeline/data/plans.json` (keep still-valid plans, same `id`; new ids `YYYY-MM-DD-SYMBOL-X`, never a used one):
    ```
    {"updated_sast": "YYYY-MM-DD HH:MM", "plans": [
      {"id": "...", "symbol": "USTECm|US30m", "direction": "Buy|Sell", "zone": [bottom, top],
