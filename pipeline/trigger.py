@@ -133,6 +133,22 @@ def prep_context(now, reason, events):
     open(os.path.join(RUNNING, "candles.txt"), "w").write("\n".join(lines))
 
 
+def git_pull():
+    """Fast-forward to GitHub before a run (fresh db and rules). Never merges, stashes or overwrites local
+    changes; on any failure the run uses the local copy."""
+    try:
+        r = subprocess.run(["git", "-c", "pull.rebase=false", "-c", "merge.autostash=false", "pull", "--ff-only"],
+                           cwd=ROOT, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=60,
+                           stdin=subprocess.DEVNULL, env={**os.environ, "GIT_TERMINAL_PROMPT": "0", "GCM_INTERACTIVE": "never"},
+                           creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        if r.returncode:
+            log.warning("git pull failed, using the local copy: %s", " / ".join((r.stderr or r.stdout).split("\n"))[:300])
+        elif "Already up to date" not in r.stdout:
+            log.info("git pull: %s", " / ".join(r.stdout.split("\n"))[:200])
+    except Exception as ex:
+        log.warning("git pull failed, using the local copy: %s", ex)
+
+
 def claude_exe():
     return shutil.which("claude") or os.path.join(os.environ.get("APPDATA", ""), "npm", "claude.cmd")
 
@@ -274,6 +290,7 @@ def check(force=False):
     t0 = time.time()
     try:
         # events arriving mid-run stay in pending for the next run
+        git_pull()
         rc, out, err, denials = run_claude(now, reason, events)
         secs = time.time() - t0
         ok = rc == 0
