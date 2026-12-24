@@ -117,12 +117,28 @@ def write_memory():
         f.write("\n".join(out) + "\n")
 
 
-def prep_context(now, reason, events):
+def rearm_due(now, st):
+    """Plans the EA cancelled today on a 5m close through the zone (L3) that no planner run has checked yet."""
+    try:
+        results = json.load(open(os.path.join(DATA_DIR, "results.json"), encoding="utf-8-sig"))["results"]
+    except Exception as ex:
+        log.warning("results.json not read for re-arm check: %s", ex)
+        return []
+    seen, out = set(st.get("rearm_checked", [])), {}
+    for e in results:
+        if (e.get("status") == "skipped" and "(L3)" in (e.get("notes") or "") and e["plan_id"] not in seen
+                and e["time_sast"].startswith(now.strftime("%Y-%m-%d"))):
+            out[e["plan_id"]] = {"old_id": e["plan_id"], "symbol": e["symbol"], "direction": e["direction"],
+                                 "old_entry": e["entry_price"], "old_sl": e["sl"], "cancelled_sast": e["time_sast"][11:16]}
+    return list(out.values())
+
+
+def prep_context(now, reason, events, rearm=()):
     os.makedirs(RUNNING, exist_ok=True)
     write_memory()
     clean = [{k: v for k, v in e.items() if k != "_file"} for e in events]
     state = {s: {tf: f"{way} ({det})" for tf, (way, det) in v.items()} for s, v in trends().items()}
-    json.dump({"now_sast": now.strftime(FMT), "reason": reason, "trend": state, "news_blackout": news_today(now), "events": clean},
+    json.dump({"now_sast": now.strftime(FMT), "reason": reason, "trend": state, "news_blackout": news_today(now), "rearm_due": list(rearm), "events": clean},
               open(os.path.join(RUNNING, "bundle.json"), "w"), indent=1)
     lines = []
     for sym in W.SYMBOLS:
@@ -153,11 +169,15 @@ def claude_exe():
     return shutil.which("claude") or os.path.join(os.environ.get("APPDATA", ""), "npm", "claude.cmd")
 
 
-def run_claude(now, reason, events):
-    prep_context(now, reason, events)
+def run_claude(now, reason, events, rearm=()):
+    prep_context(now, reason, events, rearm)
     prompt = open(PROMPT, encoding="utf-8").read() + (
         f"\n\n## This run\nNow: {now.strftime(FMT)} SAST. Reason: {reason}. "
         f"Wake events bundled: {len(events)} (see events/running/bundle.json).\n")
+    if rearm:
+        prompt += ("RE-ARM CHECK due (L3 cancel): " + "; ".join(
+            f"{r['old_id']} {r['symbol']} {r['direction']} entry {r['old_entry']} SL {r['old_sl']}, cancelled {r['cancelled_sast']}"
+            for r in rearm) + ".\n")
     n = news_today(now)
     if n:
         prompt += (f"NEWS BLACKOUT today {n['blackout_start']}-{n['blackout_end']} SAST ({n.get('note', 'news')}): "
@@ -291,7 +311,8 @@ def check(force=False):
     try:
         # events arriving mid-run stay in pending for the next run
         git_pull()
-        rc, out, err, denials = run_claude(now, reason, events)
+        rearm = rearm_due(now, st)
+        rc, out, err, denials = run_claude(now, reason, events, rearm)
         secs = time.time() - t0
         ok = rc == 0
         note = ""
@@ -305,6 +326,7 @@ def check(force=False):
             for e in events:
                 shutil.move(e["_file"], os.path.join(DONE, os.path.basename(e["_file"])))
             st["last_run"] = now.strftime(FMT)
+            st["rearm_checked"] = (st.get("rearm_checked", []) + [r["old_id"] for r in rearm])[-100:]
             if reason == "daily":
                 st["last_daily"] = now.strftime("%Y-%m-%d")
         else:

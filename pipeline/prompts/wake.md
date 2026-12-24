@@ -35,13 +35,23 @@ A plan that already filled (`Open`, `Won`, `Lost`): never change its levels, and
 ## Do
 1. Draw or update zones from the Exness candles using the chart-read rules: nearest recent 15m/1H swing,
    zone 20–40 pts, 1H trend first, 15m must agree, at least one plan per index within ~60 pts of price.
-   Drop zones that are expired, closed through (unless re-armed as sweep-reclaim) or invalidated.
+   Drop zones that are expired, closed through (then see RE-ARM below) or invalidated.
    Invalidated = price traded through a plan's SL before its entry filled: remove it. Re-arm only as a new id, with
    new levels from new candles, never the old ones.
    L16: keep at least one plan per index within ~60 pts of price. Far plans may stay if they are valid
    deep zones (L14: shallow zone now + deep zone for later). Be consistent from run to run, and say in
    each plan's `reason` why it is near or why a far plan is kept (e.g. "deep zone, L14"). Do not drop a
    valid deep zone only because it is far.
+**RE-ARM after an L3 cancel** (`bundle.json` > `rearm_due`; check every id listed there, this run only):
+- Only if the 1H trend still agrees with the old direction (and rule B passes). Otherwise skip.
+- Plan the NEXT level beyond the broken zone: the next 15m swing or older flip (buy: lower; sell: higher). Not the
+  broken zone again.
+- Zone at most 20 pts wide; `entry` = near edge (L27); SL beyond the zone and its swing (L26); TP1 at the nearest swing
+  (L30). Under 1.5R: skip.
+- New id (never reuse). Start `reason` with `Re-arm of <old id>`.
+- Journal note: `Re-arm of <old id>: <new id>` or `Re-arm of <old id>: skipped, <why>`.
+This replaces the skill's sweep-reclaim re-arm for L3 cancels.
+
 **HARD RULES — every plan needs BOTH (the runner deletes any plan that fails; `bundle.json` > `trend` has the values):**
 - A. With the 1H trend = direction of that index's last 1H structure break. No plan against it, no exceptions.
 - B. L17/L21: no buy while the OTHER index's last 15m break is down (new 15m lows); no sell while it is up.
