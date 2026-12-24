@@ -8775,33 +8775,6 @@
    "why": "price never reached entry; removed from plans before expiry; no entry: rejection never closed",
    "final": true
   },
-  "2026-12-23-USTECm-A@2026-12-23 10:05": {
-   "day": "2026-12-23",
-   "row": [
-    "23 Dec",
-    "10:05",
-    "USTEC",
-    "1223-1005-A",
-    "Buy",
-    "27555-27585",
-    "15m up since 09:00 breakout, pullback to 09:25-09:35 pause 27555-27585, 20 pts below price; 1H still lower-highs so near-term only; L17 ok, US30 up",
-    "27585",
-    "27538",
-    "27665",
-    "27750",
-    "47",
-    "Cancelled",
-    "",
-    "Traded through 27585 at 10:05, low 27572.2 at 10:05, but nothing filled. Then ran to 27946.5 (+7.7R from entry).",
-    "no orders"
-   ],
-   "r": null,
-   "closest": 27572.25,
-   "short": -12.8,
-   "move": 374.2,
-   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; no entry: rejection never closed",
-   "final": true
-  },
   "2026-12-23-USTECm-A@2026-12-23 16:12": {
    "day": "2026-12-23",
    "row": [
@@ -8882,6 +8855,33 @@
    "move": null,
    "why": "",
    "final": false
+  },
+  "2026-12-23-USTECm-A@2026-12-23 10:05": {
+   "day": "2026-12-23",
+   "row": [
+    "23 Dec",
+    "10:05",
+    "USTEC",
+    "1223-1005-A",
+    "Buy",
+    "27555-27585",
+    "15m up since 09:00 breakout, pullback to 09:25-09:35 pause 27555-27585, 20 pts below price; 1H still lower-highs so near-term only; L17 ok, US30 up",
+    "27585",
+    "27538",
+    "27665",
+    "27750",
+    "47",
+    "Cancelled",
+    "",
+    "Traded through 27585 at 10:05, low 27572.2 at 10:05, but nothing filled. Then ran to 27946.5 (+7.7R from entry).",
+    "no orders"
+   ],
+   "r": null,
+   "closest": 27572.25,
+   "short": -12.8,
+   "move": 374.2,
+   "why": "zone traded but no 5m rejection entry; removed from plans before expiry; hard rule: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00); no entry: rejection never closed",
+   "final": true
   }
  },
  "reviewed": {
@@ -9039,7 +9039,8 @@
     "expiry": "2026-12-23 15:30",
     "why": "15m up since 09:00 breakout, pullback to 09:25-09:35 pause 27555-27585, 20 pts below price; 1H still lower-highs so near-term only; L17 ok, US30 up",
     "created": "2026-12-23 10:05",
-    "removed": "2026-12-23 10:08"
+    "removed": "2026-12-23 10:08",
+    "rule": "against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00)"
    },
    {
     "symbol": "USTECm",
