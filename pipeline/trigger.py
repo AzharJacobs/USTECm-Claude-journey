@@ -11,7 +11,7 @@ After a good run: validate + copy plans.json to the data folder (pipeline/config
   python pipeline/trigger.py --once   one check, then exit
   python pipeline/trigger.py --force  run Claude now (reason "manual") even if nothing is due
 """
-import argparse, glob, json, logging, os, shutil, subprocess, sys, time
+import argparse, glob, json, logging, os, shutil, sqlite3, subprocess, sys, time
 from datetime import datetime, timedelta, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -29,6 +29,14 @@ PROMPT = os.path.join(ROOT, "pipeline", "prompts", "wake.md")
 JOURNAL = os.path.join(ROOT, "journal", "pipeline_journal.md")
 NEWS = os.path.join(ROOT, "pipeline", "data", "news_today.json")   # extra no-entry window, one date
 DROPS = os.path.join(ROOT, "events", "rule_drops.json")   # plan id -> why the hard rules removed it
+MEMORY_DB = os.path.join(ROOT, "db", "journal.db")   # read before every run (CLAUDE.md "Every run")
+MEMORY = (
+    ("All lessons (v_lessons)", "SELECT * FROM v_lessons"),
+    ("Ideas Testing/Promising (v_ideas_live)", "SELECT * FROM v_ideas_live"),
+    ("Last 15 missed moves (v_missed_recent)", "SELECT * FROM v_missed_recent"),
+    ("Last 3 reviews", "SELECT * FROM reviews ORDER BY row DESC LIMIT 3"),
+    ("Past Lost trades (v_claude_trades)", "SELECT * FROM v_claude_trades WHERE status='Lost'"),
+)
 DATA_DIR = W.DATA
 FMT = W.FMT
 
@@ -91,8 +99,27 @@ def acquire_lock():
         return False
 
 
+def write_memory():
+    """Query the journal database into events/running/memory.md. Any failure stops the run: no plans without it."""
+    con = sqlite3.connect(f"file:{MEMORY_DB.replace(os.sep, '/')}?mode=ro", uri=True)
+    try:
+        out = []
+        for title, query in MEMORY:
+            cur = con.execute(query)
+            cols = [d[0] for d in cur.description]
+            rows = cur.fetchall()
+            out.append(f"## {title}: {len(rows)} rows")
+            out += ["- " + " | ".join(f"{c}: {v}" for c, v in zip(cols, r) if v not in (None, "") and c != "row")
+                    .replace("\n", " ") for r in rows]
+    finally:
+        con.close()
+    with open(os.path.join(RUNNING, "memory.md"), "w", encoding="utf-8") as f:
+        f.write("\n".join(out) + "\n")
+
+
 def prep_context(now, reason, events):
     os.makedirs(RUNNING, exist_ok=True)
+    write_memory()
     clean = [{k: v for k, v in e.items() if k != "_file"} for e in events]
     state = {s: {tf: f"{way} ({det})" for tf, (way, det) in v.items()} for s, v in trends().items()}
     json.dump({"now_sast": now.strftime(FMT), "reason": reason, "trend": state, "news_blackout": news_today(now), "events": clean},

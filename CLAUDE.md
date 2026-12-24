@@ -19,6 +19,20 @@ The chat forward test runs until 25 Dec 2026 (go/no-go by then). Build the pipel
 - **State:** local JSON files on the PC (no Supabase).
 - **Market data:** MT5 candle files from Exness (no TradingView).
 
+## Every run (any run that makes or changes plans)
+Before writing `plans.json`, query and read:
+1. `current_rules.md`
+2. `v_lessons` (all lessons)
+3. `v_ideas_live` (Testing / Promising ideas)
+4. `v_missed_recent` (last 15 missed moves)
+5. The last 3 rows of `reviews`
+6. `skills/chart-read-forward-test/SKILL.md` (planning rules + pattern check)
+
+2–5 are views/tables in `db/journal.db` (see `db/README.md`). Then pattern-check every plan against the lessons, the
+missed rows and past Lost trades (`v_claude_trades where status='Lost'`), and write the match in the plan's "why",
+e.g. `Pattern check: L31 -> zone at 60% of the NY leg`. Where the skill differs from `current_rules.md`, the rules win.
+The trigger does the queries itself and hands Claude the result in `events/running/memory.md`.
+
 ## Folder layout
 | Path | What |
 |---|---|
@@ -26,6 +40,7 @@ The chat forward test runs until 25 Dec 2026 (go/no-go by then). Build the pipel
 | `current_rules.md` | Active rules (1 page) |
 | `HANDOFF.md` | Full background from the chat phase |
 | `journal/` | Trades, lessons, ideas, missed, reviews |
+| `db/` | `journal.db`: the chat's Claude Sheet as SQLite |
 | `skills/chart-read-forward-test/` | Daily routine, scoring, auto-reviews |
 | `ea/` | MT5 EAs (ChartReadEA v1–v3, NYMomentum v2) |
 | `pipeline/` | Watcher + runner scripts (to build) |
