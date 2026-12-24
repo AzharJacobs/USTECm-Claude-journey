@@ -1,6 +1,7 @@
 """Pipeline journal: journal/pipeline/ (kept apart from the chat journal).
 
-One row per plan (both legs). Sources: pipeline/data/plans.json, results.json, Supabase plans/results, M5 candles.
+One row per plan (both legs). Claude reuses plan ids, so a row is one "life" of an id (ID = MMDD-HHMM-letter).
+Sources: pipeline/data/plans.json, results.json, Supabase plans/results, M5 candles.
 journal.md, missed.md, summary.md are rebuilt from store.json; reviews.md and lessons.md get one
 end-of-day block at 22:00 SAST (a Claude run that only returns text; it gets no write tools).
 Read-only for everything else: it never touches the EA, the watcher, the archiver or current_rules.md.
@@ -20,10 +21,11 @@ import archiver as A
 OUT = os.path.join(ROOT, "journal", "pipeline")
 STORE = os.path.join(OUT, "store.json")
 REVIEW_AT = (22, 0)
+LIVES_FROM = "2026-12-23"                   # older days keep their one-row-per-id history
 FMT = "%Y-%m-%d %H:%M"
 log = logging.getLogger("journal")
 
-COLS = ["Date", "Time", "Index", "Setup", "Direction", "Zone", "Why", "Entry", "SL", "TP1", "TP2", "Risk",
+COLS = ["Date", "Time", "Index", "ID", "Direction", "Zone", "Why", "Entry", "SL", "TP1", "TP2", "Risk",
         "Status", "Result R", "What happened", "EA result"]
 
 
@@ -59,14 +61,79 @@ def merge_plan(store, pid, version, levels, status, when):
         p.pop("removed", None)
 
 
+# ---------- lives: one row per use of a plan id ----------
+def same_levels(a, b):
+    return all(a.get(k) == b.get(k) for k in ("direction", "entry", "sl"))
+
+
+def new_life(life, levels):
+    """A new plan under an old id: other direction, or back after removal with other levels."""
+    return (life is None or life.get("direction") != levels["direction"]
+            or bool(life.get("removed")) and not same_levels(life, levels))
+
+
+def keep_life(store, pid, seen):
+    """Merge a life into the stored ones (matched by start time, else by levels)."""
+    lives = store["lives"].setdefault(pid, [])
+    old = next((x for x in lives if x["created"] == seen["created"]), None) or \
+        next((x for x in lives if same_levels(x, seen)), None)
+    if old is None:
+        lives.append(dict(seen))
+    else:
+        first = min(old["created"], seen["created"])
+        old.update(seen, created=first)
+        if "removed" not in seen:
+            old.pop("removed", None)
+    lives.sort(key=lambda x: x["created"])
+
+
+def archived_lives(store, versions):
+    """Rebuild the lives of each id from every archived version (Supabase plans, ordered by version)."""
+    built = {}
+    for pid, levels, status, when in versions:
+        if pid[:10] < LIVES_FROM or not when:
+            continue
+        lives = built.setdefault(pid, [])
+        life = lives[-1] if lives else None
+        if status == "removed":
+            if life:
+                life["removed"] = when
+            continue
+        if new_life(life, levels):
+            lives.append(dict(levels, created=when))
+        else:
+            life.update(levels)
+            life.pop("removed", None)
+    for pid, lives in built.items():
+        for life in lives:
+            keep_life(store, pid, life)
+
+
+def split_events(lives, events):
+    """Each event of one id to its life: by ticket first, else the latest life with the same SL."""
+    out, tickets = [[] for _ in lives], {}
+    for e in sorted(events, key=lambda e: (e["time_sast"], e["event_id"])):
+        i = tickets.get(e.get("ticket")) if e.get("ticket") else None
+        if i is None:
+            born = [n for n, x in enumerate(lives) if t(x["created"]) <= t(e["time_sast"])] or [0]
+            i = ([n for n in born if lives[n].get("sl") == e.get("sl")] or born)[-1]
+            if e.get("ticket"):
+                tickets[e["ticket"]] = i
+        out[i].append(e)
+    return out
+
+
 def collect(store, now):
     try:
+        versions = []
         for r in supabase("plans?select=*&order=plan_id,version"):
             z = [r["zone_low"], r["zone_high"]] if r.get("zone_low") is not None else None
             levels = dict(symbol=r["symbol"], direction=r["direction"], zone=z, entry=r["entry"], sl=r["sl"], tp1=r["tp1"],
                           tp2=r["tp2"], expiry=(r.get("expiry_sast") or "").replace("T", " ")[:16] or None, why=r.get("reason"))
             when = (r.get("created_sast") or "").replace("T", " ")[:16] or None
             merge_plan(store, r["plan_id"], r["version"], levels, r["status"], when)
+            versions.append((r["plan_id"], levels, r["status"], when))
+        archived_lives(store, versions)
         for r in supabase("results?select=*&order=time_sast"):
             r["status"] = r.get("event") or r.get("status")
             for k in ("time_sast", "open_sast", "close_sast"):
@@ -88,9 +155,25 @@ def collect(store, now):
         p.pop("removed", None)
         p.update(symbol=x["symbol"], direction=x["direction"], zone=x.get("zone"), entry=x["entry"], sl=x["sl"],
                  tp1=x["tp1"], tp2=x["tp2"], expiry=x.get("expiry_sast"), why=x.get("reason"))
+        if x["id"][:10] >= LIVES_FROM:
+            lives = store["lives"].get(x["id"], [])
+            life = lives[-1] if lives else None
+            levels = {k: p[k] for k in ("symbol", "direction", "zone", "entry", "sl", "tp1", "tp2", "expiry", "why")}
+            if new_life(life, levels):
+                keep_life(store, x["id"], dict(levels, created=stamp))
+            else:
+                life.update(levels)
+                life.pop("removed", None)
     for pid, p in store["plans"].items():
         if pid not in live and not p.get("removed"):
             p["removed"] = stamp
+    for pid, lives in store["lives"].items():
+        for i, life in enumerate(lives):
+            if not life.get("removed"):
+                if i + 1 < len(lives):
+                    life["removed"] = lives[i + 1]["created"]
+                elif pid not in live:
+                    life["removed"] = stamp
 
 
 # ---------- invalidation: SL traded before the entry filled ----------
@@ -180,7 +263,7 @@ def hm(d, ref):
     return d.strftime("%H:%M") if d.date() == ref.date() else d.strftime("%d %b %H:%M")
 
 
-def build_row(pid, p, events, bars, now):
+def build_row(pid, p, events, bars, now, rule=None):
     day = datetime.strptime(pid[:10], "%Y-%m-%d")
     buy = p["direction"] == "Buy"
     sign = 1 if buy else -1
@@ -294,7 +377,6 @@ def build_row(pid, p, events, bars, now):
             why_missed = f"SL {num(sl)} traded at {hm(t(p['invalid']), day)} before the entry filled"
             story = f"Invalidated: price hit {num(p['invalid_price'])} at {hm(t(p['invalid']), day)}, past the SL {num(sl)}, with no fill."
         extra = skips + cancels + (["removed from plans before expiry"] if status == "Cancelled" and not cancels else [])
-        rule = jload(os.path.join(ROOT, "events", "rule_drops.json"), {}).get(pid)
         if rule:
             extra.append("hard rule: " + rule)
         if not ev:
@@ -302,7 +384,8 @@ def build_row(pid, p, events, bars, now):
         why_missed = "; ".join(x for x in [why_missed] + extra if x)
 
     zone = f"{num(p['zone'][0])}-{num(p['zone'][1])}" if p.get("zone") else "-"
-    row = [day.strftime("%d %b").lstrip("0"), start.strftime("%H:%M"), pid[11:].split("-")[0].rstrip("m"), pid.split("-")[-1],
+    row = [day.strftime("%d %b").lstrip("0"), start.strftime("%H:%M"), pid[11:].split("-")[0].rstrip("m"),
+           f"{start:%m%d-%H%M}-{pid.split('-')[-1]}",
            p["direction"], zone, p.get("why") or "-", num(entry), num(sl), num(tp1), num(tp2), num(round(risk, 1)),
            status, "" if r is None else f"{r:+.2f}", story, ea]
     move = None if after is None or closest is None else round(sign * (after - closest), 1)
@@ -346,7 +429,7 @@ def render(rows):
               for x in rows if x["row"][12] in ("Not triggered", "Cancelled", "Invalidated")]
     write("missed.md", "# Missed: plans that never filled\n\n"
           "Closest = nearest price while the plan was live. Move after = points it then went the plan's way (same day).\n\n"
-          + table(["Date", "Time", "Index", "Setup", "Direction", "Entry", "Closest", "Short by", "Move after", "Why"], missed) + "\n")
+          + table(["Date", "Time", "Index", "ID", "Direction", "Entry", "Closest", "Short by", "Move after", "Why"], missed) + "\n")
     head = ["Trades", "Won", "Lost", "Win %", "Total R", "R/trade", "Plans", "Not triggered"]
     days, idx = sorted({x["day"] for x in rows}), ["USTEC", "US30"]
     body = f"# Pipeline summary\n\nUpdated {W.now_sast().strftime(FMT)} SAST.\n\nTrades = filled and closed plans. A 0R trade counts as a trade, not a win or loss.\n\n## By day\n\n"
@@ -361,16 +444,43 @@ def update():
     os.makedirs(OUT, exist_ok=True)
     now = W.now_sast()
     store = jload(STORE, {"plans": {}, "events": {}, "rows": {}, "reviewed": {}})
+    store.setdefault("lives", {})
     collect(store, now)
     bars = {s: W.load_bars(s, "M5") for s in W.SYMBOLS}
     invalidate(store, bars, now)
+    drops = jload(os.path.join(ROOT, "events", "rule_drops.json"), {})
+    for key, x in list(store["rows"].items()):
+        if key[:10] >= LIVES_FROM and "@" not in key:       # row from before lives: rebuilt below
+            del store["rows"][key]
+        elif len(x["row"][3]) <= 2:                         # older rows: letter -> ID
+            x["row"][3] = f"{x['day'][5:7]}{x['day'][8:10]}-{x['row'][1].replace(':', '')}-{x['row'][3]}"
     for pid, p in store["plans"].items():
         old = store["rows"].get(pid)
         b = bars.get(p.get("symbol"))
-        if old and old.get("final"):                       # frozen: the candle CSVs only keep ~2 days
+        if pid[:10] >= LIVES_FROM or (old and old.get("final")):   # frozen: the candle CSVs only keep ~2 days
             continue
         if b and p.get("entry") is not None:
-            store["rows"][pid] = build_row(pid, p, store["events"].values(), b, now)
+            store["rows"][pid] = build_row(pid, p, store["events"].values(), b, now, drops.get(pid))
+    for pid, lives in store["lives"].items():
+        state = store["plans"].get(pid, {})
+        events = [e for e in store["events"].values() if e["plan_id"] == pid]
+        for i, (life, mine) in enumerate(zip(lives, split_events(lives, events))):
+            last = i + 1 == len(lives)
+            if state.get("levels") == [life.get("direction"), life.get("entry"), life.get("sl")]:
+                for k in ("invalid", "invalid_price", "closed_through"):
+                    if state.get(k):
+                        life[k] = state[k]
+            if any(e["status"] == "skipped" and "(L3)" in (e.get("notes") or "") for e in mine):
+                life["closed_through"] = True
+            if last and drops.get(pid):
+                life["rule"] = drops[pid]
+            key = f"{pid}@{life['created']}"
+            old = store["rows"].get(key)
+            b = bars.get(life.get("symbol"))
+            if old and old.get("final"):
+                continue
+            if b and life.get("entry") is not None:
+                store["rows"][key] = build_row(pid, life, mine, b, now, life.get("rule"))
     rows = sorted(store["rows"].values(), key=lambda x: (x["day"], x["row"][1], x["row"][2], x["row"][3]))
     render(rows)
     write("store.json", json.dumps(store, indent=1))

@@ -48,3 +48,24 @@
 - Limit the number of sell fills in one 15m leg of a fall. Take the first one only, and skip the retests until a new 15m lower high forms.
 - Keep a hard cap of one fill per index at a time, and one per 30 min across both indices (L5).
 - Add a check that stops a fill when the 15m is up.
+
+## 2026-12-23 (written 2026-12-23 22:01 SAST)
+
+**Wins:** One win. US30 D buy (zone 49985-50015) filled at 14:50 at 50024.6. TP1 50090 hit at 15:31 for +1.10R on half. The runner was stopped at entry at 15:32. Result: +0.55R. The setup was good: 1H up, 15m up, USTEC agreed, and the plan was the nearest to price.
+
+**Losses:** None. No stop-outs.
+
+**Misses:** Six of seven plans did not fill, and all of them went the right way.
+- USTEC A sell (08:05): price bounced to 27448.2, 9.8 pts short of 27458. Then it fell to 27392.5 (+1.5R). Same pattern as 21–22 Dec: the entry sits too deep.
+- US30 A buy (08:05): the plan was stale. Price hit 49873.5 at 17:15 and passed the SL with no fill. The 17:20 skip was correct.
+- US30 A buy (10:05): price reached 49874.4 and the 5m closed through the zone. Then it ran to 50116.5 (+4.1R).
+- US30 B buy (10:35): the low was 49863.4. It skipped twice for "R too low", then ran +5.5R.
+- US30 C buy (11:20): price traded through 49980 at 11:25, and the low came at 15:40. It skipped for "R too low", then ran +3.0R.
+- USTEC sell (10:05): it was invalidated at 16:40 when price hit 27715.9, past the SL. USTEC rose for hours against a "1H+15m down" plan, so the trend read was wrong.
+
+The main cause is the new L29 1.5R floor. TP1 sits under the nearest swing high (about 50050), so R from the near edge is often below 1.5. That filter blocked B, C and D's first try, while the trend was strongly up. US30 ran +3R to +5.5R without us.
+
+**Change:** 
+1. Add a trend-day exception to the R floor. On a strong 1H and 15m up day, with TP1 under 1.5R, let TP2 set the R, or let the plan wait for a deeper entry. Do not skip it outright.
+2. Re-check plan direction at each 1H close. The USTEC sell stayed armed while USTEC rose about 120 pts, and it should have been dropped earlier.
+3. Make the plan expire when price moves more than 1.5× the zone away. The 08:05 plans stayed alive for 9 hours.
