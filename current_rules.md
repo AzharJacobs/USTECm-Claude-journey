@@ -11,7 +11,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L31; there is no L6). Times 
 ## Plan
 - At least one plan per index within ~60 pts of price. (L16)
 - Trend day before NY: keep a shallow zone + a deep zone (deep only after 16:45). (L7, L14)
-- Zone closed through: re-arm as sweep-reclaim; plan continuations on trend days; check again at 16:50. (L15)
+- Zone closed through (L3 cancel): if the 1H trend still agrees, re-arm at the next level beyond it (≤ 20 pts wide, near edge, TP1 ≥ 1.5R, new ID). If the 1H turned, a broken zone flips to an opposite retest zone. Plan continuations on trend days; check again at 16:50. (L15, updated 24 Dec)
 - Indices diverging: follow the one breaking structure; no buy on one while the other breaks down (and no sell while it breaks up). Check the other index before EVERY plan. Confirmed 22 Dec. (L17, L21)
 - Tight morning + 14:30 data: plans both sides (range top only with rejection, or the breakout retest). No range trade 30 min before. (L20)
 
