@@ -89,3 +89,9 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 - 15:30 data spike/dump, then NY rally +245 inside blackout. USTEC 1H flipped up.
 - USTEC C (L31 60% pullback) filled at 27,605, +1.5R, SL trailed to +0.4R. L31 depth worked on its first test.
 - Running: 41 scored, 28W / 12L, +45.7R (+1.11R/trade), ~+$224. 4 more for the 45 bar.
+
+## 24 Dec (to 16:55)
+- USTEC C (23 Dec) closed +3.0R. US30 A +0.8R: TP1 hit, runner stopped at entry by a 6-pt pre-NY dip at 16:25, then +175 pts. 2nd case for I8 (looser runner trail) + I20.
+- USTEC A cancelled (never pulled back; broke up at 12:05).
+- NY: both indices spiked up again. L31-mirror retest buys set for both (until 19:30, early close).
+- Running: 43 trades, 31W / 12L, +49.5R (+1.15R/trade), ~+$241. 2 more for the 45 bar.
