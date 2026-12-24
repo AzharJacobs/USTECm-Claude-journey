@@ -30,3 +30,12 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 
 ## I19 (23 Dec)
 Overnight range + plans set before 09:00: wait for the 09:00 Europe open to show direction before arming. 23 Dec: both pre-09:00 sells invalidated by the open breakout. Track.
+
+## I17 (18 Dec)
+NY trend-day exception: on a strong trend day (1H + 15m aligned, 2+ wins already), allow a NY-open entry at a plan zone from 16:30 if a rejection candle closes; keep the 15:45-16:45 blackout on range / news-reversal days. Testing.
+
+## I18 (18 Dec, extended 23 Dec)
+Day-high (low) breakout retest: if price breaks the day high at the NY open, plan a retest buy of that high from 16:45. 23 Dec variant: on news days, if the data dump makes a higher low and the NY open breaks the range high, plan the retest buy right after 16:45. Testing.
+
+## I20 (24 Dec)
+Trend-day runner: when both indices trend the same way on the 1H, don't close the runner at TP2; trail it under each new 15m higher low (above each lower high for sells). Normal days keep fixed TP2. 23 Dec: would have added ~+2-4R (USTEC 27,780 -> 28,000, US30 49,960 -> 50,310). Testing.
