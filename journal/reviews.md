@@ -95,3 +95,18 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 - USTEC A cancelled (never pulled back; broke up at 12:05).
 - NY: both indices spiked up again. L31-mirror retest buys set for both (until 19:30, early close).
 - Running: 43 trades, 31W / 12L, +49.5R (+1.15R/trade), ~+$241. 2 more for the 45 bar.
+
+## FINAL forward-test review — 25 Dec (26 Nov – 24 Dec)
+| Check | Result | Bar | Verdict |
+|---|---|---|---|
+| Trades | 43 (160 plans, 27% triggered) | 45–55 | Miss by 2 |
+| Win rate / avg R | 31W 12L (72%), +1.15R/trade, +49.5R total (~+$232 at 2×0.05) | ≥ +0.3R | Pass |
+| Max losing run | −2.0R (2 in a row); max drawdown −2.0R | ≤ 6R | Pass |
+| Weeks | +3.3, +6.1, +6.9, +16.7, +16.5R | all profitable | Pass |
+
+Caveats: hand-scored from OANDA charts (no spread/slippage; Exness prices differ); pipeline EA not yet proven to match the chat on demo; low trigger rate.
+
+**Decision: GO for January, with conditions**
+1. First 1–2 weeks of January: pipeline on DEMO must reach 10+ trades at ≥ +0.3R/trade.
+2. Then live at test size 2×0.05 (not 0.1).
+3. Stop and review at −6R or 4 losses in a row.

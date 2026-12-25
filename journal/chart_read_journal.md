@@ -179,10 +179,10 @@ at TP1 half closed + stop to entry; Result R = 0.5 x TP1 R + 0.5 x (TP2 R or run
 | 23 Dec | 17:04 | USTEC | C | Buy | 27,590-27,605 | 27,605 | 27,555 | 27,735 | 27,780 | Won | +3.0 | L31 (mirror) 60% pullback of NY spike. Filled ~17:20 (low 27,578). TP1 ~18:45 (+2.6R half), TP2 ~19:00 (+3.5R half). Ran on to 28,000. |
 | 24 Dec | 09:15 | USTEC | A | Buy | 27,815-27,830 | 27,830 | 27,795 | 27,910 | 27,940 | Cancelled |  | Low after plan 27,890; 12:05 broke 27,945 range high -> stale. Breakout retest skipped (TP1 < 1.5R). |
 | 24 Dec | 09:15 | US30 | A | Buy | 50,240-50,255 | 50,255 | 50,225 | 50,300 | 50,340 | Won | +0.8 | Filled ~10:30. TP1 14:20 (+1.5R half). 16:25 pre-NY dip to ~50,249 stopped the runner at entry by 6 pts, then NY spike to 50,430 (I8, L24). |
-| 24 Dec | 16:52 | USTEC | B | Buy | 27,990-28,005 | 28,005 | 27,960 | 28,080 | 28,120 | Planned |  | L31 mirror retest. No pullback by 18:46 (ran to 28,135). Live to 19:30. |
-| 24 Dec | 16:52 | US30 | B | Buy | 50,315-50,330 | 50,330 | 50,290 | 50,420 | 50,460 | Planned |  | L31 mirror retest. No pullback by 18:46 (ran to 50,555). Live to 19:30. |
+| 24 Dec | 16:52 | USTEC | B | Buy | 27,990-28,005 | 28,005 | 27,960 | 28,080 | 28,120 | Not triggered |  | Low before 19:30 expiry ~28,033. Runaway NY leg. |
+| 24 Dec | 16:52 | US30 | B | Buy | 50,315-50,330 | 50,330 | 50,290 | 50,420 | 50,460 | Not triggered |  | Lowest after plan ~50,450. Runaway NY leg. |
 
-## Summary (24 Dec, 16:55 SAST)
+## Summary (FINAL, 25 Dec)
 
 | Who | Trades | Won | Lost | Total R | Avg R/trade |
 |---|---|---|---|---|---|
