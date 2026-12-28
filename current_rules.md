@@ -1,6 +1,6 @@
 # Current rules (active only)
 
-Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L31; there is no L6). Times SAST.
+Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L32; there is no L6). Times SAST.
 
 ## Read
 - Every morning: check the news calendar, then 1H (trend + zones: rejected prior-day spikes, last swing), 15m (trend + swings), 5m (entry). (L20, L23)
@@ -14,6 +14,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L31; there is no L6). Times 
 - Zone closed through (L3 cancel): if the 1H trend still agrees, re-arm at the next level beyond it (≤ 20 pts wide, near edge, TP1 ≥ 1.5R, new ID). If the 1H turned, a broken zone flips to an opposite retest zone. Plan continuations on trend days; check again at 16:50. (L15, updated 24 Dec)
 - Indices diverging: follow the one breaking structure; no buy on one while the other breaks down (and no sell while it breaks up). Check the other index before EVERY plan. Confirmed 22 Dec. (L17, L21)
 - Tight morning + 14:30 data: plans both sides (range top only with rejection, or the breakout retest). No range trade 30 min before. (L20)
+- Overnight range at 08:30: don't arm range-edge plans before 09:00. After the 09:00 open breaks the range, plan the retest of the broken edge, with the 1H trend. (L32, from I19; missed 23 + 28 Dec)
 
 ## Enter
 - Trade with the 1H trend; 15m must agree **at entry**. No buys while 15m is down, no sells while it is up. (L16, L23)

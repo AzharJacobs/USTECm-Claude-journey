@@ -38,3 +38,6 @@ L-numbers match HANDOFF.md and current_rules.md (there is no L6).
 | L27 note | 22 Dec | L27 review: inside-zone entries are dropped for good (near edge stays). Not fully settled: pipeline USTEC E and C missed by 9-10 pts even at the near edge, then price ran our way. That is zone depth, not entry. Fix: on continuation/re-arm plans, the zone's near edge = the latest 5m pause high/low (I16). Re-check after 5 more plans. | 22 Dec pipeline USTEC C, E |
 | L17/L21 note | 22 Dec | Confirmed again: with USTEC breaking down, chat skipped US30 buys and flipped to a sell; pipeline kept buying US30 and lost -1R. Pipeline must check the other index before every buy/sell. | 22 Dec pipeline US30 |
 | L31 | 22 Dec | L31: After a fast NY-open flush (150+ pts in < 30 min), the first bounce retraces deep (60-80% of the flush leg). Plan the retest sell (buy) at 60-80% of the flush with SL just past the NY spike high (low), not at the latest 5m pause. I16 'latest pause' is for steady trends only. | 22 Dec USTEC E + US30 G |
+
+## L32 (28 Dec)
+When there's an overnight range at 08:30 -> don't arm range-edge plans before 09:00. After the 09:00 open breaks the range, plan the retest of the broken edge, with the 1H trend. I19 promoted after 2 misses (23 Dec +220/+165, 28 Dec USTEC -200).

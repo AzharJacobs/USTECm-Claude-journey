@@ -29,6 +29,7 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 | Day-high breakout retest | 18 Dec | If a 15m higher low forms before NY and the open breaks the day high, buy the retest of that high from 16:30 | Same in reverse for sells |
 
 ## I19 (23 Dec)
+Status 28 Dec: PROMOTED to rule L32 (2nd miss).
 Overnight range + plans set before 09:00: wait for the 09:00 Europe open to show direction before arming. 23 Dec: both pre-09:00 sells invalidated by the open breakout. Track.
 
 ## I17 (18 Dec)
