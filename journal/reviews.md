@@ -110,3 +110,6 @@ Caveats: hand-scored from OANDA charts (no spread/slippage; Exness prices differ
 1. First 1–2 weeks of January: pipeline on DEMO must reach 10+ trades at ≥ +0.3R/trade.
 2. Then live at test size 2×0.05 (not 0.1).
 3. Stop and review at −6R or 4 losses in a row.
+
+## 28 Dec (Mon)
+6 plans, 2 triggered, both 0R (TP1 missed by 0.2-2 pts -> L33). 2 cancelled (stale + L17; L17 saved -1R), 2 invalidated (NY whipsaw -> L31 limit). Missed: Europe-open USTEC drop -200 (-> L32). Day: 0R. Rules added: L32, L33, L31 limit.

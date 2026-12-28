@@ -44,3 +44,6 @@ When there's an overnight range at 08:30 -> don't arm range-edge plans before 09
 
 ## L33 (28 Dec)
 When TP1 sits on a swing level -> put it ~5 pts (USTEC) / ~4 pts (US30) in front of the level, never on it. 28 Dec: USTEC B TP1 27,700 missed by ~2 pts (+1.57R -> 0R); US30 B TP1 50,325 missed by ~0.2 pt (+2.2R -> 0R).
+
+## L31 limit (28 Dec)
+When the NY open spikes one way AND then flushes the other way (both legs 150+ pts) -> whipsaw, not a trend leg. No L31 retest; wait for a 15m structure break after 17:15. 28 Dec: USTEC 27,865 -> 27,680 -> 27,888, US30 50,496 -> 50,345 -> 50,512; both L31 sells invalidated with no fill (rejection rule).
