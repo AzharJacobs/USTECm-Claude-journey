@@ -1,6 +1,6 @@
 # Current rules (active only)
 
-Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L32; there is no L6). Times SAST.
+Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L33; there is no L6). Times SAST.
 
 ## Read
 - Every morning: check the news calendar, then 1H (trend + zones: rejected prior-day spikes, last swing), 15m (trend + swings), 5m (entry). (L20, L23)
@@ -36,7 +36,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L32; there is no L6). Times 
 
 ## Stops and targets
 - SL beyond the 15m swing that made the zone or flip, not a fixed distance; never just under an obvious level. (L4, L26)
-- TP1 just under the nearest swing high (above the nearest low for sells), about 1.5–2R, never a round number past it. Under 1.5R → skip or wait for a deeper entry. A far 1H level is TP2 only, never TP1. (L28, L29, L30)
+- TP1 just under the nearest swing high (above the nearest low for sells), about 1.5–2R, never a round number past it. "Just under" = ~5 pts in front for USTEC, ~4 pts for US30, never on the level itself (L33: 28 Dec, two TP1s missed by 0.2–2 pts → 0R). Under 1.5R → skip or wait for a deeper entry. A far 1H level is TP2 only, never TP1. (L28, L29, L30)
 - TP2 = next zone / 1H level. (L10)
 - Late fill after 16:45: TP1 = 2R and TP2 = next 1H level from the actual entry, SL past the retest wick. (L25)
 

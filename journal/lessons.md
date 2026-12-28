@@ -41,3 +41,6 @@ L-numbers match HANDOFF.md and current_rules.md (there is no L6).
 
 ## L32 (28 Dec)
 When there's an overnight range at 08:30 -> don't arm range-edge plans before 09:00. After the 09:00 open breaks the range, plan the retest of the broken edge, with the 1H trend. I19 promoted after 2 misses (23 Dec +220/+165, 28 Dec USTEC -200).
+
+## L33 (28 Dec)
+When TP1 sits on a swing level -> put it ~5 pts (USTEC) / ~4 pts (US30) in front of the level, never on it. 28 Dec: USTEC B TP1 27,700 missed by ~2 pts (+1.57R -> 0R); US30 B TP1 50,325 missed by ~0.2 pt (+2.2R -> 0R).
