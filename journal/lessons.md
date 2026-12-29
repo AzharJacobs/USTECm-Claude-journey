@@ -47,3 +47,6 @@ When TP1 sits on a swing level -> put it ~5 pts (USTEC) / ~4 pts (US30) in front
 
 ## L31 limit (28 Dec)
 When the NY open spikes one way AND then flushes the other way (both legs 150+ pts) -> whipsaw, not a trend leg. No L31 retest; wait for a 15m structure break after 17:15. 28 Dec: USTEC 27,865 -> 27,680 -> 27,888, US30 50,496 -> 50,345 -> 50,512; both L31 sells invalidated with no fill (rejection rule).
+
+## L34 (29 Dec)
+In a breakout-retest trade (L32), if a 15m candle closes back inside the old range -> the break failed: exit at market. 29 Dec US30 A sell 50,432: best +1.1R, 13:15 closed back above 50,430, 14:25 SL -1R. Exit at 13:15 would have been ~-0.3R.
