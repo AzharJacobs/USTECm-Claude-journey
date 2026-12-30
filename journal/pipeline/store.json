@@ -989,6 +989,52 @@
     50220
    ],
    "removed": "2026-12-24 09:00"
+  },
+  "2026-12-24-US30m-B": {
+   "created": "2026-12-24 12:05",
+   "version": 2,
+   "symbol": "US30m",
+   "direction": "Buy",
+   "zone": [
+    50273,
+    50290
+   ],
+   "entry": 50290,
+   "sl": 50262,
+   "tp1": 50333,
+   "tp2": 50385,
+   "expiry": "2026-12-24 15:30",
+   "why": "Buy at 15m swing low 50273 (10:15), ~15 pts under price; 1H up, USTEC 15m up (rule B ok). SL 11 pts past the swing (L26), TP1 just under the 50337 high (L29, 1.5R). US30 15m is down (10:30 break), so the EA entry is valid only if 15m turns up by the fill (L16/L18). Pattern check: L16/L18 -> 15m down now, skip the fill if no 15m higher low; L22 ok (no big drop); L24 blackout not reached",
+   "since": "2026-12-24 12:05",
+   "levels": [
+    "Buy",
+    50290,
+    50262
+   ],
+   "removed": "2026-12-24 13:35"
+  },
+  "2026-12-24-US30m-C": {
+   "created": "2026-12-24 13:35",
+   "version": 3,
+   "symbol": "US30m",
+   "direction": "Buy",
+   "zone": [
+    50232,
+    50250
+   ],
+   "entry": 50250,
+   "sl": 50214,
+   "tp1": 50305,
+   "tp2": 50335,
+   "expiry": "2026-12-24 15:45",
+   "why": "Buy at 15m swing lows 50232 (01:45)/50227, ~18 pts under price after B was closed through; 1H up, USTEC 15m up (rule B ok). SL past 50220 low (L26), TP1 just under the 50308 high (L29, 1.5R), TP2 50335. US30 15m is down (13:30 break): EA entry only if 15m turns up by the fill (L16/L18). Near price, so L16 ok. Pattern check: L16/L18 -> skip the fill if no 15m higher low; L22 ok (drop 50305->50266 small); L24 blackout not reached; L3 -> B closed through, this is the next level below, not B again",
+   "since": "2026-12-24 13:35",
+   "levels": [
+    "Buy",
+    50250,
+    50214
+   ],
+   "removed": "2026-12-28 12:50"
   }
  },
  "events": {
@@ -7584,6 +7630,177 @@
    "profit": null,
    "result_r": null,
    "notes": "market entry on 5m rejection (leg 1)"
+  },
+  "3583744747-closed-1798102627-10": {
+   "event_id": "3583744747-closed-1798102627-10",
+   "time_sast": "2026-12-24 10:57:07",
+   "status": "closed",
+   "plan_id": "2026-12-24-USTECm-A",
+   "ticket": 3583744747,
+   "symbol": "USTECm",
+   "direction": "Buy",
+   "entry_price": 27897.05,
+   "exit_price": 27946.0,
+   "sl": 27855.0,
+   "tp": 27946.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 09:10:07",
+   "close_sast": "2026-12-24 10:56:57",
+   "profit": 2.45,
+   "result_r": 1.16,
+   "notes": "take profit (leg 1)"
+  },
+  "3583744752-modified-1798102627-11": {
+   "event_id": "3583744752-modified-1798102627-11",
+   "time_sast": "2026-12-24 10:57:07",
+   "status": "modified",
+   "plan_id": "2026-12-24-USTECm-A",
+   "ticket": 3583744752,
+   "symbol": "USTECm",
+   "direction": "Buy",
+   "entry_price": 27897.05,
+   "exit_price": null,
+   "sl": 27897.05,
+   "tp": 28000.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 09:10:07",
+   "close_sast": null,
+   "profit": null,
+   "result_r": null,
+   "notes": "TP1 hit: runner SL to entry (L8)"
+  },
+  "3583744752-modified-1798105507-12": {
+   "event_id": "3583744752-modified-1798105507-12",
+   "time_sast": "2026-12-24 11:45:07",
+   "status": "modified",
+   "plan_id": "2026-12-24-USTECm-A",
+   "ticket": 3583744752,
+   "symbol": "USTECm",
+   "direction": "Buy",
+   "entry_price": 27897.05,
+   "exit_price": null,
+   "sl": 27913.65,
+   "tp": 28000.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 09:10:07",
+   "close_sast": null,
+   "profit": null,
+   "result_r": null,
+   "notes": "runner trail: last 15m higher low (L8)"
+  },
+  "3584099074-filled-1798107607-13": {
+   "event_id": "3584099074-filled-1798107607-13",
+   "time_sast": "2026-12-24 12:20:07",
+   "status": "filled",
+   "plan_id": "2026-12-24-US30m-B",
+   "ticket": 3584099074,
+   "symbol": "US30m",
+   "direction": "Buy",
+   "entry_price": 50294.7,
+   "exit_price": null,
+   "sl": 50262.0,
+   "tp": 50385.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 12:20:07",
+   "close_sast": null,
+   "profit": null,
+   "result_r": null,
+   "notes": "market entry on 5m rejection (leg 2)"
+  },
+  "3584099073-filled-1798107607-14": {
+   "event_id": "3584099073-filled-1798107607-14",
+   "time_sast": "2026-12-24 12:20:07",
+   "status": "filled",
+   "plan_id": "2026-12-24-US30m-B",
+   "ticket": 3584099073,
+   "symbol": "US30m",
+   "direction": "Buy",
+   "entry_price": 50294.7,
+   "exit_price": null,
+   "sl": 50262.0,
+   "tp": 50333.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 12:20:07",
+   "close_sast": null,
+   "profit": null,
+   "result_r": null,
+   "notes": "market entry on 5m rejection (leg 1)"
+  },
+  "3583744752-modified-1798111807-15": {
+   "event_id": "3583744752-modified-1798111807-15",
+   "time_sast": "2026-12-24 13:30:07",
+   "status": "modified",
+   "plan_id": "2026-12-24-USTECm-A",
+   "ticket": 3583744752,
+   "symbol": "USTECm",
+   "direction": "Buy",
+   "entry_price": 27897.05,
+   "exit_price": null,
+   "sl": 27944.15,
+   "tp": 28000.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 09:10:07",
+   "close_sast": null,
+   "profit": null,
+   "result_r": null,
+   "notes": "runner trail: last 15m higher low (L8)"
+  },
+  "3583744752-closed-1798112717-16": {
+   "event_id": "3583744752-closed-1798112717-16",
+   "time_sast": "2026-12-24 13:45:17",
+   "status": "closed",
+   "plan_id": "2026-12-24-USTECm-A",
+   "ticket": 3583744752,
+   "symbol": "USTECm",
+   "direction": "Buy",
+   "entry_price": 27897.05,
+   "exit_price": 28000.0,
+   "sl": 27944.15,
+   "tp": 28000.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 09:10:07",
+   "close_sast": "2026-12-24 13:45:13",
+   "profit": 5.15,
+   "result_r": 2.45,
+   "notes": "take profit (leg 2)"
+  },
+  "3584099074-closed-1798113547-18": {
+   "event_id": "3584099074-closed-1798113547-18",
+   "time_sast": "2026-12-24 13:59:07",
+   "status": "closed",
+   "plan_id": "2026-12-24-US30m-B",
+   "ticket": 3584099074,
+   "symbol": "US30m",
+   "direction": "Buy",
+   "entry_price": 50294.7,
+   "exit_price": 50262.0,
+   "sl": 50262.0,
+   "tp": 50385.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 12:20:07",
+   "close_sast": "2026-12-24 13:59:01",
+   "profit": -1.64,
+   "result_r": -1.0,
+   "notes": "stop loss (leg 2)"
+  },
+  "3584099073-closed-1798113547-17": {
+   "event_id": "3584099073-closed-1798113547-17",
+   "time_sast": "2026-12-24 13:59:07",
+   "status": "closed",
+   "plan_id": "2026-12-24-US30m-B",
+   "ticket": 3584099073,
+   "symbol": "US30m",
+   "direction": "Buy",
+   "entry_price": 50294.7,
+   "exit_price": 50262.0,
+   "sl": 50262.0,
+   "tp": 50333.0,
+   "lot": 0.05,
+   "open_sast": "2026-12-24 12:20:07",
+   "close_sast": "2026-12-24 13:59:01",
+   "profit": -1.64,
+   "result_r": -1.0,
+   "notes": "stop loss (leg 1)"
   }
  },
  "rows": {
@@ -8819,15 +9036,15 @@
     "36",
     "Cancelled",
     "",
-    "Dipped to 50285.4 at 08:55, 29.4 pts short of 50256. Then ran to 50323.3 (+1.9R from entry).",
+    "Dipped to 50285.4 at 08:55, 29.4 pts short of 50256. Then ran to 50326.3 (+2.0R from entry).",
     "no orders"
    ],
    "r": null,
    "closest": 50285.4,
    "short": 29.4,
-   "move": 37.9,
+   "move": 40.9,
    "why": "price never reached entry; removed from plans before expiry; no entry: rejection never closed",
-   "final": false
+   "final": true
   },
   "2026-12-24-USTECm-A@2026-12-24 08:05": {
    "day": "2026-12-24",
@@ -8844,17 +9061,17 @@
     "27946",
     "28000",
     "42",
-    "Open",
-    "",
-    "Filled 09:10 at 27897. Best 27935.2 at 09:50 (+0.9R), worst 27884.2 at 09:10.",
-    "filled 09:10"
+    "Won",
+    "+1.81",
+    "Filled 09:10 at 27897. Best 28000.9 at 13:45 (+2.5R), worst 27884.2 at 09:10. Out by 13:45. Later ran to 28024.4 (+3.0R from entry).",
+    "filled 09:10; 10:57 leg 1 take profit +1.16R; 13:45 leg 2 take profit +2.45R"
    ],
-   "r": null,
+   "r": 1.81,
    "closest": null,
    "short": null,
    "move": null,
    "why": "",
-   "final": false
+   "final": true
   },
   "2026-12-23-USTECm-A@2026-12-23 10:05": {
    "day": "2026-12-23",
@@ -8882,16 +9099,73 @@
    "move": 374.2,
    "why": "zone traded but no 5m rejection entry; removed from plans before expiry; hard rule: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00); no entry: rejection never closed",
    "final": true
+  },
+  "2026-12-24-US30m-B@2026-12-24 12:05": {
+   "day": "2026-12-24",
+   "row": [
+    "24 Dec",
+    "12:05",
+    "US30",
+    "1224-1205-B",
+    "Buy",
+    "50273-50290",
+    "Buy at 15m swing low 50273 (10:15), ~15 pts under price; 1H up, USTEC 15m up (rule B ok). SL 11 pts past the swing (L26), TP1 just under the 50337 high (L29, 1.5R). US30 15m is down (10:30 break), so the EA entry is valid only if 15m turns up by the fill (L16/L18). Pattern check: L16/L18 -> 15m down now, skip the fill if no 15m higher low; L22 ok (no big drop); L24 blackout not reached",
+    "50294.7",
+    "50262",
+    "50333",
+    "50385",
+    "32.7",
+    "Lost",
+    "-1.00",
+    "Filled 12:20 at 50294.7. Best 50314.3 at 12:45 (+0.6R), worst 50258.4 at 13:55. Out by 13:59.",
+    "filled 12:20; 13:59 leg 1 stop loss -1.00R; 13:59 leg 2 stop loss -1.00R"
+   ],
+   "r": -1.0,
+   "closest": null,
+   "short": null,
+   "move": null,
+   "why": "",
+   "final": true
+  },
+  "2026-12-24-US30m-C@2026-12-24 13:35": {
+   "day": "2026-12-24",
+   "row": [
+    "24 Dec",
+    "13:35",
+    "US30",
+    "1224-1335-C",
+    "Buy",
+    "50232-50250",
+    "Buy at 15m swing lows 50232 (01:45)/50227, ~18 pts under price after B was closed through; 1H up, USTEC 15m up (rule B ok). SL past 50220 low (L26), TP1 just under the 50308 high (L29, 1.5R), TP2 50335. US30 15m is down (13:30 break): EA entry only if 15m turns up by the fill (L16/L18). Near price, so L16 ok. Pattern check: L16/L18 -> skip the fill if no 15m higher low; L22 ok (drop 50305->50266 small); L24 blackout not reached; L3 -> B closed through, this is the next level below, not B again",
+    "50250",
+    "50214",
+    "50305",
+    "50335",
+    "36",
+    "Not triggered",
+    "",
+    "Dipped to 50258.4 at 13:55, 8.4 pts short of 50250. Then ran to 50326.3 (+2.1R from entry).",
+    "no orders"
+   ],
+   "r": null,
+   "closest": 50258.4,
+   "short": 8.4,
+   "move": 67.9,
+   "why": "price never reached entry; no entry: rejection never closed",
+   "final": true
   }
  },
  "reviewed": {
   "2026-12-21": "2026-12-22 09:14",
   "2026-12-22": "2026-12-22 22:01",
-  "2026-12-23": "2026-12-23 22:01"
+  "2026-12-23": "2026-12-23 22:01",
+  "2026-12-24": "2026-12-30 09:37"
  },
  "tries": {
   "2026-12-22": 1,
-  "2026-12-23": 1
+  "2026-12-23": 1,
+  "2026-12-28": 3,
+  "2026-12-29": 3
  },
  "lives": {
   "2026-12-23-US30-A": [
@@ -9095,6 +9369,42 @@
     "why": "Pullback buy at 15m swing low 27862 (05:45); 1H+15m up, US30 15m up; ~22 pts under price; TP1 under 27948 high",
     "created": "2026-12-24 08:05",
     "removed": "2026-12-24 09:45"
+   }
+  ],
+  "2026-12-24-US30m-B": [
+   {
+    "symbol": "US30m",
+    "direction": "Buy",
+    "zone": [
+     50273,
+     50290
+    ],
+    "entry": 50290,
+    "sl": 50262,
+    "tp1": 50333,
+    "tp2": 50385,
+    "expiry": "2026-12-24 15:30",
+    "why": "Buy at 15m swing low 50273 (10:15), ~15 pts under price; 1H up, USTEC 15m up (rule B ok). SL 11 pts past the swing (L26), TP1 just under the 50337 high (L29, 1.5R). US30 15m is down (10:30 break), so the EA entry is valid only if 15m turns up by the fill (L16/L18). Pattern check: L16/L18 -> 15m down now, skip the fill if no 15m higher low; L22 ok (no big drop); L24 blackout not reached",
+    "created": "2026-12-24 12:05",
+    "removed": "2026-12-24 13:35"
+   }
+  ],
+  "2026-12-24-US30m-C": [
+   {
+    "symbol": "US30m",
+    "direction": "Buy",
+    "zone": [
+     50232,
+     50250
+    ],
+    "entry": 50250,
+    "sl": 50214,
+    "tp1": 50305,
+    "tp2": 50335,
+    "expiry": "2026-12-24 15:45",
+    "why": "Buy at 15m swing lows 50232 (01:45)/50227, ~18 pts under price after B was closed through; 1H up, USTEC 15m up (rule B ok). SL past 50220 low (L26), TP1 just under the 50308 high (L29, 1.5R), TP2 50335. US30 15m is down (13:30 break): EA entry only if 15m turns up by the fill (L16/L18). Near price, so L16 ok. Pattern check: L16/L18 -> skip the fill if no 15m higher low; L22 ok (drop 50305->50266 small); L24 blackout not reached; L3 -> B closed through, this is the next level below, not B again",
+    "created": "2026-12-24 13:35",
+    "removed": "2026-12-28 12:50"
    }
   ]
  }

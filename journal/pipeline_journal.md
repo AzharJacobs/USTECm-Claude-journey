@@ -324,3 +324,291 @@ Added buys: US30 49890-49920 (retest of broken high, TP1 50030 under 50055 = 2.4
 
 ## 2026-12-23 10:08 SAST — hard rules
 Removed 2026-12-23-USTECm-A: against the 1H trend: USTECm 1H is down (1h close below swing low 27715.06 (21 Dec 17:00), broke 22 Dec 10:00).
+
+## 2026-12-23 10:16 SAST — wake (US30 zone entered)
+US30 5m low 49893 in zone 49890-49920, SL 49872 not touched; plan A kept (EA enters on 5m close back above 49920).
+L17: ok. US30 15m up (broke 49910 at 09:30), USTEC 15m up (broke 27488 at 09:15). USTEC 1H down, so no buy; no sell while US30 breaks up. No USTEC plan (hard rules A+B; L16 gives way).
+
+## 2026-12-23 10:35 SAST — wake (US30 zone A closed through)
+US30 5m closed 49875 below A (49890-49920); A removed. Re-armed as B: buy 49865-49895, SL 49855 (under 15m low 49863), TP1 49955 (under 49967 high, 1.5R), expiry 14:45 (before blackout).
+L17: ok. US30 15m up (49910 at 09:30), USTEC 15m up (27488 at 09:15). USTEC 1H down + US30 15m up = no sell, no buy. No USTEC plan (L16 gives way).
+
+## 2026-12-23 10:45 SAST — wake (US30-B sweep-reclaim, rejection in zone)
+US30 5m wick 49863.4 (10:35) held the 15m low, closed back in; 10:40 closed 49916.4 above the top. B kept, SL 49855 not traded. At market ~49916, R to TP1 49955 is under 1.5R, so the EA will skip (L29) and B stays armed for a pullback. Not widened.
+L17: ok. US30 15m up (49910 at 09:30), USTEC 15m up (27488.75 at 09:15). USTEC 1H down + US30 15m up = no sell, no buy. No USTEC plan (L16 gives way).
+
+## 2026-12-23 11:00 SAST — wake (US30 15m break up, no plan within 60)
+US30 15m closed 49956.4 above 49948.5 (11:00); 1H up too. B (49865-49895) is 61 pts away, still valid (15m low 49863 held), kept as the deep zone (L14). A shallower buy (entry ~49935, SL under 49863) gives no 1.5R before the 49975 high: skipped.
+L17: ok. US30 15m up (49948.5 broke 11:00), USTEC 15m up (27488.75 at 09:15). USTEC 1H down + US30 15m up = no sell, no buy. No USTEC plan.
+
+## 2026-12-23 11:20 SAST — wake (US30 15m break up 49979.5)
+US30 15m closed 49991.3 above 49979.5 (11:15); 1H up. Added C: retest of the broken high, zone 49950-49980, SL 49935 (under the 5m pause low 49940), TP1 49948→50048 just under yesterday's 50055 high (about 1.5R). Tight; the EA skips it if the fill is worse. B kept as the deep zone (L14).
+L17: ok. US30 15m up (49979.5 broke 11:15), USTEC 15m up (27488.75 broke 09:15). USTEC 1H down + US30 15m up = no sell; buy is against 1H. No USTEC plan.
+
+## 2026-12-23 11:30 SAST — wake (US30-C zone entered, rejection)
+US30 5m 11:25 wick 49975.4 into C, closed 49994.3 back out (new high 50015.3 at 11:20). At market ~49994 R to TP1 50048 is about 0.9R, so the EA skips (L29); C stays armed for a deeper pullback, B stays as the deep zone (L14). No change to plans.
+L17: ok. US30 15m up (49979.5 broke 11:15), USTEC 15m up (27488.75 broke 09:15). USTEC 1H down + US30 15m up = no sell, no buy. No USTEC plan.
+
+## 2026-12-23 12:00 SAST — wake (US30 1H break up, USTEC no plan)
+US30 1H closed 49992.4 above 49979.5 (12:00): 1H now up, 15m up. B and C stay valid (flip support under price). USTEC 1H still down, 15m up (27488.75 broke 09:15): sell blocked by rule B, buy blocked by rule A. No USTEC plan; L16 gives way.
+L17: ok. US30 15m up (49979.5, 11:15), USTEC 15m up (27488.75, 09:15). Blackout 15:00-16:45; plans expire 14:45.
+
+## 2026-12-23 13:00 SAST — wake (US30 1H break up, USTEC no plan)
+US30 1H closed 50010.3 above 49999.4 (13:00): 1H up, 15m up. B (deep, L14) and C (49950-49980, flip support) stay; a new zone at 49975-50005 gives under 1.5R to the 50030 high, so none. USTEC 1H down, 15m up (27488.75, 09:15): sell blocked by B, buy by A. No USTEC plan.
+L17: ok. US30 15m up (49979.5, 11:15), USTEC 15m up (27488.75, 09:15). Blackout 15:00-16:45; plans expire 14:45.
+
+## 2026-12-23 13:15 SAST — wake (US30 15m break up 50015.3)
+US30 15m closed 50033.3 above 50015.3 (13:15): 1H up, 15m up. Added D (49985-50015, flip retest, TP1 50090 = 1.5R, above the 50039 high). B and C stay as deeper zones (L14). USTEC 1H down, 15m up: sell blocked by B, buy by A. No USTEC plan.
+L17: ok. US30 15m up (50015.3, 13:15), USTEC 15m up (27488.75, 09:15). Blackout 15:00-16:45; plans expire 14:45.
+
+## 2026-12-23 13:30 SAST — wake (US30 D approach + zone entered)
+US30 pulled back into D (49985-50015): 5m low 49997.4, close 50004.4 (13:25). No close back above 50015 yet, so no entry. D, C, B all still valid, none closed through. USTEC 1H down, 15m up: sell blocked by B, buy by A. No USTEC plan.
+L17: ok. US30 15m up (50015.3, 13:15), USTEC 15m up (27488.75, 09:15). Blackout 15:00-16:45; plans expire 14:45. No changes to plans.
+
+## 2026-12-23 13:45 SAST — wake (US30 rejection in D)
+US30 5m wick 50001.4 into D at 13:35, closed 50018.4 back above the zone: EA entry signal. Price now 50024. D, C, B still valid. USTEC 1H down, 15m up: no sell (US30 15m up), no buy (1H down). No USTEC plan.
+L17: ok. US30 15m up (50015.3, 13:15), USTEC 15m up (27488.75, 09:15). Blackout 15:00-16:45; plans expire 14:45. No changes to plans.
+
+## 2026-12-23 14:00 SAST — wake (USTEC no plan within 60)
+USTEC 27544, 1H down, 15m up. Sell fails B (US30 15m up), buy fails A (1H down): no USTEC plan, L16 gives way. US30 1H up, 15m up, 50034: B, C, D valid, none closed through.
+L17: ok. US30 15m up (50015.3, 13:15), USTEC 15m up (27488.75, 09:15). Blackout 15:00-16:45: moved US30 B/C/D expiry 14:45 to 17:30 so they stay armed for the first confirming close after 16:45 (L21).
+
+## 2026-12-23 14:15 SAST — wake (US30 15m break up)
+US30 15m closed above 50039.3 at 14:15, high 50072, price 50055. 1H up. New retest zone ~50015-50045 gives under 1.5R before the 50072 high: skipped. B, C, D stay (D tp1 50090 is past the 50072 high).
+USTEC 27570, 1H down, 15m up: no sell (US30 15m up), no buy (1H down). No USTEC plan.
+L17: ok. US30 15m up (50039.3 broke 14:15), USTEC 15m up (27488.75, 09:15). Blackout 15:00-16:45; plans armed to 17:30. No changes.
+
+## 2026-12-23 14:55 SAST — wake (US30 rejection in D zone)
+US30 5m wick 50010.9 in D (49985-50015), closed 50021.3 back out at 14:50. 1H up, 15m up. D tp1 50090 was past the 50072 swing high: changed D to SL 49982, TP1 50066 (about 1.5R from entry, just under the high). B, C unchanged. Fill before 15:00 is possible; after that the blackout holds it.
+USTEC 27566, 1H down, 15m up: no sell (US30 15m up), no buy (1H down). No plan.
+L17: ok. US30 15m up (50039.3 broke 14:15), USTEC 15m up (27488.75, 09:15).
+
+## 2026-12-23 15:05 SAST — wake (USTEC no plan within 60)
+USTEC 27572, 1H down, 15m up: sell fails B (US30 15m up), buy fails A (1H down). No USTEC plan, L16 gives way. US30 50025, 1H up, 15m up: B, C, D valid, none closed through, none invalidated. Blackout to 16:45, plans armed to 17:30. No changes.
+L17: ok. US30 15m up (50039.3 broke 14:15), USTEC 15m up (27488.75, 09:15).
+
+## 2026-12-23 15:25 SAST — wake (US30 rejection in D zone)
+US30 5m wick 49998.4 in D (49985-50015), closed 50018.4 at 15:20. Inside news blackout, so no fill before 16:45. 1H up, 15m up. D still valid (R 1.55, TP1 50066 under 50072 high). B, C, D unchanged.
+USTEC 27573, 1H down, 15m up: no sell (US30 15m up), no buy (1H down). No plan.
+L17: ok. US30 15m up (50039.3 broke 14:15), USTEC 15m up (27488.75, 09:15).
+
+## 2026-12-23 15:40 SAST — wake (US30 sweep-reclaim in D)
+US30 5m wick 49984.4 in D (49985-50015), closed 49988.4 at 15:35 after the 50090 spike at 15:30. SL 49982 not touched, D valid (R 1.55). Blackout to 16:45: no fill before then. B, C, D unchanged.
+USTEC 27535, 1H down, 15m up: no sell (US30 15m up), no buy (1H down). No plan.
+L17: ok. US30 15m up (50039.3 broke 14:15), USTEC 15m up (27488.75, 09:15).
+
+## 2026-12-23 15:45 SAST — hard rules
+Removed 2026-12-23-US30m-B: L17/L21: USTECm is breaking down on 15m (15m close below swing low 27518.83 (10:30), broke 12-23 15:45).
+Removed 2026-12-23-US30m-C: L17/L21: USTECm is breaking down on 15m (15m close below swing low 27518.83 (10:30), broke 12-23 15:45).
+Removed 2026-12-23-US30m-D: L17/L21: USTECm is breaking down on 15m (15m close below swing low 27518.83 (10:30), broke 12-23 15:45).
+
+## 2026-12-23 15:56 SAST — wake (both 15m break down, US30 D closed through)
+USTEC 27500 broke 27518.83 down (15:45), 1H down. US30 49948 broke 49997.4 down (15:45), D closed through; 1H still up. Spike highs 27603 / 50090 at 15:30 then dumped.
+No USTEC sell: SL past the 27603 swing (or even the 27537 5m high) leaves under 1.5R to the 27470 low (L29). No US30 plan: sell is against the 1H up (rule A), buy fails rule B (USTEC 15m down). L16 gives way. Blackout to 16:45 anyway.
+L17: USTEC 15m down (27518.83, 15:45), US30 15m down (49997.4, 15:45). Both down: sells aligned, no buys. plans.json and watch_list.json stay empty. Re-check after 16:45 for a bounce retest.
+
+## 2026-12-23 16:12 SAST — wake (no plan within 60)
+USTEC 27529, bouncing off the 27470 low. Added sell 2026-12-23-USTECm-A: zone 27570–27595 (~75% retest of the 27603→27470 flush, L31), SL 27615, TP1 27478 (about 1.8R from 27570), TP2 27400. Expiry 18:10.
+US30: no plan. Sell is against the 1H up (rule A); buy is blocked by USTEC 15m down (rule B).
+L17: ok. USTEC 15m down (27518.83, 15:45), US30 15m down (49997.4, 15:45). Sell on USTEC is aligned with both.
+
+## 2026-12-23 16:25 SAST — wake (clock_1625_protect)
+USTEC 27498, still under the 27470–27533 bounce range; plan A not closed through, not invalidated. Entry 27570 is ~72 pts away (L14 style retest, L31); 2.0R to TP1 27478 at entry. Kept unchanged.
+US30: no plan (sell vs 1H up = rule A; buy blocked by USTEC 15m down = rule B).
+L17: ok. USTEC 15m down (27518.83, 15:45), US30 15m down (49997.4, 15:45).
+
+## 2026-12-23 16:40 SAST — wake (approach_10)
+USTEC 27547 after the 16:30 spike (low 27444, high 27562); bounced back up toward plan A (27570–27595), not yet in the zone, not invalidated (SL 27615 not touched). Entry 27570 gives about 2.0R to TP1 27478. Kept unchanged. Blackout ends 16:45; EA can fill after that.
+US30: no plan (sell vs 1H up = rule A; buy blocked by USTEC 15m down = rule B).
+L17: ok. USTEC 15m down (27518.83, 15:45), US30 15m down (49997.4, 15:45).
+
+## 2026-12-23 16:55 SAST — wake (16:45 break up)
+USTEC spiked 27536→27716 at 16:40 and closed 15m above 27679 (15m up). Plan A (sell 27570–27595) was closed through: removed. 1H is still down, so only a sell is allowed; best sell zone 27690–27715 gives ~1.1R to TP1 (27648 under the 16:45 low): under 1.5R, skipped.
+US30: 1H up, 15m last break down; buy zone 49975–50010 has TP1 ~50080 under the 50090 high, SL 49955: ~1.3R, skipped.
+L17: USTEC 15m up (27679.48, 16:45), US30 15m down (49997.4, 15:45). No plans.
+
+## 2026-12-23 17:15 SAST — wake (USTEC 1H break up, no plan within 60)
+USTEC 1H now up (closed above 27679 at 17:00), 15m up. US30 1H up, 15m last break down (49997.4, 15:45).
+US30 buy added: zone 49913–49943 (16:15 15m low), SL 49900, TP1 50052 (~2.5R), TP2 50090. USTEC buy skipped: US30 15m down (rule B); no sell vs 1H up (rule A).
+L17: USTEC 15m up (27679.48, 16:45), US30 15m down (49997.4, 15:45). USTEC buy dropped for that reason; US30 buy ok (USTEC up).
+
+## 2026-12-23 17:25 SAST — wake (US30 buy 49913–49943 closed through)
+US30 5m closed 49884.5 at 17:15, through the zone: plan already gone. US30 now 49883, making new lows, no fresh swing low to build a zone on. USTEC dropped 27720→27600 at 17:15 but 1H and 15m stay up.
+USTEC: no buy (US30 15m down, rule B), no sell (1H up, rule A). US30: a deep buy (~49810–49835) needs 50+ pts more fall and <1h before the 18:15 cutoff; skipped.
+L17: USTEC 15m up (27679.48, 16:45), US30 15m down (49997.4, 15:45). No plans.
+
+## 2026-12-23 18:00 SAST — wake (US30 15m break down, no plans within 60)
+US30 15m closed 49866.5 below 49883.5 (16:30): new 15m lower low, 1H still up. USTEC 27631, 1H and 15m up.
+USTEC: no buy (US30 breaking down, rule B), no sell (1H up, rule A). US30 buy: 15m lower low made (L22) and 15m down, with 15 min to the 18:15 cutoff: skipped.
+L17: USTEC 15m up (27679.48, 16:45), US30 15m down (49883.5, 18:00). No plans.
+
+## 2026-12-24 08:05 SAST — wake (21 events: 15m/1H breaks up on both, no plans)
+Both indices 1H and 15m up (USTEC broke 27919.9 at 07:30, US30 broke 50289.4 at 06:15). Price near highs, tight US30 range 50300–50325.
+USTEC: buy 2026-12-24-USTECm-A, zone 27862–27888 (15m swing low 05:45), SL 27855, TP1 27946 (under 27948 high, 1.76R), TP2 28000. Expires 15:30.
+US30: no plan. Zones near price give under 1.5R (nearest high 50325 only ~25 pts away); a deeper zone also fails 1.5R. Skipped, L16 gives way.
+L17: ok. USTEC 15m up (27919.9, 07:30), US30 15m up (50289.4, 06:15).
+
+## 2026-12-24 08:35 SAST — wake (US30 no plan within 60)
+US30 up on 1H+15m, price 50322 at new high 50337. Near zones (50300) give under 1.5R to that high.
+Added US30 buy 2026-12-24-US30m-A, deep zone 50230–50256 (15m lows 50232/50227), SL 50220, TP1 50335 (2.2R), TP2 50400. Far (~66 pts), kept as L14 deep zone. USTEC plan A unchanged.
+L17: ok. USTEC 15m up (27919.9, 07:30), US30 15m up (50289.4, 06:15).
+
+## 2026-12-24 08:45 SAST — daily
+No new events. USTEC 27911 (23 pts above plan A), US30 50297 (41 pts above plan A). Both plans still valid, nothing invalidated; US30 deep zone now nearer. No changes.
+L17: ok. USTEC 15m up (27919.9, 07:30), US30 15m up (50289.4, 06:15).
+
+## 2026-12-24 09:00 SAST — wake (USTEC zone entered, 15m break down)
+USTEC 15m closed 27885 below swing low 27897.16 (09:00); price 27885 inside buy zone 27862–27888. 1H still up.
+L17: dropped 2026-12-24-US30m-A, USTEC broke 27897 down at 09:00 (no US30 buy while USTEC 15m down). US30 15m up, 1H up; no US30 plan passes both rules, L16 gives way.
+Kept USTEC A (1H up, US30 15m up): 15m is down, so entry must wait for 15m to agree.
+
+## 2026-12-24 09:15 SAST — wake (no US30 plan, USTEC rejection in zone)
+USTEC 5m wick 27883.9 into zone A, closed 27897.9 back out. 15m still down (27897.16 break), 1H up. US30 1H+15m up, price 50304.
+L17: USTEC 15m down (27897.16, 09:00), US30 15m up (50289.4, 06:15). No US30 buy (USTEC down), no sell (1H up): no US30 plan, L16 gives way.
+USTEC A kept unchanged (hard rules A+B pass; 15m must agree at entry).
+
+## 2026-12-24 09:45 SAST — wake (US30 15m break down)
+US30 15m closed 50291.4 below swing low 50299.4 (07:30, break at 09:45). USTEC 15m down (27897.16 at 09:00). 1H up on both.
+L17: dropped 2026-12-24-USTECm-A, US30 broke 50299.4 down at 09:45 (no USTEC buy while US30 15m down). Sells are against the 1H trend (rule A).
+No plan passes both rules on either index; L16 gives way. plans.json empty.
+
+## 2026-12-24 10:00 SAST — wake (no plan within 60)
+1H up on both. 15m down on both: USTEC broke 27897.16 (09:00), US30 broke 50299.4 (09:45). Price ranging: USTEC 27918, US30 50293.
+L17: both 15m breaks are down, so no buys (rule B); sells are against the 1H trend (rule A). No plan passes. L16 gives way. plans.json stays empty.
+
+## 2026-12-24 10:11 SAST — manual
+Same state as 10:00: 1H up on both, 15m down on both (USTEC 27897.16 at 09:00, US30 50299.4 at 09:45). Prices 27918 / 50293.
+L17: both 15m breaks down -> no buys (rule B); sells are against 1H (rule A). Pattern check: L17/L23, no plan possible.
+No plans written. L16 gives way. plans.json and watch_list.json stay empty.
+
+## 2026-12-24 10:30 SAST — wake (US30 15m break down)
+1H up on both. 15m down on both: USTEC broke 27897.16 (09:00), US30 broke 50285.4 (10:30, close 50277). USTEC A (1224-0805-A) is open.
+L17: both 15m breaks down -> no buys (rule B); sells are against 1H (rule A). Pattern check: L17/L23, no plan possible. L16 gives way. plans.json and watch_list.json stay empty.
+
+## 2026-12-24 11:00 SAST — wake (no plan within 60)
+1H up on both. 15m down on both: USTEC broke 27897.16 (09:00), US30 broke 50285.4 (10:30). Prices 27942 / 50291.
+L17: USTEC 15m down (27897, 09:00), US30 15m down (50285, 10:30). No buys (rule B), no sells (rule A). Pattern check: L17/L23, no plan possible. L16 gives way. Plans and watch list stay empty.
+
+## 2026-12-24 12:05 SAST — wake (USTEC 15m + 1H break up, no plan within 60)
+USTEC broke 27949 (15m + 1H) at 12:00, price 27965; 15m now up. US30 15m still down (broke 50285.4 at 10:30), price 50305.
+L17: USTEC 15m up (27949, 12:00); US30 15m down (50285, 10:30). USTEC buy blocked by rule B (US30 breaking down); no sells (rule A).
+Added 2026-12-24-US30m-B buy 50273-50290, SL 50262, TP1 50333 (1.5R), to 15:30. US30 buy needs the other index up (ok). Pattern check: L16/L18 -> 15m down now, skip the fill if no 15m higher low. USTEC: no plan.
+
+## 2026-12-24 12:15 SAST — wake (US30 B approach)
+USTEC 15m up (27949, 12:00), US30 15m down (50285, 10:30). USTEC buy blocked by rule B, no sells (rule A). US30-B kept: 1.5R, price 50296 in zone, no change.
+L17: USTEC buy blocked, US30 buy ok (USTEC up). Pattern check: L16/L18 -> US30 15m down, EA fill valid only if 15m turns up. No new plans.
+
+## 2026-12-24 12:30 SAST — wake (US30 B rejection in zone)
+US30 5m wick 50288.4 into B (50273-50290), closed 50295.4 back out. 15m still down (50285.4 break, 10:30), 1H up. USTEC 15m + 1H up (27949, 12:00), price 27967; USTEC A is open (about +2R).
+L17: USTEC 15m up (27949, 12:00), US30 15m down (50285.4, 10:30). USTEC buy blocked by rule B, no sells (rule A): no USTEC plan, L16 gives way. US30 buy ok (USTEC up).
+US30-B unchanged (same levels, 1.5R). Pattern check: L16/L18 -> 15m down, no fill until 15m turns up; L22 ok; L24 not reached.
+
+## 2026-12-24 13:00 SAST — wake (US30 B rejection in zone, USTEC no plan within 60)
+US30 5m wick 50288.4 into B, closed 50294.4 back out; 15m still down (50285.4 break, 10:30), 1H up. USTEC 27947, 15m + 1H up; USTEC A is open (id A used; a new USTEC id would be B).
+L17: USTEC 15m up (27949, 12:00); US30 15m down (50285.4, 10:30). USTEC buy blocked by rule B, no sells (rule A): no USTEC plan, L16 gives way. US30 buy ok (USTEC up).
+US30-B unchanged. Pattern check: L16/L18 -> no fill until US30 15m turns up; L22 ok; L24 not reached.
+
+## 2026-12-24 13:35 SAST — wake (US30 B closed through, 15m break down 50279.4)
+US30 5m closed 50268.4 under B's far edge (50273) and 15m broke 50279.4 down at 13:30; 1H up. USTEC 27974, 1H + 15m up (27949, 12:00).
+L17: USTEC 15m up (27949.15, 12:00); US30 15m down (50279.4, 13:30). USTEC buy blocked by rule B, no sells (rule A): no USTEC plan, L16 gives way. rearm_due empty.
+Removed US30 B (cancelled). Added US30 buy 2026-12-24-US30m-C, zone 50232–50250 (next level below, new id), SL 50214, TP1 50305 (1.5R), TP2 50335. Pattern check: L16/L18 -> no fill until 15m turns up; L22 ok; L3 -> not B again.
+
+## 2026-12-24 13:45 SAST — wake (USTEC 15m break up 27985.64)
+USTEC 15m closed 27992 above 27985.64 (12:00 swing high) at 13:45; 1H up, price near day high 27997. US30 50282, 1H up, 15m down (50279.4, 13:30).
+L17: USTEC 15m up (27985.64, 13:45); US30 15m down (50279.4, 13:30). USTEC buy blocked by rule B (US30 down), sells against 1H (rule A): no USTEC plan (A still open, next id B). US30 buy ok (USTEC up). rearm_due empty.
+US30-C kept unchanged (32 pts under price, 1H up, 1.5R). Pattern check: L16/L18 -> no fill until US30 15m turns up; L22 ok; L24 not reached.
+
+## 2026-12-24 14:00 SAST — wake (US30 C approach, USTEC no plan within 60)
+US30 50268, 8 pts above C (50232–50250); 15m low 50258 (13:45) is a lower low, 15m still down (50279.4, 13:30), 1H up. USTEC 27974, 1H + 15m up (27985.64, 13:45), near day high 28024.
+L17: USTEC 15m up (27985.64, 13:45); US30 15m down (50279.4, 13:30). USTEC buy blocked by rule B (US30 breaking down), sells against 1H (rule A): no USTEC plan, L16 gives way. rearm_due empty.
+US30-C unchanged (1.53R at entry 50250). Pattern check: L16/L18 -> no fill until US30 15m turns up; L22 ok (small drop); L24 not reached.
+
+## 2026-12-24 14:25 SAST — wake (US30 no plan within 60, nearest 63)
+US30 50313, bounced from 50265 (14:00 low, above the 50258 15m low). 15m still down (50279.4 break, 13:30), 1H up. USTEC 27974, 1H + 15m up.
+L17: USTEC 15m up (27985.64, 13:45); US30 15m down (50279.4, 13:30). USTEC: no plan (rule B blocks buys, rule A blocks sells), L16 gives way.
+US30: a nearer buy at 50258–50276 gives TP1 about 1.2–1.4R (nearest highs 50314–50325), under 1.5R (L29/L30), and 15m is down (L16), so I skipped it. US30-C kept unchanged. Pattern check: L16/L18 -> no fill until 15m turns up; L22 ok; L24 not reached. rearm_due empty.
+
+## 2026-12-24 15:00 SAST — wake (USTEC no plan within 60)
+USTEC 27957, 1H + 15m up (27985.64 break, 13:45). US30 50285, 1H up, 15m down (50279.4 break, 13:30).
+L17: USTEC 15m up; US30 15m down. USTEC: no plan (rule B blocks buys, rule A blocks sells), L16 gives way.
+US30-C kept (1.53R at 50250), expiry moved 15:30 -> 15:45 (blackout starts 15:45). No new plans. Pattern check: L16/L18 -> no fill until US30 15m turns up; L24 not reached. rearm_due empty.
+
+## 2026-12-28 12:49 SAST — daily (STALE FEED, no plans)
+MT5 candle files and heartbeat.txt stop at 24 Dec 15:20 SAST (4 days old). No Exness prices for today, so I cannot draw zones. bundle.json trend is also from 24 Dec.
+Removed US30 C (expired 24 Dec 15:45, never filled). plans.json and watch_list.json are now empty. L17: cannot check, no current 15m data. Pattern check: not run, no plan written.
+Action for Azhar: check that MT5 is open and the data-export EA is running (heartbeat.txt must update). Re-run the daily wake after that.
+
+## 2026-12-28 13:05 SAST — wake (data_stale, still no feed)
+Same as 12:49: heartbeat still 24 Dec 15:20, candles.txt has no 24–28 Dec rows. Trend values in bundle.json are old. No fresh Exness prices, so no zones or plans. L17: cannot check. rearm_due empty. Pattern check: not run, no plan written. plans.json and watch_list.json stay empty. Needs MT5 + export EA running.
+
+## 2026-12-28 14:05 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 (M5/M15/H1, both symbols). No Exness prices for today, so no zones. bundle.json trend is from 24 Dec. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-28 15:05 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 (all timeframes, both symbols). bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-28 16:05 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 (all timeframes, both symbols). bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. Also inside the 15:45–16:45 blackout. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-28 17:05 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 (all timeframes, both symbols). bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-28 18:05 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 (all timeframes, both symbols). bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 08:00 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 (all timeframes, both symbols). bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 08:45 SAST — daily (feed still stale, no plans)
+candles.txt and the MT5 CSVs still end 24 Dec 15:15/15:20 (heartbeat unchanged). bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 09:45 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 on all timeframes, both symbols. bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 10:45 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 on all timeframes, both symbols. bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 11:45 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 on all timeframes, both symbols. heartbeat.txt still says 24 Dec 15:20. bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 12:45 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 on all timeframes, both symbols. bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 13:45 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 on all timeframes, both symbols. bundle.json trend is from 24 Dec. No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 14:45 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 (CSVs last written 24 Dec 15:20). No Exness prices for today, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 15:45 SAST — hourly (feed still stale, no plans)
+candles.txt still ends 24 Dec 15:15 on all timeframes. bundle.json trend is also from 24 Dec. Now also inside the 15:45–16:45 blackout. No plans, files unchanged.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 16:45 SAST — hourly (feed still stale, no plans)
+Candle files in the MT5 folder were last written 24 Dec 15:20 (heartbeat too). No current prices, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-29 17:45 SAST — hourly (feed still stale, no plans)
+Heartbeat and candles still end 24 Dec 15:20; bundle trend is also from 24 Dec. No current prices, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-30 08:00 SAST — hourly (feed still stale, no plans)
+Candle files and heartbeat still end 24 Dec 15:20; bundle trend is from 24 Dec. No current prices, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.
+
+## 2026-12-30 08:45 SAST — daily (feed still stale, no plans)
+Candles still end 24 Dec 15:15 (6 days old); bundle trend is from 24 Dec. No current prices, so no zones. plans.json and watch_list.json stay empty.
+L17: cannot check, no current 15m data. rearm_due empty. Pattern check: not run, no plan written. Needs MT5 + export EA running.

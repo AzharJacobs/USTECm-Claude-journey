@@ -32,4 +32,5 @@ Closest = nearest price while the plan was live. Move after = points it then wen
 | 23 Dec | 11:20 | US30 | 1223-1120-C | Buy | 49980 | 49952.4 | touched | 289 | zone traded but no 5m rejection entry; R too low; removed from plans before expiry; hard rule: L17/L21: USTECm is breaking down on 15m (15m close below swing low 27518.83 (10:30), broke 12-23 15:45) |
 | 23 Dec | 16:12 | USTEC | 1223-1612-A | Sell | 27570 | 27715.9 | touched | 136.2 | SL 27615 traded at 16:40 before the entry filled; SL traded before entry |
 | 23 Dec | 17:15 | US30 | 1223-1715-A | Buy | 49943 | 49873.5 | touched | 367.9 | SL 49900 traded at 17:15 before the entry filled; SL traded before entry |
-| 24 Dec | 08:35 | US30 | 1224-0835-A | Buy | 50256 | 50285.4 | 29.4 | 37.9 | price never reached entry; removed from plans before expiry; no entry: rejection never closed |
+| 24 Dec | 08:35 | US30 | 1224-0835-A | Buy | 50256 | 50285.4 | 29.4 | 40.9 | price never reached entry; removed from plans before expiry; no entry: rejection never closed |
+| 24 Dec | 13:35 | US30 | 1224-1335-C | Buy | 50250 | 50258.4 | 8.4 | 67.9 | price never reached entry; no entry: rejection never closed |

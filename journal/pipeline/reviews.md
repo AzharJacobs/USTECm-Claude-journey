@@ -69,3 +69,15 @@ The main cause is the new L29 1.5R floor. TP1 sits under the nearest swing high 
 1. Add a trend-day exception to the R floor. On a strong 1H and 15m up day, with TP1 under 1.5R, let TP2 set the R, or let the plan wait for a deeper entry. Do not skip it outright.
 2. Re-check plan direction at each 1H close. The USTEC sell stayed armed while USTEC rose about 120 pts, and it should have been dropped earlier.
 3. Make the plan expire when price moves more than 1.5× the zone away. The 08:05 plans stayed alive for 9 hours.
+
+## 2026-12-24 (written 2026-12-30 09:37 SAST)
+
+**Wins:** USTEC A (08:05) won +1.81R. It filled at 27897 at 09:10 on the 15m swing-low pullback. Leg 1 hit TP1 at 10:57 (+1.16R) and leg 2 hit TP2 at 13:45 (+2.45R). The 1H and 15m were both up, and US30 agreed.
+
+**Losses:** US30 B (12:05) lost −1R. It filled at 50294.7 at 12:20. Price went up to 50314.3 (+0.6R) and then fell. Both legs stopped at 50262 at 13:59. The plan itself said the US30 15m was down after the 10:30 break. The fill was valid only if the 15m turned up, and the EA had no way to check that. The L16/L18 check was written in the "why" but nothing enforced it.
+
+**Misses:**
+- US30 A (08:35) was not filled. The zone was 50230-50256 and price only dipped to 50285.4, 29.4 pts short. Then it ran to 50326.3 (+2.0R). The deep zone was too far. The entry sat 66 pts under price on a trend day.
+- US30 C (13:35) was not filled. The zone was 50232-50250 and price dipped to 50258.4, 8.4 pts short. Then it ran to 50326.3 (+2.1R). This is the same level as A. It was set again after B stopped out. Price held higher at the 15m low.
+
+**Change:** The Buy-15m-down check (L16/L18) must be enforced at the fill, not only noted in the plan. If the 15m is down when the plan is written, make the plan Sell-only or wait. Do not hand the EA a buy and hope the 15m turns. Both US30 misses were deep zones that never filled while price kept rising, so on a trend-up day with the 1H and 15m up, keep the zone close to price.

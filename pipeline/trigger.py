@@ -113,6 +113,12 @@ def write_memory():
                     .replace("\n", " ") for r in rows]
     finally:
         con.close()
+    for name in ("lessons.md", "missed.md", "reviews.md"):          # the chat writes these first; the db can lag
+        try:
+            tail = open(os.path.join(ROOT, "journal", name), encoding="utf-8").read()[-3000:]
+        except OSError:
+            continue
+        out.append(f"\n## Latest journal/{name} (may be newer than the database)\n{tail}")
     with open(os.path.join(RUNNING, "memory.md"), "w", encoding="utf-8") as f:
         f.write("\n".join(out) + "\n")
 
@@ -293,10 +299,41 @@ def publish_plans():
     return len(d["plans"])
 
 
+STALE_MIN = 10          # heartbeat older than this on a weekday = MT5 feed is down
+
+
+def feed_down(now, st, force=False):
+    """No planning on dead candles. Warns on screen once per outage (weekdays, run window)."""
+    lo, hi = RUN_WINDOW
+    if not force and not (now.weekday() < 5 and lo <= (now.hour, now.minute) < hi):
+        return False
+    try:
+        last = datetime.strptime(open(os.path.join(DATA_DIR, "heartbeat.txt")).read().strip()[:19], "%Y-%m-%d %H:%M:%S")
+    except Exception:
+        last = None
+    if last and now.replace(tzinfo=None) - last <= timedelta(minutes=STALE_MIN):
+        if st.pop("feed_alerted", None):
+            log.info("candle feed is back")
+            json.dump(st, open(STATE, "w"))
+        return False
+    msg = f"USTEC pipeline: no candles since {last or 'unknown'}. Start MT5 (F:\\MT5 USTEC-US30) with /portable."
+    log.warning("check %s: feed down, no planner run. %s", now.strftime("%H:%M"), msg)
+    if not st.get("feed_alerted"):
+        try:
+            subprocess.Popen(["msg", "*", msg], creationflags=getattr(subprocess, "CREATE_NO_WINDOW", 0))
+        except Exception as ex:
+            log.warning("screen alert failed: %s", ex)
+        st["feed_alerted"] = True
+        json.dump(st, open(STATE, "w"))
+    return True
+
+
 def check(force=False):
     now = W.now_sast()
     st = jload(STATE, {})
     events = pending_events()
+    if feed_down(now, st, force):
+        return
     reason = "manual" if force else due(now, st, len(events))
     if force and (now.hour, now.minute) >= CUTOFF:
         log.info("forced run refused: no new plans after %02d:%02d", *CUTOFF)
