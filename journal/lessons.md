@@ -50,3 +50,6 @@ When the NY open spikes one way AND then flushes the other way (both legs 150+ p
 
 ## L34 (29 Dec)
 In a breakout-retest trade (L32), if a 15m candle closes back inside the old range -> the break failed: exit at market. 29 Dec US30 A sell 50,432: best +1.1R, 13:15 closed back above 50,430, 14:25 SL -1R. Exit at 13:15 would have been ~-0.3R.
+
+## L35 (30 Dec)
+In holiday-thin weeks (Christmas to New Year) -> no L32 breakout-retest trades; ranges keep faking out. Only NY-session setups (L31) or skip. 2/2 lost: 29 Dec US30 A -1R, 30 Dec USTEC A -1R (armed 14:45, filled 15:20 at 27,933, wicked to 27,900 at 15:40).
