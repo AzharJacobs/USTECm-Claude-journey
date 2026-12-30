@@ -53,3 +53,7 @@ In a breakout-retest trade (L32), if a 15m candle closes back inside the old ran
 
 ## L35 (30 Dec)
 In holiday-thin weeks (Christmas to New Year) -> no L32 breakout-retest trades; ranges keep faking out. Only NY-session setups (L31) or skip. 2/2 lost: 29 Dec US30 A -1R, 30 Dec USTEC A -1R (armed 14:45, filled 15:20 at 27,933, wicked to 27,900 at 15:40).
+
+## L36 (30 Dec)
+When the NY open whipsaws (L31 limit) → add a 17:30 check-in. If a 15m candle has closed past the whipsaw high/low, plan with the new 1H trend at 40-60% of the break leg, SL past the last 15m swing, expiry 19:30.
+From: missed 30 Dec (USTEC -260, US30 -350 after 17:15).

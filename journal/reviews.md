@@ -117,3 +117,10 @@ Caveats: hand-scored from OANDA charts (no spread/slippage; Exness prices differ
 ## 29 Dec (Tue)
 3 plans, 1 triggered. US30 A sell 50,432: -1R (failed break; L34 would have cut it at ~-0.3R). USTEC A buy never armed (range broke down). US30 B buy (day-high retest) invalidated, no fill. Day -1R.
 Post-test 28-29 Dec: 3 trades, 0/0/-1 = -1R. Holiday chop: fake breaks + NY reversals both days. Rules added: L34.
+
+## 30 Dec day review
+- USTEC A -1R (failed break; L35 added). US30 A cancelled. NY: no plans (whipsaw). Day: -1R.
+- Post-test week: 0, 0, -1, -1 = -2R over 4 trades.
+- Big miss: sell-off after 17:15 (USTEC -260, US30 -350) with no check-in in that window.
+- Verdict: the market is different (holiday-thin, then a real sell-off), not the rules being wrong.
+- Rule change: L36.
