@@ -53,3 +53,4 @@ Snapshot 21 Dec 2026, 11:00 SAST (exported from the Claude Sheet). From now on t
 | 28 Dec | 09:05 | USTEC | Sell 27,830 -> 27,630 (-200) | Europe-open breakdown of overnight range 27,780-27,900 | Sell at range top 27,880-27,900 (never reached) | Armed before 09:00 again (same as 23 Dec) -> L32 |
 
 | 30 Dec | 16:55-18:15 | USTEC + US30 | Sell-off after NY whipsaw: USTEC 27,900 -> 27,640, US30 50,535 -> 50,180 | Broke whipsaw lows ~17:15; bounces only to ~27,755 / ~50,290 | None (L31 limit: wait) | No check-in between 16:50 and 18:15 to plan the 15m break | L36: 17:30 check-in after a whipsaw; zone at 40-60% of the break leg |
+| 30 Dec | 18:15-21:45 | USTEC | Kept falling after 18:15: 27,650 -> ~27,415 (~530 pts from 14:00 high) | 15m bounce to ~27,600 (~19:00) was a sellable flip | None - no continuation plan at 18:15 | My miss: wrote the review, set no continuation trade | L37: at 18:15 on a trend day, always plan one continuation at the newest 15m flip |

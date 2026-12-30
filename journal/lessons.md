@@ -57,3 +57,7 @@ In holiday-thin weeks (Christmas to New Year) -> no L32 breakout-retest trades; 
 ## L36 (30 Dec)
 When the NY open whipsaws (L31 limit) → add a 17:30 check-in. If a 15m candle has closed past the whipsaw high/low, plan with the new 1H trend at 40-60% of the break leg, SL past the last 15m swing, expiry 19:30.
 From: missed 30 Dec (USTEC -260, US30 -350 after 17:15).
+
+## L37 (30 Dec)
+At the 18:15 check-in on a clear trend day → always plan one continuation trade at the newest 15m flip, with the trend. Expires 20:30; no new entry within 30 min of red news.
+From: missed 30 Dec (USTEC kept falling to ~27,415 after 18:15).

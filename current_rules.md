@@ -1,6 +1,6 @@
 # Current rules (active only)
 
-Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L36; there is no L6). Times SAST.
+Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L37; there is no L6). Times SAST.
 
 ## Read
 - Every morning: check the news calendar, then 1H (trend + zones: rejected prior-day spikes, last swing), 15m (trend + swings), 5m (entry). (L20, L23)
@@ -53,3 +53,4 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L36; there is no L6). Times 
 Demo/test: 2 × 0.05 lots per setup (1 pt = $0.05). Live (if approved): 2 × 0.1.
 - Re-arm retests of a just-broken level: start the zone 10 pts before the level. (Missed 21 Dec)
 - Whipsaw at the NY open → add a 17:30 check-in; after a 15m close past the whipsaw high/low, plan with the new 1H trend at 40–60% of the break leg, SL past the last 15m swing, expiry 19:30. (L36, 30 Dec)
+- 18:15 check-in on a clear trend day → always plan one continuation trade at the newest 15m flip, with the trend; expires 20:30; no new entry within 30 min of red news. (L37, 30 Dec)
