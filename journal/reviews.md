@@ -124,3 +124,15 @@ Post-test 28-29 Dec: 3 trades, 0/0/-1 = -1R. Holiday chop: fake breaks + NY reve
 - Big miss: sell-off after 17:15 (USTEC -260, US30 -350) with no check-in in that window.
 - Verdict: the market is different (holiday-thin, then a real sell-off), not the rules being wrong.
 - Rule change: L36.
+
+## 31 Dec day review
+- 4 trades, 4 wins: USTEC +2.31, US30 +0.95 (morning continuation sells), USTEC +2.50, US30 +2.44 (NY L31 retests) = +8.2R.
+- Trading with the 1H trend on pullbacks worked on a clean trend-down day.
+- Caution: two TP1 hits and one fill were within 3-12 pts, read off the chart.
+- 18:15: L37 continuation sell on USTEC (27,238, SL 27,275, TP1 27,170). US30 skipped (TP1 < 1.5R).
+
+## Post-test week review (28-31 Dec)
+- 8 trades: 0, 0, -1, -1, +2.31, +0.95, +2.50, +2.44 = +6.2R, avg +0.78R/trade.
+- Losses: breakout-retests in holiday chop (now L35). Wins: trend pullbacks.
+- Misses: no check-in in the 17:15 window (L36, L37 added).
+- Rules added this week: L32-L37 and the L31/L35 limits.
