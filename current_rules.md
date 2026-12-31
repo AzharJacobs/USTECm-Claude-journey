@@ -16,7 +16,7 @@ Rebuilt 22 Dec 2026 from `journal/lessons.md` (L1–L37; there is no L6). Times 
 - Tight morning + 14:30 data: plans both sides (range top only with rejection, or the breakout retest). No range trade 30 min before. (L20)
 - Overnight range at 08:30: don't arm range-edge plans before 09:00. After the 09:00 open breaks the range, plan the retest of the broken edge, with the 1H trend. (L32, from I19; missed 23 + 28 Dec)
 - In that breakout-retest trade: a 15m close back inside the old range = failed break → exit at market. (L34, 29 Dec)
-- Holiday-thin weeks (Christmas to New Year): no L32 breakout-retest trades; only NY-session setups or skip. (L35, 30 Dec: 2/2 lost)
+- Holiday-thin weeks (Christmas to New Year): no L32 breakout-retest trades; only NY-session setups or skip. (L35, 30 Dec: 2/2 lost) Limit (31 Dec): trend continuation at the newest 15m flip, with the 1H trend, is still allowed.
 
 ## Enter
 - Trade with the 1H trend; 15m must agree **at entry**. No buys while 15m is down, no sells while it is up. (L16, L23)

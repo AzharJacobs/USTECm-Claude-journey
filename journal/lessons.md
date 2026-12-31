@@ -61,3 +61,7 @@ From: missed 30 Dec (USTEC -260, US30 -350 after 17:15).
 ## L37 (30 Dec)
 At the 18:15 check-in on a clear trend day → always plan one continuation trade at the newest 15m flip, with the trend. Expires 20:30; no new entry within 30 min of red news.
 From: missed 30 Dec (USTEC kept falling to ~27,415 after 18:15).
+
+## L35 limit (31 Dec)
+L35 only blocks L32 breakout-retests. Trend continuation at the newest 15m flip, with the 1H trend, is still allowed in holiday weeks.
+From: missed 31 Dec morning grind (USTEC 27,532 -> 27,450, US30 49,817 -> 49,735).
